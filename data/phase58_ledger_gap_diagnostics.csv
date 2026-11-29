@@ -229,3 +229,8 @@ row_index,symbol,target_date,missing_quantity,missing_entry_price,missing_exit_p
 402,IREDA,2026-11-25,False,False,False,False,False,False,,True,False,FIELDS_PRESENT
 403,MARUTI,2026-11-25,False,False,False,False,False,False,,True,False,FIELDS_PRESENT
 404,MOTILALOFS,2026-11-25,False,False,False,False,False,False,,True,False,FIELDS_PRESENT
+410,MAHABANK,2026-11-26,False,False,False,False,False,False,,True,True,FIELDS_PRESENT
+411,ITC,2026-11-26,False,False,False,False,False,False,,True,True,FIELDS_PRESENT
+412,DIVISLAB,2026-11-26,False,False,False,False,False,False,,True,True,FIELDS_PRESENT
+413,DABUR,2026-11-26,False,False,False,False,False,False,,True,True,FIELDS_PRESENT
+414,MARUTI,2026-11-26,False,False,False,False,False,False,,True,True,FIELDS_PRESENT

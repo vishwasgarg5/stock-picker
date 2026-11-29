@@ -1,2 +1,2 @@
 as_of,advanced_control_version,data_freshness,high_confidence_count,medium_confidence_count,low_confidence_count
-2026-11-26T20:33:20.886600+00:00,advanced_v1,"{'status': 'PASS', 'age_days': 0, 'latest_date': '2026-11-26'}",5,4,11
+2026-11-29T19:33:30.035379+00:00,advanced_v1,"{'status': 'PASS', 'age_days': 2, 'latest_date': '2026-11-27'}",5,4,11

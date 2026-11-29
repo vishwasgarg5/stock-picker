@@ -11,12 +11,12 @@
 
 ## Historical prediction replay
 - Status: INSUFFICIENT_HOLDOUT
-- Scored rows: 120
-- Holdout metrics: {'rows': 40, 'open_mape_pct': 0.48835422431031933, 'high_mape_pct': 0.9177378025354677, 'low_mape_pct': 1.0683069910822225, 'close_mape_pct': 1.4782193016260607, 'close_direction_accuracy_pct': 55.00000000000001, 'status': 'SCORED'}
+- Scored rows: 140
+- Holdout metrics: {'rows': 40, 'open_mape_pct': 0.48647515350414494, 'high_mape_pct': 1.0737732992572526, 'low_mape_pct': 1.1891511261574852, 'close_mape_pct': 1.717689186181532, 'close_direction_accuracy_pct': 55.00000000000001, 'status': 'SCORED'}
 
 ## Trading evidence
 - Promotion gate: NOT_ELIGIBLE_INSUFFICIENT_OR_UNFAVORABLE_EVIDENCE
-- Matched sessions: 37; V2 executed trades: 2
+- Matched sessions: 38; V2 executed trades: 2
 
 ## Data and news audits
 - Data checks: 6

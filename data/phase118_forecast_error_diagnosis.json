@@ -1,47 +1,65 @@
 {
   "status": "SCORED",
-  "scored_rows": 120,
+  "scored_rows": 140,
   "invalid_non_finite_rows": 0,
-  "symbols": 62,
-  "target_sessions": 6,
-  "symbol_rows_reported_minimum_3_observations": 17,
+  "symbols": 73,
+  "target_sessions": 7,
+  "symbol_rows_reported_minimum_3_observations": 19,
   "regime_definition": "Absolute realized close move from base_close: quiet <1%, normal 1%-<2.5%, volatile >=2.5%.",
   "overall": {
-    "rows": 120,
-    "model_mape_pct": 2.004252,
-    "baseline_mape_pct": 2.010735,
-    "delta_mape_pct_points": -0.006482,
-    "signed_return_bias_pct": 0.508489,
+    "rows": 140,
+    "model_mape_pct": 1.968182,
+    "baseline_mape_pct": 1.972302,
+    "delta_mape_pct_points": -0.00412,
+    "signed_return_bias_pct": 0.650773,
     "model_beats_baseline": true
   },
   "by_period": [
     {
       "period": "CHRONOLOGICAL_HOLDOUT",
       "rows": 40,
-      "model_mape_pct": 1.478219,
-      "baseline_mape_pct": 1.485317,
-      "delta_mape_pct_points": -0.007098,
-      "signed_return_bias_pct": -0.288048,
+      "model_mape_pct": 1.717689,
+      "baseline_mape_pct": 1.720531,
+      "delta_mape_pct_points": -0.002842,
+      "signed_return_bias_pct": 0.763524,
       "model_beats_baseline": true
     },
     {
       "period": "EARLY_CONTEXT",
-      "rows": 80,
-      "model_mape_pct": 2.267269,
-      "baseline_mape_pct": 2.273444,
-      "delta_mape_pct_points": -0.006175,
-      "signed_return_bias_pct": 0.906757,
+      "rows": 100,
+      "model_mape_pct": 2.068379,
+      "baseline_mape_pct": 2.07301,
+      "delta_mape_pct_points": -0.004631,
+      "signed_return_bias_pct": 0.605673,
       "model_beats_baseline": true
     }
   ],
   "worst_symbols": [
     {
+      "symbol": "IDFCFIRSTB",
+      "rows": 3,
+      "model_mape_pct": 2.759976,
+      "baseline_mape_pct": 2.728568,
+      "delta_mape_pct_points": 0.031407,
+      "signed_return_bias_pct": 1.11215,
+      "model_beats_baseline": false
+    },
+    {
       "symbol": "HONASA",
-      "rows": 4,
-      "model_mape_pct": 1.544043,
-      "baseline_mape_pct": 1.51528,
-      "delta_mape_pct_points": 0.028763,
-      "signed_return_bias_pct": -1.279207,
+      "rows": 5,
+      "model_mape_pct": 1.35399,
+      "baseline_mape_pct": 1.332243,
+      "delta_mape_pct_points": 0.021747,
+      "signed_return_bias_pct": -0.905318,
+      "model_beats_baseline": false
+    },
+    {
+      "symbol": "ITC",
+      "rows": 3,
+      "model_mape_pct": 0.952954,
+      "baseline_mape_pct": 0.936134,
+      "delta_mape_pct_points": 0.01682,
+      "signed_return_bias_pct": -0.020338,
       "model_beats_baseline": false
     },
     {
@@ -106,24 +124,6 @@
       "delta_mape_pct_points": -0.004999,
       "signed_return_bias_pct": 0.68628,
       "model_beats_baseline": true
-    },
-    {
-      "symbol": "PNB",
-      "rows": 5,
-      "model_mape_pct": 1.849089,
-      "baseline_mape_pct": 1.860416,
-      "delta_mape_pct_points": -0.011327,
-      "signed_return_bias_pct": -1.457104,
-      "model_beats_baseline": true
-    },
-    {
-      "symbol": "UNIONBANK",
-      "rows": 4,
-      "model_mape_pct": 0.831582,
-      "baseline_mape_pct": 0.847507,
-      "delta_mape_pct_points": -0.015925,
-      "signed_return_bias_pct": -0.802809,
-      "model_beats_baseline": true
     }
   ],
   "best_symbols": [
@@ -143,24 +143,6 @@
       "baseline_mape_pct": 3.444414,
       "delta_mape_pct_points": -0.049275,
       "signed_return_bias_pct": 1.990457,
-      "model_beats_baseline": true
-    },
-    {
-      "symbol": "DIVISLAB",
-      "rows": 3,
-      "model_mape_pct": 2.722432,
-      "baseline_mape_pct": 2.75922,
-      "delta_mape_pct_points": -0.036788,
-      "signed_return_bias_pct": -0.705755,
-      "model_beats_baseline": true
-    },
-    {
-      "symbol": "MAHABANK",
-      "rows": 6,
-      "model_mape_pct": 1.598962,
-      "baseline_mape_pct": 1.629845,
-      "delta_mape_pct_points": -0.030883,
-      "signed_return_bias_pct": -0.934114,
       "model_beats_baseline": true
     },
     {
@@ -200,12 +182,30 @@
       "model_beats_baseline": true
     },
     {
+      "symbol": "MAHABANK",
+      "rows": 7,
+      "model_mape_pct": 2.06837,
+      "baseline_mape_pct": 2.080966,
+      "delta_mape_pct_points": -0.012596,
+      "signed_return_bias_pct": -0.134722,
+      "model_beats_baseline": true
+    },
+    {
       "symbol": "PNB",
       "rows": 5,
       "model_mape_pct": 1.849089,
       "baseline_mape_pct": 1.860416,
       "delta_mape_pct_points": -0.011327,
       "signed_return_bias_pct": -1.457104,
+      "model_beats_baseline": true
+    },
+    {
+      "symbol": "DIVISLAB",
+      "rows": 4,
+      "model_mape_pct": 2.242601,
+      "baseline_mape_pct": 2.253191,
+      "delta_mape_pct_points": -0.01059,
+      "signed_return_bias_pct": -0.330004,
       "model_beats_baseline": true
     },
     {
@@ -221,29 +221,29 @@
   "regimes": [
     {
       "regime": "QUIET_LT_1PCT",
-      "rows": 50,
-      "model_mape_pct": 0.472292,
-      "baseline_mape_pct": 0.470425,
-      "delta_mape_pct_points": 0.001868,
-      "signed_return_bias_pct": 0.165553,
+      "rows": 56,
+      "model_mape_pct": 0.494963,
+      "baseline_mape_pct": 0.489998,
+      "delta_mape_pct_points": 0.004965,
+      "signed_return_bias_pct": 0.205817,
       "model_beats_baseline": false
     },
     {
       "regime": "NORMAL_1_TO_2_5PCT",
-      "rows": 48,
-      "model_mape_pct": 1.660238,
-      "baseline_mape_pct": 1.662684,
-      "delta_mape_pct_points": -0.002446,
-      "signed_return_bias_pct": 0.061535,
+      "rows": 59,
+      "model_mape_pct": 1.688726,
+      "baseline_mape_pct": 1.692227,
+      "delta_mape_pct_points": -0.003501,
+      "signed_return_bias_pct": 0.325624,
       "model_beats_baseline": true
     },
     {
       "regime": "VOLATILE_GE_2_5PCT",
-      "rows": 22,
-      "model_mape_pct": 6.236557,
-      "baseline_mape_pct": 6.270823,
-      "delta_mape_pct_points": -0.034266,
-      "signed_return_bias_pct": 2.263059,
+      "rows": 25,
+      "model_mape_pct": 5.927709,
+      "baseline_mape_pct": 5.953639,
+      "delta_mape_pct_points": -0.025931,
+      "signed_return_bias_pct": 2.414827,
       "model_beats_baseline": true
     }
   ],

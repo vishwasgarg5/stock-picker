@@ -2,7 +2,7 @@
   "phase93_receipt_forensics": {
     "groups_with_multiple_message_ids": 4,
     "groups_with_timestamp_intervals": 4,
-    "hashed_rows": 197,
+    "hashed_rows": 201,
     "note": "Receipt logs lack full message bodies; same hash with multiple API message IDs warrants manual review but does not prove an unintended resend.",
     "repeated_hash_groups": 4,
     "resends_performed": false,
@@ -12,12 +12,17 @@
     "chronological_source": "phase33_chronological_prediction_scores.csv",
     "periods_scored": 2,
     "ranking_or_threshold_changed": false,
-    "rows_scored": 120,
+    "rows_scored": 140,
     "status": "SEGMENTED_DIAGNOSTIC_ONLY",
-    "symbols_better_than_baseline": 31,
-    "symbols_scored": 62,
-    "symbols_worse_than_baseline": 31,
+    "symbols_better_than_baseline": 38,
+    "symbols_scored": 73,
+    "symbols_worse_than_baseline": 35,
     "worst_symbols": [
+      {
+        "delta_pct_points": 0.2632,
+        "rows": 1,
+        "symbol": "TATACONSUM"
+      },
       {
         "delta_pct_points": 0.1458,
         "rows": 1,
@@ -27,11 +32,6 @@
         "delta_pct_points": 0.1018,
         "rows": 1,
         "symbol": "POLICYBZR"
-      },
-      {
-        "delta_pct_points": 0.0796,
-        "rows": 1,
-        "symbol": "EIHOTEL"
       },
       {
         "delta_pct_points": 0.0696,
@@ -54,25 +54,25 @@
         "symbol": "LLOYDSME"
       },
       {
+        "delta_pct_points": 0.0506,
+        "rows": 1,
+        "symbol": "DABUR"
+      },
+      {
         "delta_pct_points": 0.0483,
         "rows": 1,
         "symbol": "AUROPHARMA"
       },
       {
-        "delta_pct_points": 0.0442,
+        "delta_pct_points": 0.0446,
         "rows": 1,
-        "symbol": "GLENMARK"
-      },
-      {
-        "delta_pct_points": 0.0434,
-        "rows": 1,
-        "symbol": "LAURUSLABS"
+        "symbol": "HINDUNILVR"
       }
     ]
   },
   "phase95_v2_earliest_rejection": {
     "earliest_blocking_stage": "actual_data_join_and_validation",
-    "earliest_stage_input_rows": 420,
+    "earliest_stage_input_rows": 430,
     "earliest_stage_rejected_rows": 50,
     "funnel_stages": 13,
     "note": "The earliest stage with rejections is a funnel bottleneck candidate; later-stage counts are not additive unique candidates.",
@@ -80,14 +80,14 @@
     "signals_changed": false,
     "stages_with_rejections": 7,
     "status": "DIAGNOSTIC_ONLY",
-    "total_rejected_rows_stage_sum": 636
+    "total_rejected_rows_stage_sum": 652
   },
   "phase96_storage_preflight": {
     "backup_restore_tested": false,
     "error_type": null,
     "estimated_size_reduction_pct": 78.79,
     "first_100_rows_parity": true,
-    "gzip_size_bytes": 19037257,
+    "gzip_size_bytes": 19055656,
     "migration_executed": false,
     "next_required_steps": [
       "full-file parity validation",
@@ -98,9 +98,9 @@
     ],
     "production_reader_switched": false,
     "rollback_tested": false,
-    "source_sha256_after": "bd77194a7ee13f448cd19f0dfed72e5d80abf27ca32df69f823171b5b614396c",
-    "source_sha256_before": "bd77194a7ee13f448cd19f0dfed72e5d80abf27ca32df69f823171b5b614396c",
-    "source_size_bytes": 89739931,
+    "source_sha256_after": "8e34b02cf45d3c47cbeebd11bd08c6d391b5d8555fa026718ffeb6a9e1603206",
+    "source_sha256_before": "8e34b02cf45d3c47cbeebd11bd08c6d391b5d8555fa026718ffeb6a9e1603206",
+    "source_size_bytes": 89831017,
     "source_unchanged": true,
     "status": "PREFLIGHT_PASSED_NO_MIGRATION"
   },

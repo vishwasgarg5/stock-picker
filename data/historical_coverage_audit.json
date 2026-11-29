@@ -1,23 +1,23 @@
 {
   "status": "REVIEW_REQUIRED",
-  "universe_symbols": 500,
-  "symbols_with_history": 500,
+  "universe_symbols": 501,
+  "symbols_with_history": 501,
   "symbols_without_history": 0,
   "symbols_training_ready_50_sessions": 499,
   "history_start": "2018-01-01",
-  "history_end": "2026-11-26",
-  "total_valid_rows": 917981,
+  "history_end": "2026-11-27",
+  "total_valid_rows": 918981,
   "minimum_training_sessions": 50,
   "depth_bands": {
     "1y": 489,
-    "3y": 436,
+    "3y": 437,
     "5y": 404,
-    "8y": 357
+    "8y": 358
   },
-  "median_observed_sessions": 2203,
-  "median_history_years": 8.74,
+  "median_observed_sessions": 2205,
+  "median_history_years": 8.75,
   "missing_universe_symbols": [],
-  "symbols_with_verified_listing_date": 497,
+  "symbols_with_verified_listing_date": 498,
   "symbols_without_verified_listing_date": [
     "BAGMANE",
     "BIRET",
@@ -25,7 +25,7 @@
   ],
   "listing_history_status_counts": {
     "STARTS_AFTER_LISTING_DATE_REVIEW": 350,
-    "STARTS_AT_FIRST_POSSIBLE_SESSION": 141,
+    "STARTS_AT_FIRST_POSSIBLE_SESSION": 142,
     "DATA_PRECEDES_LISTING_DATE": 6,
     "LISTING_DATE_UNKNOWN": 3
   },
@@ -34,8 +34,8 @@
   "note": "History is measured from verified NSE listing dates where available. Pre-listing dates are excluded; calendar sessions without OHLCV are review indicators, not proof of missing trades because a security may not trade every session.",
   "listing_master_refresh": {
     "status": "PARTIAL",
-    "symbols_requested": 500,
-    "symbols_cached": 497,
+    "symbols_requested": 501,
+    "symbols_cached": 498,
     "symbols_fetched": 0,
     "symbols_from_security_master": 0,
     "symbols_unresolved": [
@@ -46,23 +46,36 @@
     "lookup_failures": {
       "BAGMANE": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/quote-equity?symbol=BAGMANE",
       "BIRET": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/quote-equity?symbol=BIRET",
-      "EMBASSY": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/quote-equity?symbol=EMBASSY"
+      "EMBASSY": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/quote-equity?symbol=EMBASSY",
+      "HEGRAPHITE": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/quote-equity?symbol=HEGRAPHITE"
     },
     "security_master_fallback": {
       "status": "SOURCE_UNAVAILABLE",
       "attempted_dates": [
+        "2026-11-29",
+        "2026-11-28",
+        "2026-11-27",
         "2026-11-26",
         "2026-11-25",
         "2026-11-24",
         "2026-11-23",
         "2026-11-22",
         "2026-11-21",
-        "2026-11-20",
-        "2026-11-19",
-        "2026-11-18",
-        "2026-11-17"
+        "2026-11-20"
       ],
       "errors": [
+        {
+          "date": "2026-11-24",
+          "error": "404 Client Error: Not Found for url: https://nsearchives.nseindia.com/content/cm/NSE_CM_security_24112026.csv.gz"
+        },
+        {
+          "date": "2026-11-23",
+          "error": "NSE MII master has no parseable requested symbols/listing dates; expected named CSV columns or documented NEATCM pipe layout"
+        },
+        {
+          "date": "2026-11-22",
+          "error": "404 Client Error: Not Found for url: https://nsearchives.nseindia.com/content/cm/NSE_CM_security_22112026.csv.gz"
+        },
         {
           "date": "2026-11-21",
           "error": "404 Client Error: Not Found for url: https://nsearchives.nseindia.com/content/cm/NSE_CM_security_21112026.csv.gz"
@@ -70,38 +83,15 @@
         {
           "date": "2026-11-20",
           "error": "NSE MII master has no parseable requested symbols/listing dates; expected named CSV columns or documented NEATCM pipe layout"
-        },
-        {
-          "date": "2026-11-19",
-          "error": "NSE MII master has no parseable requested symbols/listing dates; expected named CSV columns or documented NEATCM pipe layout"
-        },
-        {
-          "date": "2026-11-18",
-          "error": "NSE MII master has no parseable requested symbols/listing dates; expected named CSV columns or documented NEATCM pipe layout"
-        },
-        {
-          "date": "2026-11-17",
-          "error": "NSE MII master has no parseable requested symbols/listing dates; expected named CSV columns or documented NEATCM pipe layout"
         }
       ]
     },
     "equity_listing_fallback": {
-      "status": "SOURCE_UNAVAILABLE",
-      "attempted_sources": [
-        "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "https://archives.nseindia.com/content/equities/EQUITY_L.csv"
-      ],
-      "symbols_requested": 3,
-      "errors": [
-        {
-          "source": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-          "error": "CSV parsed but no requested symbols matched"
-        },
-        {
-          "source": "https://archives.nseindia.com/content/equities/EQUITY_L.csv",
-          "error": "403 Client Error: Forbidden for url: https://archives.nseindia.com/content/equities/EQUITY_L.csv"
-        }
-      ]
+      "status": "PASS",
+      "source": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+      "symbols_found": 1,
+      "symbols_requested": 4,
+      "prior_endpoint_errors": []
     },
     "source": "NSE official quote-equity API, daily MII CM security master, and Securities available for Equity segment CSV",
     "cache_file": "data/nse_listing_master.csv"

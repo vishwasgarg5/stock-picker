@@ -42,6 +42,7 @@ jobs:
           python -m research_model.data.validate_identity_history \
             research_model/schemas/security_identity_history.csv \
             --source-documents data/research_model/source_evidence/year=2018/q1-q2/identity_source_document_manifest.csv \
+            --archive-root data/research_model/source_evidence/year=2018/q1-q2/archive \
             --output identity-evidence-linkage-report.json
       - name: Upload validation report
         if: always()

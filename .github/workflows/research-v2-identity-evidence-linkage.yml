@@ -51,7 +51,7 @@ jobs:
         run: python -m unittest tests.research_model.test_validate_identity_history -v
       - name: Audit all captured identity PDF archives
         run: >-
-          python -m research_model.data.audit_identity_pdf_archives --manifest data/research_model/source_evidence/year=2018/q1-q2/capture_manifest.csv --archive-root data/research_model/source_evidence/year=2018/q1-q2/archive --candidates data/research_model/reviews/year=2018/q1-q2/identity_transition_candidates.csv --output identity-pdf-archive-audit.json
+          python -m research_model.data.audit_identity_pdf_archives --manifest data/research_model/source_evidence/year=2018/q1-q2/capture_manifest.csv --archive-root data/research_model/source_evidence/year=2018/q1-q2 --candidates data/research_model/reviews/year=2018/q1-q2/identity_transition_candidates.csv --output identity-pdf-archive-audit.json
       - name: Validate identity history against normalized source manifest
         run: |
           python -m research_model.data.validate_identity_history \

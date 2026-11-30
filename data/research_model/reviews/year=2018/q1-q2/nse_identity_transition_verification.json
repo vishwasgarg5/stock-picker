@@ -1,0 +1,17 @@
+{
+  "approved_identity_intervals": 0,
+  "archive_hashes_verified": 124,
+  "assessment_counts": {
+    "BHAVCOPY_BOUNDARIES_CORROBORATED_ONLY": 11
+  },
+  "candidate_transitions_checked": 11,
+  "corporate_action_events_approved": 0,
+  "daily_observations_csv": "data/research_model/reviews/year=2018/q1-q2/nse_identity_transition_daily_observations.csv",
+  "first_session": "2018-01-01",
+  "last_session": "2018-06-29",
+  "note": "Bhavcopy observations corroborate dated market records only. They do not establish legal continuity, corporate-action causality, or an approved point-in-time identity interval.",
+  "promotion_ready": false,
+  "schema_version": 1,
+  "sessions_checked": 124,
+  "summary_csv": "data/research_model/reviews/year=2018/q1-q2/nse_identity_transition_verification.csv"
+}

@@ -114,4 +114,6 @@ def capture() -> dict:
 
 if __name__ == "__main__":
     result = capture()
-    raise SystemExit(1 if result["failed"] else 0)
+    # Preserve partial evidence and its explicit CAPTURE_INCOMPLETE report.
+    # Downstream archive/hash verification must still run.
+    raise SystemExit(0)

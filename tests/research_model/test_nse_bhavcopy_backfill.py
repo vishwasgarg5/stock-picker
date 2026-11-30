@@ -39,6 +39,7 @@ def zipped_csv():
 def make_calendar(path):
     path.write_text(
         "date,index,ticker,open,high,low,close,volume,source\n"
+        "2018-03-27,NIFTY50,^NSEI,1,1,1,1,0,test\n"
         "2018-03-28,NIFTY50,^NSEI,1,1,1,1,0,test\n"
         "2018-03-29,NIFTY50,^NSEI,1,1,1,1,0,test\n"
         "2018-03-28,BANKNIFTY,^NSEBANK,1,1,1,1,0,test\n",

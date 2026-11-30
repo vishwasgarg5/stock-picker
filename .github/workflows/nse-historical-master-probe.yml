@@ -6,6 +6,8 @@ on:
       - research/v2-improvement-spec
     paths:
       - "research_model/data_sources/nse_security_master_probe.py"
+      - "research_model/data_sources/nse_legacy_master_route_probe.py"
+      - "research_model/data_sources/nse_legacy_master_route_probe.py"
       - ".github/workflows/nse-historical-master-probe.yml"
   pull_request:
     paths:
@@ -34,10 +36,17 @@ jobs:
           python -m research_model.data_sources.nse_security_master_probe \
             --dates 2026-11-27 2025-09-30 2024-02-05 2024-02-06 \
             --output /tmp/nse-master-probe
+      - name: Probe documented legacy monthly Masters routes
+        run: |
+          python -m research_model.data_sources.nse_legacy_master_route_probe \\
+            --effective-months 1999-03 2020-03 2024-02 \\
+            --output /tmp/nse-legacy-master-probe
       - name: Upload raw captures and probe report
         if: always()
         uses: actions/upload-artifact@v6
         with:
           name: nse-historical-master-probe
-          path: /tmp/nse-master-probe/
+          path: |
+            /tmp/nse-master-probe/
+            /tmp/nse-legacy-master-probe/
           if-no-files-found: error

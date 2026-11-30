@@ -6,6 +6,7 @@ on:
       - research/v2-improvement-spec
     paths:
       - "research_model/data_sources/capture_identity_primary_sources.py"
+      - "data/research_model/reviews/year=2018/q1-q2/identity_transition_source_discovery.csv"
       - ".github/workflows/research-v2-identity-source-capture.yml"
   workflow_dispatch:
 

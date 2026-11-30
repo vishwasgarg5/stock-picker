@@ -1,13 +1,13 @@
 {
   "all_captures_unreviewed": true,
-  "captured": 10,
+  "captured": 12,
   "corporate_action_events_approved": 0,
   "failed": 3,
   "failures": [
     {
       "error": "HTTP Error 404: Not Found",
       "symbol": "UNIPLY",
-      "url": "https://uniplyindustrieslimited.com/wp-content/uploads/2024/07/Annual-Report-2018-2019.pdf"
+      "url": "https://uniplyindustrieslimited.com/wp-content/uploads/2024/07/Annual-Report-2017-2018.pdf"
     },
     {
       "error": "Remote end closed connection without response",
@@ -22,7 +22,7 @@
   ],
   "identity_intervals_created": 0,
   "manifest": "data/research_model/source_evidence/year=2018/q1-q2/capture_manifest.csv",
-  "official_leads": 13,
+  "official_leads": 15,
   "skipped_non_official": [],
   "status": "CAPTURE_INCOMPLETE"
 }

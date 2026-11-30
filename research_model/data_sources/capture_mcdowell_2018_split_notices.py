@@ -90,6 +90,14 @@ def main():
             })
             continue
         label, url = candidates[0]
+        # Diageo wraps PDF downloads in pdf-viewer.aspx; fetch the underlying PDF.
+        parsed = urlsplit(url)
+        if parsed.path.lower().endswith("pdf-viewer.aspx"):
+            src = parse_qs(parsed.query).get("src", [""])[0]
+            if not src:
+                failures.append({"document_id": document_id, "url": url, "reason": "PDF viewer URL has no src parameter"})
+                continue
+            url = urljoin("https://www.diageoindia.com", src)
         try:
             body, pdf_type, final_url, http_status = get(url, context, final_page)
             if http_status != 200 or not body.startswith(b"%PDF-"):

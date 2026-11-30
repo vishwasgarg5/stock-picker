@@ -2,7 +2,7 @@ name: Model Progress Audit
 
 on:
   push:
-    branches: [main]
+    branches: [main, fix/nse-calendar-api-fallback]
     paths:
       - ".github/workflows/model-progress-audit.yml"
       - "src/model_progress_audit.py"

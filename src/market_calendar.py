@@ -17,6 +17,10 @@ DATA_DIR = ROOT / "data"
 CALENDAR_FILE = DATA_DIR / "nse_market_calendar.json"
 AUDIT_FILE = DATA_DIR / "nse_market_calendar_audit.json"
 NSE_HOLIDAY_API = "https://www.nseindia.com/api/holiday-master?type=trading"
+NSE_HOLIDAY_API_URLS = (
+    "https://betanseapi.nseindia.com/api/holiday-master?type=trading",
+    NSE_HOLIDAY_API,
+)
 NSE_HOLIDAY_PAGE = "https://www.nseindia.com/resources/exchange-communication-holidays"
 NSE_CIRCULAR_ARCHIVE = "https://www.nseindia.com/market-data/circulars"
 IST = ZoneInfo("Asia/Kolkata")
@@ -44,7 +48,7 @@ def _calendar_payload() -> dict:
     return payload
 
 
-def _extract_cm_holidays(payload: Any) -> list[dict]:
+def _extract_cm_holidays(payload: Any, source: str = NSE_HOLIDAY_API) -> list[dict]:
     if isinstance(payload, dict):
         # NSE's holiday-master API groups entries by segment; CM is the cash/equity market.
         rows = payload.get("CM", payload.get("cm", payload.get("Capital Market", [])))
@@ -60,10 +64,53 @@ def _extract_cm_holidays(payload: Any) -> list[dict]:
         if raw_date is None:
             continue
         description = next((row[k] for k in ("description", "tradingDateDescription", "holiday", "name") if row.get(k)), "NSE trading holiday")
-        result.append({"date": _iso_day(raw_date), "name": str(description).strip(), "type": "FULL_DAY_HOLIDAY", "source": NSE_HOLIDAY_API})
+        result.append({"date": _iso_day(raw_date), "name": str(description).strip(), "type": "FULL_DAY_HOLIDAY", "source": source})
     if not result:
         raise ValueError("Could not parse any NSE CM holiday dates from the official response")
     return sorted({row["date"]: row for row in result}.values(), key=lambda x: x["date"])
+
+
+def _fetch_official_holidays(timeout: int = 25) -> tuple[str, list[dict]]:
+    """Fetch the NSE CM holiday master using a cookie-backed session.
+
+    NSE's public site has moved to betanseapi.nseindia.com while older API
+    routes may still be available on www.nseindia.com. Try both official
+    hosts, bootstrap each host for its session cookies, and accept only a
+    non-empty, parseable CM holiday response. Never substitute guessed dates.
+    """
+    errors: list[str] = []
+    for api_url in NSE_HOLIDAY_API_URLS:
+        host = api_url.split("/", 3)[2]
+        root_url = f"https://{host}/"
+        headers = {
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+                          "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "Accept": "application/json,text/plain,*/*",
+            "Accept-Language": "en-US,en;q=0.9",
+            "Referer": root_url,
+            "Origin": f"https://{host}",
+        }
+        session = requests.Session()
+        try:
+            # Establish the host-specific cookies expected by NSE's API gateway.
+            # A bootstrap failure is recorded, but the API request is still tried:
+            # some edge nodes serve the API without a successful landing-page GET.
+            try:
+                session.get(root_url, headers=headers, timeout=timeout)
+            except requests.RequestException as exc:
+                errors.append(f"{host} bootstrap: {exc}")
+            response = session.get(api_url, headers=headers, timeout=timeout)
+            response.raise_for_status()
+            holidays = _extract_cm_holidays(response.json(), source=api_url)
+            return api_url, holidays
+        except (requests.RequestException, ValueError, TypeError) as exc:
+            errors.append(f"{host} API: {exc}")
+        finally:
+            session.close()
+    raise RuntimeError(
+        "Unable to retrieve a verified NSE CM holiday calendar from official "
+        "API hosts; " + " | ".join(errors)
+    )
 
 
 def refresh_official_calendar(timeout: int = 25) -> dict:
@@ -72,14 +119,7 @@ def refresh_official_calendar(timeout: int = 25) -> dict:
     The old calendar is never overwritten when the official source is unavailable,
     malformed, or returns an unexpected schema. This makes the caller fail closed.
     """
-    headers = {
-        "User-Agent": "Mozilla/5.0 StockPicker market-calendar updater",
-        "Accept": "application/json,text/plain,*/*",
-        "Referer": "https://www.nseindia.com/",
-    }
-    response = requests.get(NSE_HOLIDAY_API, headers=headers, timeout=timeout)
-    response.raise_for_status()
-    official_holidays = _extract_cm_holidays(response.json())
+    source_url, official_holidays = _fetch_official_holidays(timeout=timeout)
     old = _calendar_payload()
     special = old.get("special_sessions", [])
     # Special sessions are separate from holidays: they explicitly override a
@@ -90,7 +130,7 @@ def refresh_official_calendar(timeout: int = 25) -> dict:
         "segment": "CM",
         "timezone": "Asia/Kolkata",
         "updated_at_utc": datetime.now().astimezone().isoformat(),
-        "source": NSE_HOLIDAY_API,
+        "source": source_url,
         "source_page": NSE_HOLIDAY_PAGE,
         "holidays": official_holidays,
         "special_sessions": special,
@@ -108,7 +148,7 @@ def refresh_official_calendar(timeout: int = 25) -> dict:
     audit = {
         "status": "REFRESHED",
         "refreshed_at_utc": datetime.now().astimezone().isoformat(),
-        "source": NSE_HOLIDAY_API,
+        "source": source_url,
         "holiday_count": len(official_holidays),
         "special_session_count": len(special),
     }

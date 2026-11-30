@@ -28,6 +28,12 @@ on:
     paths:
       - "research_model/data/validate_identity_history.py"
       - "research_model/data/audit_identity_pdf_archives.py"
+      - "research_model/data/audit_identity_bhavcopy_observations.py"
+      - "tests/research_model/test_audit_identity_bhavcopy_observations.py"
+      - "data/research_model/manifests/year=2018/quarter=Q1/bhavcopy_capture_manifest.csv"
+      - "data/research_model/manifests/year=2018/quarter=Q2/bhavcopy_capture_manifest.csv"
+      - "data/research_model/nse/bhavcopy/year=2018/quarter=Q1/**"
+      - "data/research_model/nse/bhavcopy/year=2018/quarter=Q2/**"
       - "tests/research_model/test_validate_identity_history.py"
       - "research_model/schemas/security_identity_history.csv"
       - "research_model/schemas/identity_source_registry.csv"

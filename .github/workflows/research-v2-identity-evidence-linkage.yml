@@ -7,6 +7,13 @@ on:
     paths:
       - "research_model/data/validate_identity_history.py"
       - "research_model/data/audit_identity_pdf_archives.py"
+      - "data/research_model/nse/bhavcopy/year=2018/quarter=Q2/**"
+      - "data/research_model/nse/bhavcopy/year=2018/quarter=Q1/**"
+      - "data/research_model/manifests/year=2018/quarter=Q2/bhavcopy_capture_manifest.csv"
+      - "data/research_model/manifests/year=2018/quarter=Q1/bhavcopy_capture_manifest.csv"
+      - "tests/research_model/test_audit_identity_bhavcopy_observations.py"
+      - "research_model/data/audit_identity_bhavcopy_observations.py"
+      - "research_model/data/audit_identity_pdf_archives.py"
       - "tests/research_model/test_validate_identity_history.py"
       - "research_model/schemas/security_identity_history.csv"
       - "research_model/schemas/identity_source_registry.csv"
@@ -52,6 +59,11 @@ jobs:
       - name: Audit all captured identity PDF archives
         run: >-
           python -m research_model.data.audit_identity_pdf_archives --manifest data/research_model/source_evidence/year=2018/q1-q2/capture_manifest.csv --archive-root data/research_model/source_evidence/year=2018/q1-q2 --candidates data/research_model/reviews/year=2018/q1-q2/identity_transition_candidates.csv --output identity-pdf-archive-audit.json
+      - name: Run NSE bhavcopy identity observation regression tests
+        run: python -m unittest tests.research_model.test_audit_identity_bhavcopy_observations -v
+      - name: Audit NSE daily bhavcopy identity observations
+        run: >-
+          python -m research_model.data.audit_identity_bhavcopy_observations --candidates data/research_model/reviews/year=2018/q1-q2/identity_transition_candidates.csv --q1-manifest data/research_model/manifests/year=2018/quarter=Q1/bhavcopy_capture_manifest.csv --q2-manifest data/research_model/manifests/year=2018/quarter=Q2/bhavcopy_capture_manifest.csv --repo-root . --output identity-bhavcopy-observation-audit.json
       - name: Validate identity history against normalized source manifest
         run: |
           python -m research_model.data.validate_identity_history \
@@ -67,6 +79,7 @@ jobs:
           path: |
             identity-evidence-linkage-report.json
             identity-pdf-archive-audit.json
+            identity-bhavcopy-observation-audit.json
             data/research_model/source_evidence/year=2018/q1-q2/identity_source_document_review.csv
           if-no-files-found: error
           retention-days: 90

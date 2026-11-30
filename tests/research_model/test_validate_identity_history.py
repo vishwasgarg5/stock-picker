@@ -312,5 +312,45 @@ class IdentityHistoryTests(unittest.TestCase):
             self.assertEqual(report["error_count"], 0)
 
 
+    def test_normalized_manifest_contains_only_reviewed_and_registered_sources(self):
+        root = Path(__file__).resolve().parents[2]
+        review_path = root / "data/research_model/source_evidence/year=2018/q1-q2/identity_source_document_review.csv"
+        manifest_path = root / "data/research_model/source_evidence/year=2018/q1-q2/identity_source_document_manifest.csv"
+        registry_path = root / "research_model/schemas/identity_source_registry.csv"
+        with review_path.open("r", newline="", encoding="utf-8") as handle:
+            reviewed = list(csv.DictReader(handle))
+        with manifest_path.open("r", newline="", encoding="utf-8") as handle:
+            manifest = list(csv.DictReader(handle))
+        with registry_path.open("r", newline="", encoding="utf-8") as handle:
+            registered_ids = {row["source_id"] for row in csv.DictReader(handle)}
+        accepted_decisions = {
+            "ACCEPTED_IDENTITY_SOURCE",
+            "ACCEPTED_IDENTITY_SNAPSHOT",
+            "ACCEPTED_IDENTITY_SNAPSHOT_CONFLICTED",
+        }
+        accepted_ids = {row["document_id"] for row in reviewed if row["review_decision"] in accepted_decisions}
+        manifest_ids = {row["document_id"] for row in manifest}
+        self.assertEqual(len(reviewed), 45)
+        self.assertEqual(len(manifest), 9)
+        self.assertEqual(manifest_ids, accepted_ids)
+        self.assertTrue({row["source_id"] for row in manifest}.issubset(registered_ids))
+
+    def test_all_eleven_identity_transitions_remain_unresolved(self):
+        root = Path(__file__).resolve().parents[2]
+        candidates_path = root / "data/research_model/reviews/year=2018/q1-q2/identity_transition_candidates.csv"
+        assessment_path = root / "data/research_model/reviews/year=2018/q1-q2/identity_transition_assessment.csv"
+        history_path = root / "research_model/schemas/security_identity_history.csv"
+        with candidates_path.open("r", newline="", encoding="utf-8") as handle:
+            candidates = list(csv.DictReader(handle))
+        with assessment_path.open("r", newline="", encoding="utf-8") as handle:
+            assessments = list(csv.DictReader(handle))
+        with history_path.open("r", newline="", encoding="utf-8") as handle:
+            identity_rows = list(csv.DictReader(handle))
+        self.assertEqual(len(candidates), 11)
+        self.assertTrue(all(row["review_status"] == "UNREVIEWED" for row in candidates))
+        self.assertEqual(len(assessments), 11)
+        self.assertTrue(all(row["review_status"] == "UNRESOLVED" for row in assessments))
+        self.assertEqual(identity_rows, [])
+
 if __name__ == "__main__":
     unittest.main()

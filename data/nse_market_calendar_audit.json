@@ -1,6 +1,6 @@
 {
   "status": "REFRESHED",
-  "refreshed_at_utc": "2026-11-29T18:50:21.909304+00:00",
+  "refreshed_at_utc": "2026-11-30T23:35:18.592851+00:00",
   "source": "https://www.nseindia.com/api/holiday-master?type=trading",
   "holiday_count": 20,
   "special_session_count": 1

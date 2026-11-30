@@ -47,6 +47,7 @@ jobs:
             --start-date "$START_DATE" \
             --end-date "$END_DATE" \
             --output data/research_model \
+            --holidays-file data/research_model/calendars/nse_cm_holidays_2018.csv \
             --sleep-seconds 1.0
       - name: Commit verified quarter capture to research branch
         run: |

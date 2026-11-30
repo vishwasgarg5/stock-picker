@@ -9,6 +9,7 @@ on:
       - "research_model/data_sources/nse_legacy_master_route_probe.py"
       - "research_model/data_sources/nse_mii_parser.py"
       - "research_model/data_sources/nse_historical_bhavcopy_probe.py"
+      - "research_model/data_sources/nse_bhavcopy_identity.py"
       - ".github/workflows/nse-historical-master-probe.yml"
   pull_request:
     paths:
@@ -69,6 +70,37 @@ jobs:
       - name: Probe legacy and modern daily NSE bhavcopy archives
         continue-on-error: true
         run: python -m research_model.data_sources.nse_historical_bhavcopy_probe --dates 2018-03-28 2020-03-31 2024-07-05 2024-07-08 2026-11-27 --output /tmp/nse-bhavcopy-probe
+      - name: Parse captured bhavcopy identity observations
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from research_model.data_sources.nse_bhavcopy_identity import parse_nse_bhavcopy_identity
+
+          root = Path("/tmp/nse-bhavcopy-probe")
+          report = json.loads((root / "bhavcopy_probe_report.json").read_text())
+          summaries = []
+          for item in report["records"]:
+              if item["status"] != "CAPTURED_UNREVIEWED":
+                  raise SystemExit(f"Missing bhavcopy capture for {item['session_date']}")
+              rows = parse_nse_bhavcopy_identity(
+                  (root / item["archive_path"]).read_bytes(),
+                  item["session_date"],
+                  item["retrieved_url"],
+                  item["sha256"],
+                  item["retrieved_at_utc"],
+              )
+              summaries.append({
+                  "date": item["session_date"],
+                  "format": item["format"],
+                  "identity_rows": len(rows),
+                  "unique_symbols": len({row["symbol"] for row in rows}),
+                  "invalid_isin_rows": sum(row["isin_status"] == "INVALID_FORMAT_OR_CHECKSUM" for row in rows),
+                  "missing_isin_rows": sum(row["isin_status"] == "MISSING" for row in rows),
+              })
+          (root / "identity_parser_summary.json").write_text(json.dumps(summaries, indent=2) + "\\n")
+          print(json.dumps(summaries, indent=2))
+          PY
       - name: Upload raw captures and probe reports
         if: always()
         uses: actions/upload-artifact@v6

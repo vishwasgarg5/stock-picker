@@ -40,6 +40,10 @@ def capture() -> dict:
     with DISCOVERY.open("r", encoding="utf-8-sig", newline="") as handle:
         leads = list(csv.DictReader(handle))
     rows, failures, skipped = [], [], []
+    existing_rows = []
+    if MANIFEST.exists():
+        with MANIFEST.open("r", encoding="utf-8-sig", newline="") as handle:
+            existing_rows = list(csv.DictReader(handle))
     ssl_context = ssl.create_default_context(cafile=certifi.where())
     for lead in leads:
         status = lead["discovery_status"]
@@ -114,14 +118,25 @@ def capture() -> dict:
         except Exception as exc:
             failures.append({"symbol": lead["symbol"], "url": url, "error": str(exc)})
         time.sleep(1.0)
+    # Merge by canonical URL so a retry of only failed leads cannot erase
+    # previously captured evidence from the versioned manifest.
+    merged_by_url = {item["canonical_url"]: item for item in existing_rows}
+    for item in rows:
+        merged_by_url[item["canonical_url"]] = item
+    merged_rows = sorted(
+        merged_by_url.values(),
+        key=lambda item: (item["symbol"], item["source_class"], item["canonical_url"]),
+    )
     with MANIFEST.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=FIELDS)
         writer.writeheader()
-        writer.writerows(rows)
+        writer.writerows(merged_rows)
     report = {
         "status": "CAPTURE_REVIEW_REQUIRED" if not failures else "CAPTURE_INCOMPLETE",
         "official_leads": sum(1 for x in leads if x["discovery_status"] == "OFFICIAL_SOURCE_DISCOVERED_NOT_CAPTURED"),
-        "captured": len(rows),
+        "captured": len(merged_rows),
+        "captured_this_run": len(rows),
+        "previously_captured_preserved": len(existing_rows),
         "failed": len(failures),
         "skipped_non_official": skipped,
         "failures": failures,

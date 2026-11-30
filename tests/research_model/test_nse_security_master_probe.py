@@ -1,5 +1,5 @@
 import gzip
-from pathlib import Path
+import pytest
 
 from research_model.data_sources.nse_security_master_probe import (
     MANIFEST_COLUMNS,
@@ -76,6 +76,5 @@ def test_probe_writes_manifest_and_report_for_success_and_failure(tmp_path):
 
 
 def test_invalid_date_is_rejected(tmp_path):
-    record = capture_one("../2026-11-27", tmp_path, client=Client([]))
-    assert record["capture_status"] == "CAPTURE_FAILED"
-    assert "Invalid session date" in record["error"]
+    with pytest.raises(ValueError, match="Invalid session date"):
+        capture_one("../2026-11-27", tmp_path, client=Client([]))

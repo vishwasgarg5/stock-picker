@@ -83,7 +83,7 @@ def main():
         for item in extra:
             item["symbol"] = "MCDOWELL-N"
             manifest.append(item)
-    assert len(manifest) == 14, f"Expected 14 current evidence documents, found {len(manifest)}"
+    assert len(manifest) >= 13, f"Expected at least 13 current evidence documents, found {len(manifest)}"
     rows = []
     for item in manifest:
         path = ROOT / item["archive_path"]

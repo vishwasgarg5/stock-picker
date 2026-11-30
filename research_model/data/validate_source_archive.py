@@ -22,7 +22,7 @@ REQUIRED_COLUMNS = (
     "sha256", "archive_path", "evidence_locator", "capture_method",
     "capture_status", "reviewed_by", "reviewed_at_utc", "notes",
 )
-VENUES = {"NSE", "BSE", "ISSUER", "OTHER"}
+VENUES = {"NSE", "BSE", "MSEI", "ISSUER", "OTHER"}
 SOURCE_CLASSES = {
     "EXCHANGE_SECURITY_MASTER", "EXCHANGE_CIRCULAR", "LISTING_NOTICE",
     "ISSUER_REGULATORY_FILING", "OTHER_PRIMARY_SOURCE",

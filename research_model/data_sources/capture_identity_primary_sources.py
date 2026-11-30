@@ -17,6 +17,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError
 
 DISCOVERY = Path("data/research_model/reviews/year=2018/q1-q2/identity_transition_source_discovery.csv")
 ROOT = Path("data/research_model/source_evidence/year=2018/q1-q2")
@@ -52,8 +53,27 @@ def capture() -> dict:
             continue
         retrieved_at = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
         try:
-            request = Request(url, headers={"User-Agent": "stock-picker-research-evidence-capture/1.0", "Accept": "application/pdf,text/html,*/*"})
-            with urlopen(request, timeout=45, context=ssl_context) as response:
+            headers = {
+                "User-Agent": "stock-picker-research-evidence-capture/1.0",
+                "Accept": "application/pdf,text/html,*/*",
+            }
+            request = Request(url, headers=headers)
+            try:
+                response_context = urlopen(request, timeout=45, context=ssl_context)
+            except HTTPError as exc:
+                # Retry a CDN 415 once with browser headers; TLS remains fully verified.
+                if exc.code != 415:
+                    raise
+                exc.close()
+                retry_headers = {
+                    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                    "Accept": "application/pdf,application/octet-stream;q=0.9,*/*;q=0.8",
+                    "Referer": "https://www.lumaxworld.in/lumaxautotech/annual-report.html" if lead["symbol"] == "LUMAXTECH" else url,
+                }
+                response_context = urlopen(
+                    Request(url, headers=retry_headers), timeout=45, context=ssl_context
+                )
+            with response_context as response:
                 body = response.read()
                 final_url = response.geturl()
                 http_status = response.status

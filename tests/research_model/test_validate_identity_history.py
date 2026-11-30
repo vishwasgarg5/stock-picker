@@ -80,7 +80,7 @@ class IdentityHistoryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             identity = self.write_rows(directory, [identity_row()])
             manifest = Path(directory) / "incomplete-documents.csv"
-            manifest.write_text("sha256,capture_status\\n" + "b" * 64 + ",INDEPENDENTLY_REVIEWED\\n", encoding="utf-8")
+            manifest.write_text("sha256,capture_status\n" + "b" * 64 + ",INDEPENDENTLY_REVIEWED\n", encoding="utf-8")
             report = validate_identity_history(identity, manifest)
             self.assertTrue(any("source-document manifest missing required columns" in error for error in report["errors"]))
             self.assertGreater(report["error_count"], 0)

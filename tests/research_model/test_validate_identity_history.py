@@ -76,6 +76,15 @@ class IdentityHistoryTests(unittest.TestCase):
             report = validate_identity_history(identity, manifest)
             self.assertTrue(any("absent from supplied source-document manifest" in error for error in report["errors"]))
 
+    def test_source_document_manifest_must_have_linkage_columns(self):
+        with tempfile.TemporaryDirectory() as directory:
+            identity = self.write_rows(directory, [identity_row()])
+            manifest = Path(directory) / "incomplete-documents.csv"
+            manifest.write_text("sha256,capture_status\\n" + "b" * 64 + ",INDEPENDENTLY_REVIEWED\\n", encoding="utf-8")
+            report = validate_identity_history(identity, manifest)
+            self.assertTrue(any("source-document manifest missing required columns" in error for error in report["errors"]))
+            self.assertGreater(report["error_count"], 0)
+
     def test_empty_schema_is_review_required_without_errors(self):
         with tempfile.TemporaryDirectory() as directory:
             report = validate_identity_history(self.write_rows(directory, []))

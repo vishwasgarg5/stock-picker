@@ -332,3 +332,15 @@ def test_rejected_registry_source_can_record_reviewer_provenance(tmp_path):
     )
     report = validate_source_archive(manifest, source_registry=registry)
     assert report["error_count"] == 0
+
+
+def test_checked_in_source_registry_and_document_manifest_are_consistent():
+    from pathlib import Path
+    from research_model.data.validate_source_archive import validate_source_archive
+
+    root = Path(__file__).resolve().parents[2]
+    report = validate_source_archive(
+        root / "research_model/schemas/historical_source_documents.csv",
+        source_registry=root / "research_model/schemas/identity_source_registry.csv",
+    )
+    assert report["error_count"] == 0, report["errors"]

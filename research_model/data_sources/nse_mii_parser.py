@@ -82,6 +82,9 @@ def parse_nse_mii_security_file(
             "security_name": (raw.get("FinInstrmNm") or "").strip(),
             "isin": isin,
             "isin_status": isin_status,
+            # Preserve the exchange's raw instrument-type flag. Its meaning
+            # must be interpreted against the applicable NSE schema version.
+            "security_type_flag": (raw.get("SctyTpFlg") or "").strip(),
             "listing_date": parse_nse_long_date(raw.get("ListgDt")),
             "removal_date": parse_nse_long_date(raw.get("RmvlDt")),
             "readmission_date": parse_nse_long_date(raw.get("RadmssnDt")),

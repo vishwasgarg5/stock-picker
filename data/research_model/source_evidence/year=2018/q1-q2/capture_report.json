@@ -1,7 +1,7 @@
 {
   "all_captures_unreviewed": true,
-  "captured": 14,
-  "captured_this_run": 1,
+  "captured": 15,
+  "captured_this_run": 2,
   "corporate_action_events_approved": 0,
   "failed": 3,
   "failures": [
@@ -23,8 +23,8 @@
   ],
   "identity_intervals_created": 0,
   "manifest": "data/research_model/source_evidence/year=2018/q1-q2/capture_manifest.csv",
-  "official_leads": 4,
-  "previously_captured_preserved": 13,
+  "official_leads": 5,
+  "previously_captured_preserved": 14,
   "skipped_non_official": [
     {
       "reason": "OFFICIAL_SOURCE_CAPTURED_UNREVIEWED",

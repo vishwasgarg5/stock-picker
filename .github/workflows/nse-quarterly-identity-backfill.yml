@@ -59,6 +59,8 @@ jobs:
             echo "No new research data to commit."
           else
             git commit -m "data(research): capture NSE identity observations for selected quarter"
+            git fetch origin research/v2-improvement-spec
+            git rebase origin/research/v2-improvement-spec
             git push origin HEAD:research/v2-improvement-spec
           fi
       - name: Upload quarter capture evidence

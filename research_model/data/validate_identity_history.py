@@ -12,7 +12,7 @@ import json
 import re
 from collections import defaultdict
 from datetime import date, datetime, timezone
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Any
 
 REQUIRED_COLUMNS = (
@@ -21,7 +21,7 @@ REQUIRED_COLUMNS = (
     "evidence_reference", "verification_status", "reviewed_by", "reviewed_at_utc",
 )
 STATUSES = {"UNREVIEWED", "PENDING", "INDEPENDENTLY_VERIFIED", "REJECTED"}
-SOURCE_DOCUMENT_COLUMNS = {"document_id", "source_id", "venue", "canonical_url", "retrieved_url", "sha256", "capture_status"}
+SOURCE_DOCUMENT_COLUMNS = {"document_id", "source_id", "venue", "canonical_url", "retrieved_url", "sha256", "capture_status", "archive_path", "byte_length"}
 ISIN_RE = re.compile(r"^[A-Z]{2}[A-Z0-9]{9}[0-9]$")
 SHA_RE = re.compile(r"^[0-9a-f]{64}$")
 
@@ -69,7 +69,7 @@ def parse_utc(value: str, field: str, row: int, errors: list[str]) -> datetime |
     return parsed
 
 
-def validate_identity_history(path: str | Path, source_documents: str | Path | None = None) -> dict[str, Any]:
+def validate_identity_history(path: str | Path, source_documents: str | Path | None = None, archive_root: str | Path | None = None) -> dict[str, Any]:
     source = Path(path)
     with source.open("r", encoding="utf-8-sig", newline="") as handle:
         reader = csv.DictReader(handle)
@@ -77,16 +77,63 @@ def validate_identity_history(path: str | Path, source_documents: str | Path | N
         rows = list(reader)
     errors: list[str] = []
     source_documents_by_hash: dict[str, list[dict[str, str]]] | None = None
+    byte_verified_documents = 0
+    archive_root_resolved: Path | None = None
     if source_documents is not None:
         source_documents_by_hash = defaultdict(list)
+        if archive_root is None:
+            errors.append("archive_root is required when validating a source-document manifest")
+        else:
+            archive_root_resolved = Path(archive_root).resolve()
+            if not archive_root_resolved.is_dir():
+                errors.append("archive_root must be an existing directory")
         with Path(source_documents).open("r", encoding="utf-8-sig", newline="") as manifest_handle:
             manifest_reader = csv.DictReader(manifest_handle)
             manifest_columns = set(manifest_reader.fieldnames or [])
             missing_manifest_columns = sorted(SOURCE_DOCUMENT_COLUMNS - manifest_columns)
             if missing_manifest_columns:
                 errors.append("source-document manifest missing required columns: " + ", ".join(missing_manifest_columns))
-            for document in manifest_reader:
+            seen_document_ids: set[str] = set()
+            seen_archive_paths: set[str] = set()
+            for manifest_line, document in enumerate(manifest_reader, start=2):
+                document_id = (document.get("document_id") or "").strip()
+                if not document_id:
+                    errors.append(f"source-document manifest row {manifest_line}: missing document_id")
+                elif document_id in seen_document_ids:
+                    errors.append(f"source-document manifest row {manifest_line}: duplicate document_id {document_id}")
+                seen_document_ids.add(document_id)
+                relative = (document.get("archive_path") or "").strip()
+                posix_path = PurePosixPath(relative)
+                safe_path = bool(relative) and not posix_path.is_absolute() and ".." not in posix_path.parts and "\\" not in relative and "\x00" not in relative
+                if not safe_path:
+                    errors.append(f"source-document manifest row {manifest_line}: archive_path must be a safe relative POSIX path")
+                elif relative in seen_archive_paths:
+                    errors.append(f"source-document manifest row {manifest_line}: duplicate archive_path {relative}")
+                seen_archive_paths.add(relative)
+                try:
+                    expected_size = int((document.get("byte_length") or "").strip())
+                    if expected_size <= 0:
+                        raise ValueError
+                except ValueError:
+                    expected_size = -1
+                    errors.append(f"source-document manifest row {manifest_line}: byte_length must be a positive integer")
                 digest = (document.get("sha256") or "").strip().lower()
+                if not SHA_RE.fullmatch(digest):
+                    errors.append(f"source-document manifest row {manifest_line}: sha256 must be 64 hexadecimal characters")
+                if safe_path and archive_root_resolved is not None:
+                    target = (archive_root_resolved / relative).resolve()
+                    if archive_root_resolved not in target.parents:
+                        errors.append(f"source-document manifest row {manifest_line}: archive_path escapes archive root")
+                    elif not target.is_file():
+                        errors.append(f"source-document manifest row {manifest_line}: archived document is missing")
+                    else:
+                        payload = target.read_bytes()
+                        if len(payload) != expected_size:
+                            errors.append(f"source-document manifest row {manifest_line}: archived byte length mismatch")
+                        if SHA_RE.fullmatch(digest) and hashlib.sha256(payload).hexdigest() != digest:
+                            errors.append(f"source-document manifest row {manifest_line}: archived SHA-256 mismatch")
+                        if len(errors) == 0 or (len(errors) == 0):
+                            byte_verified_documents += int(len(payload) == expected_size and SHA_RE.fullmatch(digest) and hashlib.sha256(payload).hexdigest() == digest)
                 if digest:
                     source_documents_by_hash[digest].append({
                         "capture_status": (document.get("capture_status") or "").strip().upper(),
@@ -254,7 +301,7 @@ def validate_identity_history(path: str | Path, source_documents: str | Path | N
         "overlapping_venue_security_code_intervals": security_code_overlap_count,
         "identity_policy": "VENUE_SCOPED_ISIN_INTERVALS; DIFFERENT_VENUES_REMAIN_DISTINCT; DIFFERENT_ISINS_NEVER_AUTO_LINKED",
         "source_document_manifest": Path(source_documents).as_posix() if source_documents is not None else None,
-        "source_document_manifest_checked": source_documents is not None,
+        "source_document_manifest_checked": source_documents is not None,\n        "archive_root_checked": str(archive_root_resolved) if archive_root_resolved is not None else None,\n        "archive_byte_integrity": "CHECKED" if archive_root_resolved is not None else "NOT_CHECKED",\n        "byte_verified_documents": byte_verified_documents,
         "independent_verification": "NOT_PERFORMED_BY_THIS_VALIDATOR",
         "approval": "HUMAN_REVIEW_REQUIRED_EVEN_IF_STRUCTURALLY_VALID",
         "error_count": len(errors),
@@ -267,10 +314,10 @@ def validate_identity_history(path: str | Path, source_documents: str | Path | N
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("csv_path", type=Path)
-    parser.add_argument("--source-documents", type=Path, help="Optional captured-document manifest to bind identity evidence to reviewed source artifacts")
+    parser.add_argument("--source-documents", type=Path, help="Captured-document manifest to bind identity evidence to reviewed source artifacts")\n    parser.add_argument("--archive-root", type=Path, help="Root directory containing source-document archive files")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    report = validate_identity_history(args.csv_path, args.source_documents)
+    report = validate_identity_history(args.csv_path, args.source_documents, args.archive_root)
     serialized = json.dumps(report, indent=2, sort_keys=True)
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)

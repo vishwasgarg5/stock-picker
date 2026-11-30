@@ -1,6 +1,9 @@
 name: Weekend Stock Picker Data Quality Audit
 
 on:
+  push:
+    branches:
+      - fix/nse-calendar-api-fallback
   schedule:
     # Saturday 09:00 IST = Friday 03:30 UTC
     - cron: '30 3 * * 6'

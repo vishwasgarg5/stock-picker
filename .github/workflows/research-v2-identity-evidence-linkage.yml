@@ -6,22 +6,28 @@ on:
       - research/identity-evidence-linkage
     paths:
       - "research_model/data/validate_identity_history.py"
+      - "research_model/data/audit_identity_pdf_archives.py"
       - "tests/research_model/test_validate_identity_history.py"
       - "research_model/schemas/security_identity_history.csv"
       - "research_model/schemas/identity_source_registry.csv"
       - "data/research_model/source_evidence/year=2018/q1-q2/identity_source_document_manifest.csv"
       - "data/research_model/source_evidence/year=2018/q1-q2/identity_source_document_review.csv"
+      - "data/research_model/source_evidence/year=2018/q1-q2/capture_manifest.csv"
+      - "data/research_model/reviews/year=2018/q1-q2/identity_transition_candidates.csv"
       - ".github/workflows/research-v2-identity-evidence-linkage.yml"
   pull_request:
     branches:
       - research/v2-improvement-spec
     paths:
       - "research_model/data/validate_identity_history.py"
+      - "research_model/data/audit_identity_pdf_archives.py"
       - "tests/research_model/test_validate_identity_history.py"
       - "research_model/schemas/security_identity_history.csv"
       - "research_model/schemas/identity_source_registry.csv"
       - "data/research_model/source_evidence/year=2018/q1-q2/identity_source_document_manifest.csv"
       - "data/research_model/source_evidence/year=2018/q1-q2/identity_source_document_review.csv"
+      - "data/research_model/source_evidence/year=2018/q1-q2/capture_manifest.csv"
+      - "data/research_model/reviews/year=2018/q1-q2/identity_transition_candidates.csv"
       - ".github/workflows/research-v2-identity-evidence-linkage.yml"
   workflow_dispatch:
 
@@ -39,8 +45,17 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: "3.11"
+      - name: Install PDF text audit dependency
+        run: python -m pip install --disable-pip-version-check pypdf==5.1.0
       - name: Run identity evidence linkage regression tests
         run: python -m unittest tests.research_model.test_validate_identity_history -v
+      - name: Audit all captured identity PDF archives
+        run: |
+          python -m research_model.data.audit_identity_pdf_archives \\
+            --manifest data/research_model/source_evidence/year=2018/q1-q2/capture_manifest.csv \\
+            --archive-root data/research_model/source_evidence/year=2018/q1-q2/archive \\
+            --candidates data/research_model/reviews/year=2018/q1-q2/identity_transition_candidates.csv \\
+            --output identity-pdf-archive-audit.json
       - name: Validate identity history against normalized source manifest
         run: |
           python -m research_model.data.validate_identity_history \
@@ -55,6 +70,7 @@ jobs:
           name: identity-evidence-linkage-report
           path: |
             identity-evidence-linkage-report.json
+            identity-pdf-archive-audit.json
             data/research_model/source_evidence/year=2018/q1-q2/identity_source_document_review.csv
           if-no-files-found: error
           retention-days: 90

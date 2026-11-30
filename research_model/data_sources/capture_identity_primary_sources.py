@@ -67,7 +67,7 @@ def capture() -> dict:
             except HTTPError as exc:
                 # Retry selected CDN/access denials once with browser headers.
                 # Certificate and hostname verification remain enabled.
-                if exc.code not in (403, 415):
+                if exc.code not in (403, 404, 415):
                     raise
                 exc.close()
                 retry_headers = {
@@ -78,8 +78,31 @@ def capture() -> dict:
                     "Connection": "close",
                 }
                 response_context = urlopen(
-                    Request(url, headers=retry_headers), timeout=45, context=ssl_context
+                    Request(url, headers=retry_headers), timeout=60, context=ssl_context
                 )
+            except (ConnectionError, TimeoutError, OSError) as first_error:
+                # Some official archive/CDN endpoints close the first connection.
+                # Retry with browser-like headers and a fresh TLS-verified session.
+                retry_headers = {
+                    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                    "Accept": "application/pdf,application/octet-stream;q=0.9,*/*;q=0.8",
+                    "Accept-Encoding": "identity",
+                    "Accept-Language": "en-US,en;q=0.9",
+                    "Connection": "close",
+                }
+                last_error = first_error
+                response_context = None
+                for retry in range(2):
+                    time.sleep(2 * (retry + 1))
+                    try:
+                        response_context = urlopen(
+                            Request(url, headers=retry_headers), timeout=60, context=ssl_context
+                        )
+                        break
+                    except (ConnectionError, TimeoutError, OSError) as retry_error:
+                        last_error = retry_error
+                if response_context is None:
+                    raise last_error
             with response_context as response:
                 body = response.read()
                 final_url = response.geturl()

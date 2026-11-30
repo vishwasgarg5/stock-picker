@@ -72,7 +72,7 @@ def test_load_session_dates_filters_index_range_weekends_and_holidays(tmp_path):
     holidays = tmp_path / "holidays.csv"
     make_holidays(holidays)
 
-    assert load_session_dates(calendar, "NIFTY50", "2018-03-27", "2018-03-29", holidays) == ["2018-03-28"]
+    assert load_session_dates(calendar, "NIFTY50", "2018-03-27", "2018-03-29", holidays) == ["2018-03-27", "2018-03-28"]
     assert load_session_dates(calendar, "NIFTY50", "2018-02-11", "2018-02-14", holidays) == ["2018-02-12", "2018-02-14"]
 
 

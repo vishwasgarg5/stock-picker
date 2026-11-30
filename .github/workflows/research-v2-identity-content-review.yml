@@ -9,7 +9,12 @@ on:
       - ".github/workflows/research-v2-identity-content-review.yml"
       - "data/research_model/source_evidence/year=2018/q1-q2/**"
       - "data/research_model/reviews/year=2018/q1-q2/identity_transition_source_discovery.csv"
+      - "data/research_model/reviews/year=2018/q1-q2/identity_transition_assessment.csv"
   workflow_dispatch:
+
+concurrency:
+  group: v2-identity-content-review-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: write
@@ -39,10 +44,25 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/research_model/reviews/year=2018/q1-q2/identity_transition_content_review.csv data/research_model/reviews/year=2018/q1-q2/identity_transition_content_review.json
+          if git diff --cached --quiet; then
+            echo "Content-review report unchanged"
+            exit 0
+          fi
           git commit -m "research(evidence): inspect 2018 identity source contents"
-          git fetch origin research/v2-improvement-spec
-          git rebase origin/research/v2-improvement-spec
-          git push origin HEAD:research/v2-improvement-spec
+          for attempt in 1 2 3; do
+            git fetch origin research/v2-improvement-spec
+            if ! git rebase origin/research/v2-improvement-spec; then
+              git rebase --abort || true
+              echo "Rebase conflict; latest branch must be reviewed in a fresh run"
+              exit 1
+            fi
+            if git push origin HEAD:research/v2-improvement-spec; then
+              exit 0
+            fi
+            echo "Push raced with another research-branch update; retrying"
+            sleep 2
+          done
+          exit 1
       - name: Upload content-review report
         if: always()
         uses: actions/upload-artifact@v6

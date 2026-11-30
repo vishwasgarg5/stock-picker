@@ -70,3 +70,22 @@ def test_inventory_fails_closed_for_missing_critical_history(tmp_path):
     assert "point_in_time_security_identity" in report["promotion_blockers"]
     assert report["datasets_total"] == 7
     assert "normalized-file SHA-256" in report["important_note"]
+
+
+def test_case_inventory_allows_intentionally_unresolved_evidence_fields(tmp_path):
+    path = tmp_path / "data" / "cases.csv"
+    path.parent.mkdir()
+    path.write_text(
+        "symbol,event_type,evidence_exchange,evidence_url,classification_status\\n"
+        "ABC,UNRESOLVED,,,NEEDS_REVIEW\\n",
+        encoding="utf-8",
+    )
+    record = inspect_csv(tmp_path, {
+        "dataset": "cases",
+        "path": "data/cases.csv",
+        "required_columns": ["symbol", "event_type", "evidence_exchange", "evidence_url", "classification_status"],
+        "row_required_columns": ["symbol", "event_type", "classification_status"],
+        "identity": "case_inventory",
+    })
+    assert record["status"] == "POPULATED_UNVERIFIED"
+    assert record["invalid_required_rows"] == 0

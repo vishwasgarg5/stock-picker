@@ -70,8 +70,8 @@ class IdentityHistoryTests(unittest.TestCase):
     def test_identity_document_hash_must_exist_in_manifest(self):
         with tempfile.TemporaryDirectory() as directory:
             identity = self.write_rows(directory, [identity_row(source_document_sha256="c" * 64)])
-            manifest = self.write_document_manifest(directory)
-            report = validate_identity_history(identity, manifest)
+            manifest, archive_root = self.write_document_manifest(directory)
+            report = validate_identity_history(identity, manifest, archive_root)
             self.assertTrue(any("absent from supplied source-document manifest" in error for error in report["errors"]))
 
     def test_source_document_manifest_must_have_linkage_columns(self):

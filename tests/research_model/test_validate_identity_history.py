@@ -30,22 +30,26 @@ class IdentityHistoryTests(unittest.TestCase):
             writer.writerows(rows)
         return path
 
-    def write_document_manifest(self, directory, capture_status="INDEPENDENTLY_REVIEWED", digest=None, archive_path="nse/master.csv", payload=b"official-source-bytes", byte_length=None):
+    def write_document_manifest(self, directory, capture_status="INDEPENDENTLY_REVIEWED", digest=None, archive_path="nse/master.csv", payload=b"official-source-bytes", byte_length=None, source_id="NSE_DAILY_MII_SECURITY_FILE", venue="NSE"):
         import hashlib
         root = Path(directory) / "archive"
         target = root / archive_path
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(payload)
         row = {
-            "document_id": "DOC-001", "source_id": "NSE_DAILY_MII_SECURITY_FILE",
-            "venue": "NSE", "canonical_url": "https://example.invalid/master",
+            "document_id": "DOC-001", "source_id": source_id,
+            "venue": venue, "canonical_url": "https://example.invalid/master",
             "retrieved_url": "https://example.invalid/master",
             "sha256": digest or hashlib.sha256(payload).hexdigest(),
             "capture_status": capture_status, "archive_path": archive_path,
             "byte_length": str(byte_length if byte_length is not None else len(payload)),
+            "reviewed_by": "test reviewer" if capture_status == "INDEPENDENTLY_REVIEWED" else "",
+            "reviewed_at_utc": "2026-01-01T00:00:00Z" if capture_status == "INDEPENDENTLY_REVIEWED" else "",
+            "review_basis": "official source content inspected" if capture_status == "INDEPENDENTLY_REVIEWED" else "",
+            "review_notes": "fixture review notes" if capture_status == "INDEPENDENTLY_REVIEWED" else "",
         }
         path = Path(directory) / "documents.csv"
-        columns = ["document_id", "source_id", "venue", "canonical_url", "retrieved_url", "sha256", "capture_status", "archive_path", "byte_length"]
+        columns = ["document_id", "source_id", "venue", "canonical_url", "retrieved_url", "sha256", "capture_status", "archive_path", "byte_length", "reviewed_by", "reviewed_at_utc", "review_basis", "review_notes"]
         with path.open("w", newline="", encoding="utf-8") as handle:
             writer = csv.DictWriter(handle, fieldnames=columns)
             writer.writeheader()
@@ -91,6 +95,31 @@ class IdentityHistoryTests(unittest.TestCase):
             self.assertEqual(report["error_count"], 0)
             self.assertEqual(report["byte_verified_documents"], 1)
             self.assertEqual(report["archive_byte_integrity"], "CHECKED")
+
+    def test_msei_venue_can_reference_an_independently_reviewed_msei_document(self):
+        with tempfile.TemporaryDirectory() as directory:
+            identity = self.write_rows(directory, [identity_row(venue="MSEI", source_id="MSEI_LISTING_CIRCULAR_2018")])
+            manifest, archive_root = self.write_document_manifest(
+                directory, source_id="MSEI_LISTING_CIRCULAR_2018", venue="MSEI"
+            )
+            report = validate_identity_history(identity, manifest, archive_root)
+            self.assertEqual(report["error_count"], 0)
+            self.assertEqual(report["structurally_valid_rows"], 1)
+
+    def test_independently_reviewed_document_requires_review_metadata(self):
+        with tempfile.TemporaryDirectory() as directory:
+            identity = self.write_rows(directory, [identity_row()])
+            manifest, archive_root = self.write_document_manifest(directory)
+            with manifest.open("r", newline="", encoding="utf-8") as handle:
+                rows = list(csv.DictReader(handle))
+                columns = list(rows[0])
+            rows[0]["reviewed_by"] = ""
+            with manifest.open("w", newline="", encoding="utf-8") as handle:
+                writer = csv.DictWriter(handle, fieldnames=columns)
+                writer.writeheader()
+                writer.writerows(rows)
+            report = validate_identity_history(identity, manifest, archive_root)
+            self.assertTrue(any("independently reviewed document missing reviewed_by" in error for error in report["errors"]))
 
     def test_missing_archived_document_is_rejected(self):
         with tempfile.TemporaryDirectory() as directory:

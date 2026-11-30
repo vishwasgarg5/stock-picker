@@ -36,6 +36,7 @@ def load_session_dates(
     index_name: str,
     start_date: str,
     end_date: str,
+    holidays_file: str | Path,
 ) -> list[str]:
     start, end = date.fromisoformat(start_date), date.fromisoformat(end_date)
     if start.year != end.year or (start.month - 1) // 3 != (end.month - 1) // 3:
@@ -43,6 +44,26 @@ def load_session_dates(
     if end < start:
         raise ValueError("end_date must not precede start_date")
     wanted = "".join(ch for ch in index_name.upper() if ch.isalnum())
+    holiday_path = Path(holidays_file)
+    if not holiday_path.is_file():
+        raise FileNotFoundError(f"Verified NSE CM holiday calendar not found: {holiday_path}")
+    holidays: dict[str, str] = {}
+    with holiday_path.open("r", encoding="utf-8-sig", newline="") as handle:
+        holiday_reader = csv.DictReader(handle)
+        required = {"date", "exchange", "segment", "holiday_name", "source_url", "source_reference", "coverage_status"}
+        if not required.issubset(set(holiday_reader.fieldnames or [])):
+            raise ValueError("holiday calendar missing required evidence columns")
+        for row in holiday_reader:
+            if row.get("exchange") != "NSE" or row.get("segment") != "CM":
+                continue
+            if row.get("coverage_status") != "VERIFIED_COMPLETE":
+                raise ValueError("holiday calendar contains unverified coverage")
+            holiday_date = date.fromisoformat(row["date"])
+            if not row.get("source_url", "").startswith("https://") or not row.get("source_reference"):
+                raise ValueError(f"holiday {row['date']} lacks source evidence")
+            holidays[holiday_date.isoformat()] = row.get("holiday_name", "")
+    if not holidays:
+        raise ValueError(f"No verified NSE CM holiday evidence in {holiday_path}")
     found: set[str] = set()
     with Path(calendar_file).open("r", encoding="utf-8-sig", newline="") as handle:
         reader = csv.DictReader(handle)
@@ -57,7 +78,7 @@ def load_session_dates(
                 day = date.fromisoformat(raw_date)
             except ValueError:
                 continue
-            if start <= day <= end:
+            if start <= day <= end and day.weekday() < 5 and day.isoformat() not in holidays:
                 found.add(day.isoformat())
     if not found:
         raise ValueError(f"No {index_name} trading dates found between {start_date} and {end_date}")
@@ -70,12 +91,13 @@ def backfill_quarter(
     start_date: str,
     end_date: str,
     output_root: str | Path,
+    holidays_file: str | Path,
     max_dates: int | None = None,
     sleep_seconds: float = 1.0,
     client: Any | None = None,
     sleep_fn: Callable[[float], None] = time.sleep,
 ) -> dict[str, Any]:
-    dates = load_session_dates(calendar_file, index_name, start_date, end_date)
+    dates = load_session_dates(calendar_file, index_name, start_date, end_date, holidays_file)
     selected = dates[:max_dates] if max_dates is not None else dates
     if not selected:
         raise ValueError("No session dates selected for backfill")
@@ -163,12 +185,13 @@ def main() -> int:
     parser.add_argument("--start-date", required=True)
     parser.add_argument("--end-date", required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--holidays-file", type=Path, required=True)
     parser.add_argument("--max-dates", type=int)
     parser.add_argument("--sleep-seconds", type=float, default=1.0)
     args = parser.parse_args()
     report = backfill_quarter(
         args.calendar_file, args.index, args.start_date, args.end_date,
-        args.output, max_dates=args.max_dates, sleep_seconds=args.sleep_seconds,
+        args.output, args.holidays_file, max_dates=args.max_dates, sleep_seconds=args.sleep_seconds,
     )
     print(json.dumps({k: report[k] for k in (
         "calendar_sessions_found", "sessions_selected", "sessions_captured",

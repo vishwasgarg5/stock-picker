@@ -21,7 +21,7 @@ REQUIRED_COLUMNS = (
     "evidence_reference", "verification_status", "reviewed_by", "reviewed_at_utc",
 )
 STATUSES = {"UNREVIEWED", "PENDING", "INDEPENDENTLY_VERIFIED", "REJECTED"}
-SOURCE_DOCUMENT_COLUMNS = {"document_id", "source_id", "venue", "canonical_url", "retrieved_url", "sha256", "capture_status", "archive_path", "byte_length"}
+SOURCE_DOCUMENT_COLUMNS = {"document_id", "source_id", "venue", "canonical_url", "retrieved_url", "sha256", "capture_status", "archive_path", "byte_length", "reviewed_by", "reviewed_at_utc", "review_basis", "review_notes"}
 ISIN_RE = re.compile(r"^[A-Z]{2}[A-Z0-9]{9}[0-9]$")
 SHA_RE = re.compile(r"^[0-9a-f]{64}$")
 
@@ -120,6 +120,21 @@ def validate_identity_history(path: str | Path, source_documents: str | Path | N
                 digest = (document.get("sha256") or "").strip().lower()
                 if not SHA_RE.fullmatch(digest):
                     errors.append(f"source-document manifest row {manifest_line}: sha256 must be 64 hexadecimal characters")
+                capture_status = (document.get("capture_status") or "").strip().upper()
+                review_fields = {
+                    "reviewed_by": (document.get("reviewed_by") or "").strip(),
+                    "reviewed_at_utc": (document.get("reviewed_at_utc") or "").strip(),
+                    "review_basis": (document.get("review_basis") or "").strip(),
+                    "review_notes": (document.get("review_notes") or "").strip(),
+                }
+                if capture_status == "INDEPENDENTLY_REVIEWED":
+                    for field, value in review_fields.items():
+                        if not value:
+                            errors.append(f"source-document manifest row {manifest_line}: independently reviewed document missing {field}")
+                    if review_fields["reviewed_at_utc"]:
+                        parse_utc(review_fields["reviewed_at_utc"], "reviewed_at_utc", manifest_line, errors)
+                elif any(review_fields.values()):
+                    errors.append(f"source-document manifest row {manifest_line}: review metadata requires INDEPENDENTLY_REVIEWED capture_status")
                 if safe_path and archive_root_resolved is not None:
                     target = (archive_root_resolved / relative).resolve()
                     if archive_root_resolved not in target.parents:
@@ -154,8 +169,8 @@ def validate_identity_history(path: str | Path, source_documents: str | Path | N
         before = len(errors)
         venue = (row.get("venue") or "").strip().upper()
         source_id = (row.get("source_id") or "").strip()
-        if venue not in {"NSE", "BSE"}:
-            errors.append(f"row {number}: venue must be NSE or BSE")
+        if venue not in {"NSE", "BSE", "MSEI"}:
+            errors.append(f"row {number}: venue must be NSE, BSE, or MSEI")
         if not source_id:
             errors.append(f"row {number}: missing source_id")
         isin = (row.get("isin") or "").strip().upper()

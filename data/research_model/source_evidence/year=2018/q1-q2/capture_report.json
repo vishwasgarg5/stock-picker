@@ -1,6 +1,7 @@
 {
   "all_captures_unreviewed": true,
   "captured": 12,
+  "captured_this_run": 0,
   "corporate_action_events_approved": 0,
   "failed": 3,
   "failures": [
@@ -22,7 +23,57 @@
   ],
   "identity_intervals_created": 0,
   "manifest": "data/research_model/source_evidence/year=2018/q1-q2/capture_manifest.csv",
-  "official_leads": 15,
-  "skipped_non_official": [],
+  "official_leads": 3,
+  "previously_captured_preserved": 12,
+  "skipped_non_official": [
+    {
+      "reason": "OFFICIAL_SOURCE_CAPTURED_UNREVIEWED",
+      "symbol": "AMRUTANJAN"
+    },
+    {
+      "reason": "OFFICIAL_SOURCE_CAPTURED_UNREVIEWED",
+      "symbol": "AVANTIFEED"
+    },
+    {
+      "reason": "OFFICIAL_SOURCE_CAPTURED_UNREVIEWED",
+      "symbol": "CONCOR"
+    },
+    {
+      "reason": "OFFICIAL_SOURCE_CAPTURED_UNREVIEWED",
+      "symbol": "FILATEX"
+    },
+    {
+      "reason": "OFFICIAL_SOURCE_CAPTURED_UNREVIEWED",
+      "symbol": "INDNIPPON"
+    },
+    {
+      "reason": "OFFICIAL_SOURCE_CAPTURED_UNREVIEWED",
+      "symbol": "LUMAXTECH"
+    },
+    {
+      "reason": "OFFICIAL_SOURCE_CAPTURED_UNREVIEWED",
+      "symbol": "MARATHON"
+    },
+    {
+      "reason": "OFFICIAL_SOURCE_CAPTURED_UNREVIEWED",
+      "symbol": "MCDOWELL-N"
+    },
+    {
+      "reason": "OFFICIAL_SOURCE_CAPTURED_UNREVIEWED",
+      "symbol": "NBCC"
+    },
+    {
+      "reason": "OFFICIAL_SOURCE_CAPTURED_UNREVIEWED",
+      "symbol": "PHILIPCARB"
+    },
+    {
+      "reason": "OFFICIAL_SOURCE_CAPTURED_UNREVIEWED",
+      "symbol": "FILATEX"
+    },
+    {
+      "reason": "OFFICIAL_SOURCE_CAPTURED_UNREVIEWED",
+      "symbol": "MARATHON"
+    }
+  ],
   "status": "CAPTURE_INCOMPLETE"
 }

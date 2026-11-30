@@ -80,3 +80,14 @@ def test_no_sessions_fails_clearly(tmp_path):
         assert "No NIFTY50 trading dates" in str(exc)
     else:
         raise AssertionError("expected no-session failure")
+
+
+def test_backfill_rejects_ranges_crossing_quarter_boundaries(tmp_path):
+    calendar = tmp_path / "index_ohlcv.csv"
+    make_calendar(calendar)
+    import pytest
+    with pytest.raises(ValueError, match="same calendar quarter"):
+        backfill_quarter(
+            calendar, "NIFTY50", "2018-03-28", "2018-04-02",
+            tmp_path / "output", sleep_seconds=0,
+        )

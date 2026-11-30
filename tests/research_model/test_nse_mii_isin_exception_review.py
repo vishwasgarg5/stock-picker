@@ -59,3 +59,22 @@ def test_mii_isin_exception_review_is_complete_and_fail_closed():
     # The official-reference match for the debt instrument is not a checksum
     # waiver; it remains an explicit unresolved exception.
     assert all(row["assessment_status"] == "OFFICIAL_REFERENCE_MATCH_CHECKSUM_EXCEPTION" for row in debt)
+
+    # Lock the observed exchange values and their snapshot scope. This is a
+    # provenance regression guard, not an assertion that any value is valid.
+    expected = {
+        "CEENIKEXPO": ("INE539101013", "EQ", "0", "1", "UNRESOLVED_CHECKSUM_EXCEPTION"),
+        "IDEASPACE": ("311B01011", "RV", "0", "0", "UNRESOLVED_MALFORMED_IDENTIFIER"),
+        "61GJ28": ("IN1520250085", "SG", "4", "0", "OFFICIAL_REFERENCE_MATCH_CHECKSUM_EXCEPTION"),
+    }
+    assert {row["snapshot_date"] for row in rows} == {
+        "2024-02-05", "2024-02-06", "2025-09-30", "2026-11-27"
+    }
+    for symbol, (isin, series, type_flag, permitted, status) in expected.items():
+        selected = [row for row in rows if row["symbol"] == symbol]
+        assert selected, symbol
+        assert all(row["isin"] == isin for row in selected), symbol
+        assert all(row["series"] == series for row in selected), symbol
+        assert all(row["security_type_flag_raw"] == type_flag for row in selected), symbol
+        assert all(row["permitted_to_trade_raw"] == permitted for row in selected), symbol
+        assert all(row["assessment_status"] == status for row in selected), symbol

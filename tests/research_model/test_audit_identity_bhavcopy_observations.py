@@ -30,6 +30,7 @@ class IdentityBhavcopyObservationAuditTests(unittest.TestCase):
             csv_payload = f"SYMBOL,SERIES,OPEN,ISIN\nABC,EQ,10.0,{isin}\n".encode()
             with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
                 archive.writestr(f"cm{session_date.replace('-', '')}.csv", csv_payload)
+                archive.comment = b"test"
             data = path.read_bytes()
             manifest_rows.append({
                 "session_date": session_date,
@@ -80,7 +81,11 @@ class IdentityBhavcopyObservationAuditTests(unittest.TestCase):
     def test_rejects_candidate_isin_that_does_not_match_daily_bhavcopy(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            candidates, q1, q2, repo_root = self._fixture(root, old_isin="INE000A01028")
+            candidates, q1, q2, repo_root = self._fixture(root)
+            with candidates.open("r", encoding="utf-8", newline="") as handle:
+                rows = list(csv.DictReader(handle))
+            rows[0]["old_isin"] = "INE000A01028"
+            self._write_csv(candidates, rows)
             report = audit(candidates, q1, q2, repo_root)
             self.assertEqual(report["status"], "FAIL")
             self.assertTrue(any("expected ISIN" in error for error in report["errors"]))
@@ -90,7 +95,8 @@ class IdentityBhavcopyObservationAuditTests(unittest.TestCase):
             root = Path(temporary)
             candidates, q1, q2, repo_root = self._fixture(root)
             archive_path = repo_root / "data/research_model/nse/bhavcopy/year=2018/quarter=Q1/NSE_CM_bhavcopy_20180102.zip"
-            archive_path.write_bytes(archive_path.read_bytes() + b"tamper")
+            archive_bytes = archive_path.read_bytes()
+            archive_path.write_bytes(archive_bytes[:-1] + b"X")
             report = audit(candidates, q1, q2, repo_root)
             self.assertEqual(report["status"], "FAIL")
             self.assertTrue(any("SHA-256 mismatch" in error for error in report["errors"]))

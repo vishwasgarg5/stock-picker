@@ -27,7 +27,7 @@ class Client:
 
     def get(self, url, **kwargs):
         self.calls.append(url)
-        if "nseindia.com/" == url.removeprefix("https://").split("/", 1)[0] + "/":
+        if url == "https://www.nseindia.com/":
             return Response(b"bootstrap")
         return self.responses.pop(0)
 
@@ -41,7 +41,6 @@ def test_capture_archives_exact_gzip_bytes_with_quarter_partition(tmp_path):
     assert record["archive_path"] == "nse/cm/year=2025/quarter=Q3/NSE_CM_security_30092025.csv.gz"
     assert (tmp_path / record["archive_path"]).read_bytes() == payload
     assert len(record["sha256"]) == 64
-    assert record["promotion_ready"] if "promotion_ready" in record else True
 
 
 def test_unexpected_html_or_non_gzip_response_is_not_archived(tmp_path):

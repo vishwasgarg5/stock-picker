@@ -7,6 +7,7 @@ on:
     paths:
       - "research_model/data_sources/nse_security_master_probe.py"
       - "research_model/data_sources/nse_legacy_master_route_probe.py"
+      - "research_model/data_sources/nse_mii_parser.py"
       - ".github/workflows/nse-historical-master-probe.yml"
   pull_request:
     paths:
@@ -33,6 +34,30 @@ jobs:
         run: python -m pip install --upgrade pip requests
       - name: Probe representative daily NSE MII master dates
         run: python -m research_model.data_sources.nse_security_master_probe --dates 2026-11-27 2025-09-30 2024-02-05 2024-02-06 --output /tmp/nse-master-probe
+      - name: Validate captured MII files against the versioned parser
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from research_model.data_sources.nse_mii_parser import parse_nse_mii_security_file
+
+          root = Path("/tmp/nse-master-probe")
+          report = json.loads((root / "probe_report.json").read_text())
+          summaries = []
+          for item in report["records"]:
+              if item["capture_status"] != "CAPTURED_UNREVIEWED":
+                  raise SystemExit(f"Missing capture for {item['session_date']}")
+              payload = (root / item["archive_path"]).read_bytes()
+              rows = parse_nse_mii_security_file(payload, item["session_date"], item["retrieved_url"])
+              summaries.append({
+                  "snapshot_date": item["session_date"],
+                  "rows_parsed": len(rows),
+                  "unique_symbols": len({row["symbol"] for row in rows}),
+                  "unique_isins": len({row["isin"] for row in rows if row["isin"]}),
+              })
+          (root / "parser_validation_summary.json").write_text(json.dumps(summaries, indent=2) + "\\n")
+          print(json.dumps(summaries, indent=2))
+          PY
       - name: Probe documented legacy monthly Masters routes
         run: python -m research_model.data_sources.nse_legacy_master_route_probe --effective-months 1999-03 2020-03 2024-02 --output /tmp/nse-legacy-master-probe
       - name: Upload raw captures and probe reports

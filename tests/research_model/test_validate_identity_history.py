@@ -322,7 +322,8 @@ class IdentityHistoryTests(unittest.TestCase):
         with manifest_path.open("r", newline="", encoding="utf-8") as handle:
             manifest = list(csv.DictReader(handle))
         with registry_path.open("r", newline="", encoding="utf-8") as handle:
-            registered_ids = {row["source_id"] for row in csv.DictReader(handle)}
+            registry = {row["source_id"]: row for row in csv.DictReader(handle)}
+        registered_ids = set(registry)
         accepted_decisions = {
             "ACCEPTED_IDENTITY_SOURCE",
             "ACCEPTED_IDENTITY_SNAPSHOT",
@@ -334,6 +335,10 @@ class IdentityHistoryTests(unittest.TestCase):
         self.assertEqual(len(manifest), 9)
         self.assertEqual(manifest_ids, accepted_ids)
         self.assertTrue({row["source_id"] for row in manifest}.issubset(registered_ids))
+        for row in manifest:
+            source = registry[row["source_id"]]
+            self.assertEqual(row["venue"], source["venue"])
+            self.assertEqual(source["review_status"], "REVIEWED_AUTHORITATIVE")
 
     def test_all_eleven_identity_transitions_remain_unresolved(self):
         root = Path(__file__).resolve().parents[2]

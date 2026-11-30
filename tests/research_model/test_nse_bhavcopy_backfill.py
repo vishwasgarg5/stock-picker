@@ -64,12 +64,12 @@ def test_load_session_dates_filters_index_range_weekends_and_holidays(tmp_path):
     make_calendar(calendar)
     with calendar.open("a", encoding="utf-8") as handle:
         handle.write("2018-03-25,NIFTY50,^NSEI,1,1,1,1,0,test\n")
-        handle.write("2018-02-13,NIFTY50,^NSEI,1,1,1,1,0,test\n")
+        handle.write("2018-02-12,NIFTY50,^NSEI,1,1,1,1,0,test\n")\n        handle.write("2018-02-13,NIFTY50,^NSEI,1,1,1,1,0,test\n")\n        handle.write("2018-02-14,NIFTY50,^NSEI,1,1,1,1,0,test\n")
         handle.write("2018-03-29,BANKNIFTY,^NSEBANK,1,1,1,1,0,test\n")
     holidays = tmp_path / "holidays.csv"
     make_holidays(holidays)
 
-    assert load_session_dates(calendar, "NIFTY50", "2018-03-28", "2018-03-29", holidays) == ["2018-03-28"]
+    assert load_session_dates(calendar, "NIFTY50", "2018-03-28", "2018-03-29", holidays) == ["2018-03-28"]\n    assert load_session_dates(calendar, "NIFTY50", "2018-02-11", "2018-02-14", holidays) == ["2018-02-12", "2018-02-14"]
 
 
 def test_backfill_writes_raw_partition_normalized_rows_and_manifest(tmp_path):

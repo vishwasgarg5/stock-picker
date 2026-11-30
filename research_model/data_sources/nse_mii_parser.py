@@ -11,6 +11,8 @@ import io
 from datetime import date, timedelta
 from typing import Any
 
+from research_model.data.validate_identity_history import valid_isin
+
 REQUIRED_COLUMNS = {
     "FinInstrmId", "TckrSymb", "SctySrs", "FinInstrmNm", "ISIN",
     "ListgDt", "RmvlDt", "RadmssnDt", "DelFlg",
@@ -65,8 +67,7 @@ def parse_nse_mii_security_file(
         token = (raw.get("FinInstrmId") or "").strip()
         if not symbol or not series or not token:
             raise ValueError(f"row {line}: missing security token, symbol or series")
-        if isin and (len(isin) != 12 or not isin.startswith("IN")):
-            raise ValueError(f"row {line}: malformed ISIN {isin!r}")
+        isin_status = "MISSING" if not isin else ("VALID_CHECKSUM" if valid_isin(isin) else "INVALID_FORMAT_OR_CHECKSUM")
         key = (symbol, series, isin)
         if key in seen:
             raise ValueError(f"row {line}: duplicate symbol/series/ISIN identity {key}")
@@ -80,6 +81,7 @@ def parse_nse_mii_security_file(
             "series": series,
             "security_name": (raw.get("FinInstrmNm") or "").strip(),
             "isin": isin,
+            "isin_status": isin_status,
             "listing_date": parse_nse_long_date(raw.get("ListgDt")),
             "removal_date": parse_nse_long_date(raw.get("RmvlDt")),
             "readmission_date": parse_nse_long_date(raw.get("RadmssnDt")),

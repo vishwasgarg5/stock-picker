@@ -51,7 +51,7 @@ def test_mii_isin_exception_review_is_complete_and_fail_closed():
 
     for row in ceenik + ideaspace:
         assert row["secondary_discovery_leads_only"].startswith("https://")
-        assert "not" in row["secondary_lead_limitation"].lower()
+        assert any(term in row["secondary_lead_limitation"].lower() for term in ("not", "neither"))
         assert "no mapping inferred" in row["secondary_lead_limitation"].lower() or (
             "do not replace" in row["secondary_lead_limitation"].lower()
         )

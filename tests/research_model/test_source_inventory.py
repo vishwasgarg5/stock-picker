@@ -68,7 +68,8 @@ def test_inventory_fails_closed_for_missing_critical_history(tmp_path):
     assert report["promotion_ready"] is False
     assert "corporate_action_event_history" in report["promotion_blockers"]
     assert "point_in_time_security_identity" in report["promotion_blockers"]
-    assert report["datasets_total"] == 7
+    assert "corporate_action_event_history" in report["promotion_blockers"]
+    assert report["datasets_total"] == 11
     assert "normalized-file SHA-256" in report["important_note"]
 
 

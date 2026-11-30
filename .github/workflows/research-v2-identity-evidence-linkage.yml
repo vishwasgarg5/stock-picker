@@ -69,7 +69,7 @@ jobs:
         run: python -m unittest tests.research_model.test_audit_identity_bhavcopy_observations -v
       - name: Audit NSE daily bhavcopy identity observations
         run: >-
-          python -m research_model.data.audit_identity_bhavcopy_observations --candidates data/research_model/reviews/year=2018/q1-q2/identity_transition_candidates.csv --q1-manifest data/research_model/manifests/year=2018/quarter=Q1/bhavcopy_capture_manifest.csv --q2-manifest data/research_model/manifests/year=2018/quarter=Q2/bhavcopy_capture_manifest.csv --repo-root . --output identity-bhavcopy-observation-audit.json
+          python -m research_model.data.audit_identity_bhavcopy_observations --candidates data/research_model/reviews/year=2018/q1-q2/identity_transition_candidates.csv --q1-manifest data/research_model/manifests/year=2018/quarter=Q1/bhavcopy_capture_manifest.csv --q2-manifest data/research_model/manifests/year=2018/quarter=Q2/bhavcopy_capture_manifest.csv --repo-root data/research_model --output identity-bhavcopy-observation-audit.json
       - name: Validate identity history against normalized source manifest
         run: |
           python -m research_model.data.validate_identity_history \

@@ -276,6 +276,8 @@ def main() -> None:
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(serialized + "\n", encoding="utf-8")
     print(serialized)
+    if report["error_count"]:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

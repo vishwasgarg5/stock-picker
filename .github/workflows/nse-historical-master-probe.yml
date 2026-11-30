@@ -15,6 +15,7 @@ on:
       - "research_model/data_sources/nse_security_master_probe.py"
       - "research_model/data_sources/nse_legacy_master_route_probe.py"
       - "research_model/data_sources/nse_mii_parser.py"
+      - "research_model/data_sources/nse_historical_bhavcopy_probe.py"
       - ".github/workflows/nse-historical-master-probe.yml"
   workflow_dispatch:
 

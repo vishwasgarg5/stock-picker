@@ -83,6 +83,58 @@ class IdentityHistoryTests(unittest.TestCase):
             self.assertTrue(any("source-document manifest missing required columns" in error for error in report["errors"]))
             self.assertGreater(report["error_count"], 0)
 
+    def test_archive_bytes_are_verified_against_manifest_length_and_sha256(self):
+        with tempfile.TemporaryDirectory() as directory:
+            identity = self.write_rows(directory, [identity_row()])
+            manifest, archive_root = self.write_document_manifest(directory)
+            report = validate_identity_history(identity, manifest, archive_root)
+            self.assertEqual(report["error_count"], 0)
+            self.assertEqual(report["byte_verified_documents"], 1)
+            self.assertEqual(report["archive_byte_integrity"], "CHECKED")
+
+    def test_missing_archived_document_is_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            identity = self.write_rows(directory, [identity_row()])
+            manifest, archive_root = self.write_document_manifest(directory)
+            (archive_root / "nse/master.csv").unlink()
+            report = validate_identity_history(identity, manifest, archive_root)
+            self.assertTrue(any("archived document is missing" in error for error in report["errors"]))
+
+    def test_tampered_archive_bytes_are_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            identity = self.write_rows(directory, [identity_row()])
+            manifest, archive_root = self.write_document_manifest(directory)
+            (archive_root / "nse/master.csv").write_bytes(b"tampered-source-bytes")
+            report = validate_identity_history(identity, manifest, archive_root)
+            self.assertTrue(any("byte length mismatch" in error for error in report["errors"]))
+            self.assertTrue(any("SHA-256 mismatch" in error for error in report["errors"]))
+
+    def test_archive_path_traversal_is_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            identity = self.write_rows(directory, [identity_row()])
+            manifest, archive_root = self.write_document_manifest(directory, archive_path="../outside.csv")
+            report = validate_identity_history(identity, manifest, archive_root)
+            self.assertTrue(any("safe relative POSIX path" in error for error in report["errors"]))
+
+    def test_archive_symlink_escape_is_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            identity = self.write_rows(directory, [identity_row()])
+            manifest, archive_root = self.write_document_manifest(directory)
+            outside = Path(directory) / "outside.csv"
+            outside.write_bytes(b"official-source-bytes")
+            archived = archive_root / "nse/master.csv"
+            archived.unlink()
+            archived.symlink_to(outside)
+            report = validate_identity_history(identity, manifest, archive_root)
+            self.assertTrue(any("escapes archive root" in error for error in report["errors"]))
+
+    def test_archive_root_is_required_for_source_manifest(self):
+        with tempfile.TemporaryDirectory() as directory:
+            identity = self.write_rows(directory, [identity_row()])
+            manifest, _ = self.write_document_manifest(directory)
+            report = validate_identity_history(identity, manifest)
+            self.assertTrue(any("archive_root is required" in error for error in report["errors"]))
+
     def test_empty_schema_is_review_required_without_errors(self):
         with tempfile.TemporaryDirectory() as directory:
             report = validate_identity_history(self.write_rows(directory, []))

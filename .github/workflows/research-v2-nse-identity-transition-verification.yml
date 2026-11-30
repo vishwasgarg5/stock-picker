@@ -1,0 +1,58 @@
+name: V2 2018 NSE Identity Transition Verification
+
+on:
+  push:
+    branches:
+      - research/v2-improvement-spec
+    paths:
+      - "research_model/data_sources/verify_nse_identity_transitions.py"
+      - ".github/workflows/research-v2-nse-identity-transition-verification.yml"
+      - "data/research_model/manifests/year=2018/quarter=Q1/**"
+      - "data/research_model/manifests/year=2018/quarter=Q2/**"
+      - "data/research_model/nse/bhavcopy/year=2018/**"
+      - "data/research_model/reviews/year=2018/q1-q2/identity_transition_candidates.csv"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verify-transitions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout isolated research branch
+        uses: actions/checkout@v6
+        with:
+          ref: research/v2-improvement-spec
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Verify NSE transition observations and archive hashes
+        run: python -m research_model.data_sources.verify_nse_identity_transitions
+      - name: Commit review-only verification outputs
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/research_model/reviews/year=2018/q1-q2/nse_identity_transition_verification.csv data/research_model/reviews/year=2018/q1-q2/nse_identity_transition_daily_observations.csv data/research_model/reviews/year=2018/q1-q2/nse_identity_transition_verification.json
+          if git diff --cached --quiet; then
+            echo "No transition review changes."
+          else
+            git commit -m "data(research): verify 2018 NSE identity transition observations"
+            git fetch origin research/v2-improvement-spec
+            git rebase origin/research/v2-improvement-spec
+            git push origin HEAD:research/v2-improvement-spec
+          fi
+      - name: Upload verification report
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: nse-2018-identity-transition-verification
+          path: |
+            data/research_model/reviews/year=2018/q1-q2/nse_identity_transition_verification.csv
+            data/research_model/reviews/year=2018/q1-q2/nse_identity_transition_daily_observations.csv
+            data/research_model/reviews/year=2018/q1-q2/nse_identity_transition_verification.json
+          if-no-files-found: error
+          retention-days: 90

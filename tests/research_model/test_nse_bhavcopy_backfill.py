@@ -114,3 +114,38 @@ def test_backfill_rejects_ranges_crossing_quarter_boundaries(tmp_path):
             calendar, "NIFTY50", "2018-03-28", "2018-04-02",
             tmp_path / "output", tmp_path / "holidays.csv", sleep_seconds=0,
         )
+
+
+def test_scope_complete_is_false_when_any_selected_session_fails(tmp_path, monkeypatch):
+    from research_model.data_sources import nse_bhavcopy_backfill as backfill_module
+
+    calendar = tmp_path / "index_ohlcv.csv"
+    make_calendar(calendar)
+    holidays = tmp_path / "holidays.csv"
+    make_holidays(holidays)
+
+    def failed_capture(session_date, root, client=None):
+        return {
+            "session_date": session_date,
+            "format": "UNKNOWN",
+            "source_url": "https://archives.nseindia.com/missing.zip",
+            "retrieved_url": "",
+            "retrieved_at_utc": "2026-11-30T00:00:00Z",
+            "byte_length": 0,
+            "sha256": "",
+            "archive_path": "",
+            "status": "FAILED",
+            "error": "HTTP 404",
+        }
+
+    monkeypatch.setattr(backfill_module, "probe_one", failed_capture)
+    report = backfill_module.backfill_quarter(
+        calendar, "NIFTY50", "2018-03-27", "2018-03-29",
+        tmp_path / "failed-output", holidays, sleep_seconds=0,
+    )
+
+    assert report["sessions_selected"] == 2
+    assert report["sessions_captured"] == 0
+    assert report["sessions_failed"] == 2
+    assert report["capture_complete"] is False
+    assert report["scope_complete"] is False

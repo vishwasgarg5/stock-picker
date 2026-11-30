@@ -56,6 +56,55 @@ DATASETS: tuple[dict[str, Any], ...] = (
         "identity": "event_level_source_evidence_required",
     },
     {
+        "dataset": "captured_source_document_manifest",
+        "path": "research_model/schemas/historical_source_documents.csv",
+        "required_columns": [
+            "document_id", "source_id", "venue", "source_class", "canonical_url",
+            "retrieved_url", "retrieved_at_utc", "content_type", "byte_length",
+            "sha256", "archive_path", "capture_method", "capture_status",
+        ],
+        "row_required_columns": [
+            "document_id", "source_id", "venue", "source_class", "canonical_url",
+            "retrieved_url", "retrieved_at_utc", "content_type", "byte_length",
+            "sha256", "archive_path", "capture_method", "capture_status",
+        ],
+        "identity": "captured_unreviewed_document_manifest_not_archive_byte_verification",
+    },
+    {
+        "dataset": "identity_source_registry",
+        "path": "research_model/schemas/identity_source_registry.csv",
+        "required_columns": [
+            "source_id", "venue", "source_class", "source_name", "canonical_url",
+            "authority_scope", "available_fields", "effective_date_basis",
+            "retrieval_method", "review_status", "reviewed_by", "reviewed_at_utc", "notes",
+        ],
+        "row_required_columns": ["source_id", "venue", "source_class", "source_name", "canonical_url", "review_status"],
+        "identity": "discovery_registry_not_approved_authoritative_sources",
+    },
+    {
+        "dataset": "security_identity_history_schema",
+        "path": "research_model/schemas/security_identity_history.csv",
+        "required_columns": [
+            "venue", "source_id", "isin", "symbol", "series", "security_code",
+            "valid_from", "valid_to", "source_name", "source_url",
+            "source_document_sha256", "retrieved_at_utc", "evidence_reference",
+            "verification_status", "reviewed_by", "reviewed_at_utc",
+        ],
+        "identity": "schema_template_only_no_identity_intervals",
+    },
+    {
+        "dataset": "corporate_action_event_schema",
+        "path": "research_model/schemas/corporate_action_events.csv",
+        "required_columns": [
+            "isin", "symbol", "series", "security_code", "action_type", "ex_date",
+            "announcement_date", "record_date", "payment_date", "cash_amount",
+            "currency", "split_numerator", "split_denominator", "source_name",
+            "source_url", "source_document_sha256", "retrieved_at_utc",
+            "evidence_reference", "verification_status", "reviewed_by", "reviewed_at_utc",
+        ],
+        "identity": "schema_template_only_no_corporate_action_events",
+    },
+    {
         "dataset": "point_in_time_security_identity",
         "path": "data/security_identity_history.csv",
         "required_columns": [

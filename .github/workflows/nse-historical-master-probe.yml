@@ -8,6 +8,7 @@ on:
       - "research_model/data_sources/nse_security_master_probe.py"
       - "research_model/data_sources/nse_legacy_master_route_probe.py"
       - "research_model/data_sources/nse_mii_parser.py"
+      - "research_model/data_sources/nse_historical_bhavcopy_probe.py"
       - ".github/workflows/nse-historical-master-probe.yml"
   pull_request:
     paths:
@@ -64,6 +65,9 @@ jobs:
       - name: Probe documented legacy monthly Masters routes
         continue-on-error: true
         run: python -m research_model.data_sources.nse_legacy_master_route_probe --effective-months 1999-03 2020-03 2024-02 --output /tmp/nse-legacy-master-probe
+      - name: Probe legacy and modern daily NSE bhavcopy archives
+        continue-on-error: true
+        run: python -m research_model.data_sources.nse_historical_bhavcopy_probe --dates 2018-03-28 2020-03-31 2024-07-05 2024-07-08 2026-11-27 --output /tmp/nse-bhavcopy-probe
       - name: Upload raw captures and probe reports
         if: always()
         uses: actions/upload-artifact@v6
@@ -72,4 +76,5 @@ jobs:
           path: |
             /tmp/nse-master-probe/
             /tmp/nse-legacy-master-probe/
+            /tmp/nse-bhavcopy-probe/
           if-no-files-found: error

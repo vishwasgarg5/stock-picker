@@ -10,6 +10,8 @@ import hashlib
 import json
 import mimetypes
 import re
+import ssl
+import certifi
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -37,6 +39,7 @@ def capture() -> dict:
     with DISCOVERY.open("r", encoding="utf-8-sig", newline="") as handle:
         leads = list(csv.DictReader(handle))
     rows, failures, skipped = [], [], []
+    ssl_context = ssl.create_default_context(cafile=certifi.where())
     for lead in leads:
         status = lead["discovery_status"]
         if status != "OFFICIAL_SOURCE_DISCOVERED_NOT_CAPTURED":
@@ -50,7 +53,7 @@ def capture() -> dict:
         retrieved_at = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
         try:
             request = Request(url, headers={"User-Agent": "stock-picker-research-evidence-capture/1.0", "Accept": "application/pdf,text/html,*/*"})
-            with urlopen(request, timeout=45) as response:
+            with urlopen(request, timeout=45, context=ssl_context) as response:
                 body = response.read()
                 final_url = response.geturl()
                 http_status = response.status

@@ -106,8 +106,14 @@ class IdentityHistoryTests(unittest.TestCase):
             manifest, archive_root = self.write_document_manifest(directory)
             (archive_root / "nse/master.csv").write_bytes(b"tampered-source-bytes")
             report = validate_identity_history(identity, manifest, archive_root)
-            self.assertTrue(any("byte length mismatch" in error for error in report["errors"]))
             self.assertTrue(any("SHA-256 mismatch" in error for error in report["errors"]))
+
+    def test_archive_byte_length_mismatch_is_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            identity = self.write_rows(directory, [identity_row()])
+            manifest, archive_root = self.write_document_manifest(directory, byte_length=1)
+            report = validate_identity_history(identity, manifest, archive_root)
+            self.assertTrue(any("byte length mismatch" in error for error in report["errors"]))
 
     def test_archive_path_traversal_is_rejected(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -96,6 +96,7 @@ def load_session_dates(
         current = date.fromordinal(current.toordinal() + 1)
     if not expected:
         raise ValueError(f"No NSE CM weekday sessions found between {start_date} and {end_date}")
+    return expected
 
 
 

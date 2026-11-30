@@ -21,6 +21,7 @@ REQUIRED_COLUMNS = (
     "evidence_reference", "verification_status", "reviewed_by", "reviewed_at_utc",
 )
 STATUSES = {"UNREVIEWED", "PENDING", "INDEPENDENTLY_VERIFIED", "REJECTED"}
+SOURCE_DOCUMENT_COLUMNS = {"document_id", "source_id", "venue", "canonical_url", "retrieved_url", "sha256", "capture_status"}
 ISIN_RE = re.compile(r"^[A-Z]{2}[A-Z0-9]{9}[0-9]$")
 SHA_RE = re.compile(r"^[0-9a-f]{64}$")
 
@@ -79,7 +80,12 @@ def validate_identity_history(path: str | Path, source_documents: str | Path | N
     if source_documents is not None:
         source_documents_by_hash = defaultdict(list)
         with Path(source_documents).open("r", encoding="utf-8-sig", newline="") as manifest_handle:
-            for document in csv.DictReader(manifest_handle):
+            manifest_reader = csv.DictReader(manifest_handle)
+            manifest_columns = set(manifest_reader.fieldnames or [])
+            missing_manifest_columns = sorted(SOURCE_DOCUMENT_COLUMNS - manifest_columns)
+            if missing_manifest_columns:
+                errors.append("source-document manifest missing required columns: " + ", ".join(missing_manifest_columns))
+            for document in manifest_reader:
                 digest = (document.get("sha256") or "").strip().lower()
                 if digest:
                     source_documents_by_hash[digest].append({

@@ -1,6 +1,6 @@
 """Audit Q1-Q2 2018 index-calendar gaps and identity transition candidates.
 
-This produces review candidates only. It never creates identity validity intervals,
+This produces review candidates only. Run after both quarter partitions have been captured. It never creates identity validity intervals,
 links different ISINs, or repairs index OHLCV values.
 """
 from __future__ import annotations

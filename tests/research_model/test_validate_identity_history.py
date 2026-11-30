@@ -13,7 +13,7 @@ def identity_row(**updates):
         "isin": "INE009A01021", "symbol": "INFY", "series": "EQ",
         "security_code": "500209", "valid_from": "2020-01-01", "valid_to": "2022-12-31",
         "source_name": "Official exchange master", "source_url": "https://example.invalid/master",
-        "source_document_sha256": "b" * 64, "retrieved_at_utc": "2023-01-01T00:00:00Z",
+        "source_document_sha256": "2d3f5c42b11ca15a77af1f8cb0f078d4c5b4ec24302b10feda2542b9cf84c0c7", "retrieved_at_utc": "2023-01-01T00:00:00Z",
         "evidence_reference": "master-row-1", "verification_status": "PENDING",
         "reviewed_by": "", "reviewed_at_utc": "",
     }

@@ -25,6 +25,7 @@ DATASETS: tuple[dict[str, Any], ...] = (
         "dataset": "historical_listing_provenance",
         "path": "data/historical_listing_provenance.csv",
         "required_columns": ["symbol", "event_type", "evidence_exchange", "evidence_url", "classification_status"],
+        "row_required_columns": ["symbol", "event_type", "classification_status"],
         "identity": "case_evidence_not_complete_identity_intervals",
     },
     {
@@ -82,6 +83,7 @@ def inspect_csv(root: Path, specification: dict[str, Any]) -> dict[str, Any]:
         "identity_scope": specification["identity"],
         "required_columns": specification["required_columns"],
         "row_count": 0,
+        "columns": [],
         "missing_columns": list(specification["required_columns"]),
         "invalid_required_rows": None,
         "sha256": None,
@@ -100,6 +102,8 @@ def inspect_csv(root: Path, specification: dict[str, Any]) -> dict[str, Any]:
         with path.open("r", encoding="utf-8-sig", newline="") as handle:
             reader = csv.DictReader(handle)
             columns = reader.fieldnames or []
+            result["columns"] = columns
+            row_required = specification.get("row_required_columns", specification["required_columns"])
             result["missing_columns"] = [
                 column for column in specification["required_columns"] if column not in columns
             ]
@@ -108,7 +112,7 @@ def inspect_csv(root: Path, specification: dict[str, Any]) -> dict[str, Any]:
             for row in reader:
                 row_count += 1
                 if any(not str(row.get(column, "") or "").strip()
-                       for column in specification["required_columns"]):
+                       for column in row_required):
                     invalid_rows += 1
             result["row_count"] = row_count
             result["invalid_required_rows"] = invalid_rows
@@ -143,17 +147,17 @@ def build_inventory(root: str | Path) -> dict[str, Any]:
         "repository_root": str(repository_root),
         "datasets_total": len(records),
         "status_counts": counts,
+        "inventory_complete": all(record["status"] == "POPULATED_UNVERIFIED" for record in records),
         "promotion_ready": False,
-        "promotion_blockers": [
-            record["dataset"] for record in records
-            if record["status"] != "POPULATED_UNVERIFIED"
-        ],
+        "promotion_blockers": [record["dataset"] for record in records],
         "datasets": records,
         "important_note": (
             "POPULATED_UNVERIFIED means rows and required columns exist; it does not "
             "mean source documents, point-in-time correctness, or historical completeness "
             "have been independently verified. A normalized-file SHA-256 is not a source "
-            "document hash."
+            "document hash. This inventory is never a promotion approval; every listed "
+            "dataset remains a promotion blocker until its source evidence is independently "
+            "verified and the dedicated readiness gate records that verification."
         ),
     }
 

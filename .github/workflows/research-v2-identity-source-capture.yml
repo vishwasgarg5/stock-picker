@@ -25,6 +25,8 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: "3.11"
+      - name: Install trusted certificate bundle
+        run: python -m pip install --disable-pip-version-check certifi
       - name: Capture official discovery leads
         run: python -m research_model.data_sources.capture_identity_primary_sources
       - name: Verify archive byte hashes

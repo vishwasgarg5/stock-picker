@@ -1,7 +1,7 @@
-import csv
 import io
 import zipfile
-from pathlib import Path
+
+import pytest
 
 from research_model.data_sources.nse_bhavcopy_backfill import backfill_quarter, load_session_dates
 
@@ -46,18 +46,40 @@ def make_calendar(path):
     )
 
 
-def test_load_session_dates_filters_index_and_range(tmp_path):
+def make_holidays(path):
+    source = "https://nsearchives.nseindia.com/content/circulars/CMTR36475.pdf"
+    path.write_text(
+        "calendar_year,date,exchange,segment,holiday_name,source_url,source_reference,coverage_status\n"
+        f"2018,2018-01-26,NSE,CM,Republic Day,{source},NSE/CMTR/36475,VERIFIED_COMPLETE\n"
+        f"2018,2018-02-13,NSE,CM,Mahashivratri,{source},NSE/CMTR/36475,VERIFIED_COMPLETE\n"
+        f"2018,2018-03-02,NSE,CM,Holi,{source},NSE/CMTR/36475,VERIFIED_COMPLETE\n"
+        f"2018,2018-03-29,NSE,CM,Mahavir Jayanti,{source},NSE/CMTR/36475,VERIFIED_COMPLETE\n"
+        f"2018,2018-03-30,NSE,CM,Good Friday,{source},NSE/CMTR/36475,VERIFIED_COMPLETE\n",
+        encoding="utf-8",
+    )
+
+
+def test_load_session_dates_filters_index_range_weekends_and_holidays(tmp_path):
     calendar = tmp_path / "index_ohlcv.csv"
     make_calendar(calendar)
-    assert load_session_dates(calendar, "NIFTY50", "2018-03-28", "2018-03-28") == ["2018-03-28"]
+    with calendar.open("a", encoding="utf-8") as handle:
+        handle.write("2018-03-25,NIFTY50,^NSEI,1,1,1,1,0,test\n")
+        handle.write("2018-02-13,NIFTY50,^NSEI,1,1,1,1,0,test\n")
+        handle.write("2018-03-29,BANKNIFTY,^NSEBANK,1,1,1,1,0,test\n")
+    holidays = tmp_path / "holidays.csv"
+    make_holidays(holidays)
+
+    assert load_session_dates(calendar, "NIFTY50", "2018-03-28", "2018-03-29", holidays) == ["2018-03-28"]
 
 
 def test_backfill_writes_raw_partition_normalized_rows_and_manifest(tmp_path):
     calendar = tmp_path / "index_ohlcv.csv"
     make_calendar(calendar)
+    holidays = tmp_path / "holidays.csv"
+    make_holidays(holidays)
     report = backfill_quarter(
         calendar, "NIFTY50", "2018-03-28", "2018-03-29",
-        tmp_path / "output", max_dates=1, sleep_seconds=0,
+        tmp_path / "output", holidays, max_dates=1, sleep_seconds=0,
         client=Client(zipped_csv()), sleep_fn=lambda _: None,
     )
     root = tmp_path / "output"
@@ -71,23 +93,20 @@ def test_backfill_writes_raw_partition_normalized_rows_and_manifest(tmp_path):
     assert (root / "reports/year=2018/quarter=Q1/backfill_report.json").is_file()
 
 
-def test_no_sessions_fails_clearly(tmp_path):
+def test_missing_holiday_coverage_fails_closed(tmp_path):
     calendar = tmp_path / "index_ohlcv.csv"
     make_calendar(calendar)
-    try:
-        load_session_dates(calendar, "NIFTY50", "2019-01-01", "2019-01-31")
-    except ValueError as exc:
-        assert "No NIFTY50 trading dates" in str(exc)
-    else:
-        raise AssertionError("expected no-session failure")
+    holidays = tmp_path / "holidays.csv"
+    make_holidays(holidays)
+    with pytest.raises(ValueError, match="No verified NSE CM holiday coverage for 2019"):
+        load_session_dates(calendar, "NIFTY50", "2019-01-01", "2019-01-31", holidays)
 
 
 def test_backfill_rejects_ranges_crossing_quarter_boundaries(tmp_path):
     calendar = tmp_path / "index_ohlcv.csv"
     make_calendar(calendar)
-    import pytest
     with pytest.raises(ValueError, match="same calendar quarter"):
         backfill_quarter(
             calendar, "NIFTY50", "2018-03-28", "2018-04-02",
-            tmp_path / "output", sleep_seconds=0,
+            tmp_path / "output", tmp_path / "holidays.csv", sleep_seconds=0,
         )

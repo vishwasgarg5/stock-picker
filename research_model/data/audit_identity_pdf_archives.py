@@ -18,6 +18,8 @@ from typing import Any
 
 from pypdf import PdfReader
 
+from research_model.data.validate_identity_history import valid_isin
+
 ISIN_RE = re.compile(r"\b[A-Z]{2}[A-Z0-9]{9}[0-9]\b")
 
 
@@ -62,11 +64,29 @@ def audit(manifest_path: Path, archive_root: Path, candidates_path: Path | None 
         try:
             reader = PdfReader(BytesIO(data), strict=False)
             page_texts = [page.extract_text() or "" for page in reader.pages]
-            normalized_text = "\n".join(" ".join(text.split()) for text in page_texts)
-            found_isins = sorted(set(ISIN_RE.findall(normalized_text)))
+            normalized_pages = [" ".join(text.split()) for text in page_texts]
+            normalized_text = "\n".join(normalized_pages)
+            compact_pages = [re.sub(r"[^A-Z0-9]", "", text.upper()) for text in normalized_pages]
+            compact_text = "".join(compact_pages)
+            found_isins = sorted({
+                isin for isin in ISIN_RE.findall(compact_text) if valid_isin(isin)
+            })
             candidate = expected.get(row.get("symbol", ""), {})
             old_isin = candidate.get("old_isin", "")
             new_isin = candidate.get("new_isin", "")
+            old_pages = [index + 1 for index, text in enumerate(compact_pages) if old_isin and old_isin in text]
+            new_pages = [index + 1 for index, text in enumerate(compact_pages) if new_isin and new_isin in text]
+            isin_label_contexts = []
+            for page_number, page_text in enumerate(normalized_pages, start=1):
+                for match in re.finditer(r"ISIN", page_text, flags=re.IGNORECASE):
+                    isin_label_contexts.append({
+                        "page": page_number,
+                        "context": " ".join(page_text[max(0, match.start() - 100):match.end() + 160].split()),
+                    })
+                    if len(isin_label_contexts) >= 8:
+                        break
+                if len(isin_label_contexts) >= 8:
+                    break
             documents.append({
                 "document_id": row["document_id"],
                 "symbol": row["symbol"],
@@ -80,10 +100,13 @@ def audit(manifest_path: Path, archive_root: Path, candidates_path: Path | None 
                 "isin_candidates": found_isins,
                 "expected_old_isin": old_isin,
                 "expected_new_isin": new_isin,
-                "old_isin_found": bool(old_isin and old_isin in normalized_text),
-                "new_isin_found": bool(new_isin and new_isin in normalized_text),
+                "old_isin_found": bool(old_isin and old_isin in compact_text),
+                "new_isin_found": bool(new_isin and new_isin in compact_text),
+                "old_isin_pages": old_pages,
+                "new_isin_pages": new_pages,
                 "old_isin_context": _snippet(normalized_text, old_isin) if old_isin else "",
                 "new_isin_context": _snippet(normalized_text, new_isin) if new_isin else "",
+                "isin_label_contexts": isin_label_contexts,
             })
         except Exception as exc:
             errors.append(f"{row.get('document_id')}: PDF text extraction failed: {type(exc).__name__}: {exc}")

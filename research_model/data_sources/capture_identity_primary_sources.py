@@ -12,6 +12,8 @@ import mimetypes
 import re
 import ssl
 import certifi
+import subprocess
+import tempfile
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -33,6 +35,33 @@ FIELDS = [
 
 def safe_name(value: str) -> str:
     return re.sub(r"[^A-Za-z0-9._-]+", "_", value).strip("_")
+
+
+def curl_fallback(url: str, headers: dict[str, str]) -> tuple[bytes, str, int, str]:
+    """Fetch with curl as a final fallback; TLS and HTTPS redirect checks stay enabled."""
+    with tempfile.TemporaryDirectory() as temporary_directory:
+        output_path = Path(temporary_directory) / "response.bin"
+        command = [
+            "curl", "--silent", "--show-error", "--location",
+            "--max-redirs", "10", "--connect-timeout", "20", "--max-time", "120",
+            "--proto", "=https", "--proto-redir", "=https",
+            "--cacert", certifi.where(), "--output", str(output_path),
+            "--write-out", "\\n%{http_code}\\n%{content_type}\\n%{url_effective}",
+        ]
+        for name, value in headers.items():
+            command.extend(["--header", f"{name}: {value}"])
+        command.append(url)
+        result = subprocess.run(command, capture_output=True, text=True, check=False)
+        if result.returncode != 0:
+            raise RuntimeError(f"curl fallback failed ({result.returncode}): {result.stderr.strip()}")
+        metadata = result.stdout.strip().splitlines()
+        if len(metadata) < 3:
+            raise RuntimeError("curl fallback did not return HTTP metadata")
+        http_status = int(metadata[-3])
+        content_type = metadata[-2].split(";", 1)[0].strip().lower()
+        final_url = metadata[-1].strip()
+        body = output_path.read_bytes() if output_path.exists() else b""
+        return body, final_url, http_status, content_type
 
 
 def capture() -> dict:
@@ -61,53 +90,54 @@ def capture() -> dict:
                 "User-Agent": "stock-picker-research-evidence-capture/1.0",
                 "Accept": "application/pdf,text/html,*/*",
             }
-            request = Request(url, headers=headers)
+            browser_headers = {
+                "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                "Accept": "application/pdf,application/octet-stream;q=0.9,*/*;q=0.8",
+                "Accept-Encoding": "identity",
+                "Accept-Language": "en-US,en;q=0.9",
+                "Referer": url,
+                "Connection": "close",
+            }
+            body = b""
+            final_url = url
+            http_status = 0
+            content_type = ""
             try:
-                response_context = urlopen(request, timeout=45, context=ssl_context)
-            except HTTPError as exc:
-                # Retry selected CDN/access denials once with browser headers.
-                # Certificate and hostname verification remain enabled.
-                if exc.code not in (403, 404, 415):
+                with urlopen(Request(url, headers=headers), timeout=45, context=ssl_context) as response:
+                    body = response.read()
+                    final_url = response.geturl()
+                    http_status = response.status
+                    content_type = response.headers.get("Content-Type", "").split(";")[0].strip().lower()
+            except HTTPError as first_error:
+                if first_error.code not in (403, 404, 415):
                     raise
-                exc.close()
-                retry_headers = {
-                    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-                    "Accept": "application/pdf,application/octet-stream;q=0.9,*/*;q=0.8",
-                    "Referer": "https://www.lumaxworld.in/lumaxautotech/annual-report.html" if lead["symbol"] == "LUMAXTECH" else url,
-                    "Accept-Language": "en-US,en;q=0.9",
-                    "Connection": "close",
-                }
-                response_context = urlopen(
-                    Request(url, headers=retry_headers), timeout=60, context=ssl_context
-                )
-            except (ConnectionError, TimeoutError, OSError) as first_error:
-                # Some official archive/CDN endpoints close the first connection.
-                # Retry with browser-like headers and a fresh TLS-verified session.
-                retry_headers = {
-                    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-                    "Accept": "application/pdf,application/octet-stream;q=0.9,*/*;q=0.8",
-                    "Accept-Encoding": "identity",
-                    "Accept-Language": "en-US,en;q=0.9",
-                    "Connection": "close",
-                }
-                last_error = first_error
+                first_error.close()
+                try:
+                    with urlopen(Request(url, headers=browser_headers), timeout=60, context=ssl_context) as response:
+                        body = response.read()
+                        final_url = response.geturl()
+                        http_status = response.status
+                        content_type = response.headers.get("Content-Type", "").split(";")[0].strip().lower()
+                except (HTTPError, ConnectionError, TimeoutError, OSError):
+                    body, final_url, http_status, content_type = curl_fallback(url, browser_headers)
+            except (ConnectionError, TimeoutError, OSError):
+                # Retry with browser-like headers, then use curl with its normal TLS verification.
                 response_context = None
                 for retry in range(2):
                     time.sleep(2 * (retry + 1))
                     try:
-                        response_context = urlopen(
-                            Request(url, headers=retry_headers), timeout=60, context=ssl_context
-                        )
+                        response_context = urlopen(Request(url, headers=browser_headers), timeout=60, context=ssl_context)
                         break
-                    except (ConnectionError, TimeoutError, OSError) as retry_error:
-                        last_error = retry_error
-                if response_context is None:
-                    raise last_error
-            with response_context as response:
-                body = response.read()
-                final_url = response.geturl()
-                http_status = response.status
-                content_type = response.headers.get("Content-Type", "").split(";")[0].strip().lower()
+                    except (HTTPError, ConnectionError, TimeoutError, OSError):
+                        continue
+                if response_context is not None:
+                    with response_context as response:
+                        body = response.read()
+                        final_url = response.geturl()
+                        http_status = response.status
+                        content_type = response.headers.get("Content-Type", "").split(";")[0].strip().lower()
+                else:
+                    body, final_url, http_status, content_type = curl_fallback(url, browser_headers)
             if http_status != 200 or not body:
                 raise ValueError(f"unexpected HTTP status/body: {http_status}/{len(body)}")
             if urlparse(final_url).scheme != "https":

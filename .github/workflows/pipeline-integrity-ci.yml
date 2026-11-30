@@ -93,6 +93,7 @@ on:
   pull_request:
     paths:
       - "src/market_calendar.py"
+      - ".github/workflows/weekend-data-audit.yml"
       - "tests/test_market_calendar.py"
       - ".github/workflows/pipeline-integrity-ci.yml"
       - ".github/workflows/daily.yml"

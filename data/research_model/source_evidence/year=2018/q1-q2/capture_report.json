@@ -1,28 +1,12 @@
 {
   "all_captures_unreviewed": true,
-  "captured": 8,
+  "captured": 11,
   "corporate_action_events_approved": 0,
-  "failed": 3,
-  "failures": [
-    {
-      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)>",
-      "symbol": "CONCOR",
-      "url": "https://www.concorindia.co.in/AR1516/AR201718.pdf"
-    },
-    {
-      "error": "HTTP Error 415: Unsupported Media Type",
-      "symbol": "LUMAXTECH",
-      "url": "https://www.lumaxworld.in/lumaxautotech/downloads/annual-report-2017-2018.pdf"
-    },
-    {
-      "error": "HTTP Error 404: Not Found",
-      "symbol": "UNIPLY",
-      "url": "https://uniplyindustrieslimited.com/wp-content/uploads/2024/07/Annual-Report-2018-2019.pdf"
-    }
-  ],
+  "failed": 0,
+  "failures": [],
   "identity_intervals_created": 0,
   "manifest": "data/research_model/source_evidence/year=2018/q1-q2/capture_manifest.csv",
   "official_leads": 11,
   "skipped_non_official": [],
-  "status": "CAPTURE_INCOMPLETE"
+  "status": "CAPTURE_REVIEW_REQUIRED"
 }

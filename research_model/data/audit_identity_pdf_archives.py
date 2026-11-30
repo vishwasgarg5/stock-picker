@@ -18,7 +18,7 @@ from typing import Any
 
 from pypdf import PdfReader
 
-ISIN_RE = re.compile(r"\\b[A-Z]{2}[A-Z0-9]{9}[0-9]\\b")
+ISIN_RE = re.compile(r"\b[A-Z]{2}[A-Z0-9]{9}[0-9]\b")
 
 
 def _snippet(text: str, isin: str) -> str:
@@ -41,7 +41,7 @@ def audit(manifest_path: Path, archive_root: Path, candidates_path: Path | None 
         if "pdf" not in (row.get("content_type") or "").lower() and not row.get("archive_path", "").lower().endswith(".pdf"):
             continue
         relative = (row.get("archive_path") or "").strip()
-        safe = bool(relative) and not PurePosixPath(relative).is_absolute() and ".." not in PurePosixPath(relative).parts and "\\\\" not in relative
+        safe = bool(relative) and not PurePosixPath(relative).is_absolute() and ".." not in PurePosixPath(relative).parts and "\\" not in relative
         if not safe:
             errors.append(f"{row.get('document_id')}: unsafe archive path")
             continue
@@ -62,7 +62,7 @@ def audit(manifest_path: Path, archive_root: Path, candidates_path: Path | None 
         try:
             reader = PdfReader(BytesIO(data), strict=False)
             page_texts = [page.extract_text() or "" for page in reader.pages]
-            normalized_text = "\\n".join(" ".join(text.split()) for text in page_texts)
+            normalized_text = "\n".join(" ".join(text.split()) for text in page_texts)
             found_isins = sorted(set(ISIN_RE.findall(normalized_text)))
             candidate = expected.get(row.get("symbol", ""), {})
             old_isin = candidate.get("old_isin", "")
@@ -105,7 +105,7 @@ def main() -> int:
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
     report = audit(args.manifest, args.archive_root, args.candidates)
-    args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+    args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2, sort_keys=True))
     return 0 if report["status"] == "PASS" else 1
 

@@ -76,8 +76,8 @@ def test_case_inventory_allows_intentionally_unresolved_evidence_fields(tmp_path
     path = tmp_path / "data" / "cases.csv"
     path.parent.mkdir()
     path.write_text(
-        "symbol,event_type,evidence_exchange,evidence_url,classification_status\\n"
-        "ABC,UNRESOLVED,,,NEEDS_REVIEW\\n",
+        "symbol,event_type,evidence_exchange,evidence_url,classification_status\n"
+        "ABC,UNRESOLVED,,,NEEDS_REVIEW\n",
         encoding="utf-8",
     )
     record = inspect_csv(tmp_path, {

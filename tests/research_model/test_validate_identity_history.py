@@ -194,8 +194,8 @@ class IdentityHistoryTests(unittest.TestCase):
     def test_identity_source_id_must_match_manifest_even_when_venue_matches(self):
         with tempfile.TemporaryDirectory() as directory:
             identity = self.write_rows(directory, [identity_row(source_id="BSE_STANDARD_SECURITY_MASTER_FORMAT")])
-            manifest = self.write_document_manifest(directory)
-            report = validate_identity_history(identity, manifest)
+            manifest, archive_root = self.write_document_manifest(directory)
+            report = validate_identity_history(identity, manifest, archive_root)
             self.assertTrue(any(
                 "source_id and venue do not match" in error
                 for error in report["errors"]

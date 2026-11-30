@@ -65,3 +65,13 @@ def test_duplicate_symbol_series_is_rejected():
 def test_non_https_source_is_rejected():
     with pytest.raises(ValueError, match="HTTPS"):
         parse_nse_mii_security_file(fixture_bytes(), "2026-11-27", "http://example.com/master.gz")
+
+
+def test_invalid_exchange_placeholder_is_preserved_but_not_mistaken_for_isin():
+    payload = gzip.compress(
+        b"FinInstrmId,TckrSymb,SctySrs,FinInstrmNm,ISIN,ListgDt,RmvlDt,RadmssnDt,DelFlg\\n"
+        b"1,DUMMY,EQ,DUMMY SECURITY,DUMMYSAN005,0,0,0,N\\n"
+    )
+    rows = parse_nse_mii_security_file(payload, "2026-11-27", SOURCE)
+    assert rows[0]["isin"] == "DUMMYSAN005"
+    assert rows[0]["isin_status"] == "INVALID_FORMAT_OR_CHECKSUM"

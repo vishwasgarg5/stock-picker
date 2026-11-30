@@ -92,6 +92,8 @@ on:
       - "tests/test_phase131_execution_cost_provenance.py"
   pull_request:
     paths:
+      - "src/market_calendar.py"
+      - "tests/test_market_calendar.py"
       - ".github/workflows/pipeline-integrity-ci.yml"
       - ".github/workflows/daily.yml"
       - "src/selection_validation.py"

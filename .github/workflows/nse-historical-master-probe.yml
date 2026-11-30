@@ -13,6 +13,7 @@ on:
     paths:
       - "research_model/data_sources/nse_security_master_probe.py"
       - "research_model/data_sources/nse_legacy_master_route_probe.py"
+      - "research_model/data_sources/nse_mii_parser.py"
       - ".github/workflows/nse-historical-master-probe.yml"
   workflow_dispatch:
 
@@ -55,7 +56,7 @@ jobs:
                   "unique_symbols": len({row["symbol"] for row in rows}),
                   "unique_isins": len({row["isin"] for row in rows if row["isin"]}),
               })
-          (root / "parser_validation_summary.json").write_text(json.dumps(summaries, indent=2) + "\\n")
+          (root / "parser_validation_summary.json").write_text(json.dumps(summaries, indent=2) + "\n")
           print(json.dumps(summaries, indent=2))
           PY
       - name: Probe documented legacy monthly Masters routes

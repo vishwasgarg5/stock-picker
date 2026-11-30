@@ -32,7 +32,7 @@ jobs:
       - name: Probe representative historical NSE master dates
         run: |
           python -m research_model.data_sources.nse_security_master_probe \
-            --dates 2026-11-27 2025-09-30 2020-03-31 2018-03-28 \
+            --dates 2026-11-27 2025-09-30 2024-02-05 2024-02-06 \
             --output /tmp/nse-master-probe
       - name: Upload raw captures and probe report
         if: always()

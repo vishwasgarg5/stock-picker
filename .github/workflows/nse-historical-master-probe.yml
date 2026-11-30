@@ -1,0 +1,43 @@
+name: NSE Historical Security-Master Archive Probe
+
+on:
+  push:
+    branches:
+      - research/v2-improvement-spec
+    paths:
+      - "research_model/data_sources/nse_security_master_probe.py"
+      - ".github/workflows/nse-historical-master-probe.yml"
+  pull_request:
+    paths:
+      - "research_model/data_sources/nse_security_master_probe.py"
+      - ".github/workflows/nse-historical-master-probe.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe-official-archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout research branch
+        uses: actions/checkout@v6
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Install HTTP dependency
+        run: python -m pip install --upgrade pip requests
+      - name: Probe representative historical NSE master dates
+        run: |
+          python -m research_model.data_sources.nse_security_master_probe \
+            --dates 2026-11-27 2025-09-30 2020-03-31 2018-03-28 \
+            --output /tmp/nse-master-probe
+      - name: Upload raw captures and probe report
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: nse-historical-master-probe
+          path: /tmp/nse-master-probe/
+          if-no-files-found: error

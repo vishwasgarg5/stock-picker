@@ -13,7 +13,7 @@ import io
 import json
 import zipfile
 from collections import defaultdict
-from datetime import date, timedelta
+from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -57,7 +57,7 @@ def read_archive(path: Path, expected_date: str) -> list[dict[str, str]]:
         raise ValueError(f"{path}: legacy NSE bhavcopy schema missing {sorted(required)}")
     result = []
     for row in reader:
-        observed_date = date.strptime(row["TIMESTAMP"].strip(), "%d-%b-%Y").isoformat()
+        observed_date = datetime.strptime(row["TIMESTAMP"].strip(), "%d-%b-%Y").date().isoformat()
         if observed_date != expected_date:
             raise ValueError(f"{path}: row date {observed_date} != manifest date {expected_date}")
         result.append({
@@ -115,7 +115,9 @@ def assess_candidate(candidate: dict[str, str], sessions: list[str],
     old_rows = [r for r in all_rows if r["isin"] == old_isin]
     new_rows = [r for r in all_rows if r["isin"] == new_isin]
     other_rows = [r for r in all_rows if r["isin"] not in {old_isin, new_isin}]
-    window_dates = [d for d in sessions if old_date <= d <= new_date]
+    old_index = sessions.index(old_date) if old_date in sessions else 0
+    new_index = sessions.index(new_date) if new_date in sessions else len(sessions) - 1
+    window_dates = sessions[max(0, old_index - 5):min(len(sessions), new_index + 6)]
     daily = []
     for day in window_dates:
         rows = rows_by_date.get(day, [])

@@ -1,0 +1,57 @@
+name: V2 2018 Index and Identity Evidence Audit
+
+on:
+  push:
+    branches:
+      - research/v2-improvement-spec
+    paths:
+      - "research_model/data_sources/audit_index_identity_coverage.py"
+      - ".github/workflows/research-v2-index-identity-audit.yml"
+      - "data/research_model/normalized/year=2018/**"
+      - "data/research_model/manifests/year=2018/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout isolated research branch
+        uses: actions/checkout@v6
+        with:
+          ref: research/v2-improvement-spec
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Audit index gaps and identity transitions
+        run: |
+          python -m research_model.data_sources.audit_index_identity_coverage \
+            --index data/index_ohlcv.csv \
+            --data-root data/research_model \
+            --output data/research_model/reviews/year=2018/q1-q2
+      - name: Commit review-only evidence
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/research_model/reviews/year=2018/q1-q2
+          if git diff --cached --quiet; then
+            echo "No review evidence changes."
+          else
+            git commit -m "data(research): record 2018 index and identity review candidates"
+            git fetch origin research/v2-improvement-spec
+            git rebase origin/research/v2-improvement-spec
+            git push origin HEAD:research/v2-improvement-spec
+          fi
+      - name: Upload audit evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: 2018-index-identity-review
+          path: data/research_model/reviews/year=2018/q1-q2/
+          if-no-files-found: error
+          retention-days: 90

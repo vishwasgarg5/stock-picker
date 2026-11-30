@@ -1,0 +1,53 @@
+name: V2 Identity Evidence Linkage Validation
+
+on:
+  push:
+    branches:
+      - research/identity-evidence-linkage
+    paths:
+      - "research_model/data/validate_identity_history.py"
+      - "tests/research_model/test_validate_identity_history.py"
+      - "research_model/schemas/security_identity_history.csv"
+      - "data/research_model/source_evidence/year=2018/q1-q2/identity_source_document_manifest.csv"
+      - ".github/workflows/research-v2-identity-evidence-linkage.yml"
+  pull_request:
+    branches:
+      - research/v2-improvement-spec
+    paths:
+      - "research_model/data/validate_identity_history.py"
+      - "tests/research_model/test_validate_identity_history.py"
+      - "research_model/schemas/security_identity_history.csv"
+      - "data/research_model/source_evidence/year=2018/q1-q2/identity_source_document_manifest.csv"
+      - ".github/workflows/research-v2-identity-evidence-linkage.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  identity-evidence-linkage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Run identity evidence linkage regression tests
+        run: python -m unittest tests.research_model.test_validate_identity_history -v
+      - name: Validate identity history against normalized source manifest
+        run: |
+          python -m research_model.data.validate_identity_history \
+            research_model/schemas/security_identity_history.csv \
+            --source-documents data/research_model/source_evidence/year=2018/q1-q2/identity_source_document_manifest.csv \
+            --output identity-evidence-linkage-report.json
+      - name: Upload validation report
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: identity-evidence-linkage-report
+          path: identity-evidence-linkage-report.json
+          if-no-files-found: error
+          retention-days: 90

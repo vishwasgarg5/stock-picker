@@ -61,14 +61,17 @@ def capture() -> dict:
             try:
                 response_context = urlopen(request, timeout=45, context=ssl_context)
             except HTTPError as exc:
-                # Retry a CDN 415 once with browser headers; TLS remains fully verified.
-                if exc.code != 415:
+                # Retry selected CDN/access denials once with browser headers.
+                # Certificate and hostname verification remain enabled.
+                if exc.code not in (403, 415):
                     raise
                 exc.close()
                 retry_headers = {
                     "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
                     "Accept": "application/pdf,application/octet-stream;q=0.9,*/*;q=0.8",
                     "Referer": "https://www.lumaxworld.in/lumaxautotech/annual-report.html" if lead["symbol"] == "LUMAXTECH" else url,
+                    "Accept-Language": "en-US,en;q=0.9",
+                    "Connection": "close",
                 }
                 response_context = urlopen(
                     Request(url, headers=retry_headers), timeout=45, context=ssl_context

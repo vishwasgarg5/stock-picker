@@ -1,7 +1,7 @@
 {
-  "generated_at_utc": "2026-11-30T09:03:51Z",
-  "manifest_rows": 12,
-  "archives_hash_verified": 12,
+  "generated_at_utc": "2026-11-30T09:09:19Z",
+  "manifest_rows": 14,
+  "archives_hash_verified": 14,
   "pdf_ocr_documents": [
     "MARATHON"
   ],
@@ -16,6 +16,8 @@
     "MCDOWELL-N",
     "NBCC",
     "PHILIPCARB",
+    "FILATEX",
+    "MARATHON",
     "MCDOWELL-N",
     "MCDOWELL-N"
   ],

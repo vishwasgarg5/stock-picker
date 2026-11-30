@@ -48,9 +48,10 @@ def load_session_dates(
     if not holiday_path.is_file():
         raise FileNotFoundError(f"Verified NSE CM holiday calendar not found: {holiday_path}")
     holidays: dict[str, str] = {}
+    covered_years: set[int] = set()
     with holiday_path.open("r", encoding="utf-8-sig", newline="") as handle:
         holiday_reader = csv.DictReader(handle)
-        required = {"date", "exchange", "segment", "holiday_name", "source_url", "source_reference", "coverage_status"}
+        required = {"calendar_year", "date", "exchange", "segment", "holiday_name", "source_url", "source_reference", "coverage_status"}
         if not required.issubset(set(holiday_reader.fieldnames or [])):
             raise ValueError("holiday calendar missing required evidence columns")
         for row in holiday_reader:
@@ -61,9 +62,13 @@ def load_session_dates(
             holiday_date = date.fromisoformat(row["date"])
             if not row.get("source_url", "").startswith("https://") or not row.get("source_reference"):
                 raise ValueError(f"holiday {row['date']} lacks source evidence")
+            calendar_year = int(row["calendar_year"])
+            if holiday_date.year != calendar_year:
+                raise ValueError(f"Holiday date {row['date']} does not match calendar_year {calendar_year}")
+            covered_years.add(calendar_year)
             holidays[holiday_date.isoformat()] = row.get("holiday_name", "")
-    if not holidays:
-        raise ValueError(f"No verified NSE CM holiday evidence in {holiday_path}")
+    if start.year not in covered_years:
+        raise ValueError(f"No verified NSE CM holiday coverage for {start.year}")
     found: set[str] = set()
     with Path(calendar_file).open("r", encoding="utf-8-sig", newline="") as handle:
         reader = csv.DictReader(handle)

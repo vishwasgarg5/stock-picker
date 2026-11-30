@@ -77,7 +77,7 @@ def main():
     for document_id, phrase in TARGETS.items():
         candidates = []
         for row in parser.rows:
-            row_text = re.sub(r"\\s+", " ", re.sub(r"[\\u2010-\\u2015–—]+", " ", " ".join(row["text"]))).strip().lower()
+            row_text = re.sub(r"\s+", " ", " ".join(row["text"]).replace("–", " ").replace("—", " ")).strip().lower()
             if phrase in row_text:
                 for href, label in row["links"]:
                     if href and ".pdf" in href.lower():

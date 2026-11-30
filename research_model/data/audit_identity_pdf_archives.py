@@ -69,7 +69,7 @@ def audit(manifest_path: Path, archive_root: Path, candidates_path: Path | None 
             compact_pages = [re.sub(r"[^A-Z0-9]", "", text.upper()) for text in normalized_pages]
             compact_text = "".join(compact_pages)
             found_isins = sorted({
-                isin for isin in ISIN_RE.findall(compact_text) if valid_isin(isin)
+                isin for isin in ISIN_RE.findall(normalized_text) if valid_isin(isin)
             })
             candidate = expected.get(row.get("symbol", ""), {})
             old_isin = candidate.get("old_isin", "")

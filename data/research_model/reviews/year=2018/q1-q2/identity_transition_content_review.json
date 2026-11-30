@@ -1,0 +1,26 @@
+{
+  "generated_at_utc": "2026-11-30T07:28:47Z",
+  "manifest_rows": 11,
+  "archives_hash_verified": 11,
+  "pdf_ocr_documents": [
+    "MARATHON"
+  ],
+  "content_review_required": [
+    "AMRUTANJAN",
+    "CONCOR",
+    "FILATEX",
+    "INDNIPPON",
+    "LUMAXTECH",
+    "MARATHON",
+    "MCDOWELL-N",
+    "NBCC",
+    "PHILIPCARB",
+    "UNIPLY"
+  ],
+  "generic_or_unconfirmed_sources": [
+    "AVANTIFEED"
+  ],
+  "approved_corporate_action_events": 0,
+  "identity_intervals_created": 0,
+  "warning": "Text extraction is a triage aid only. Human source interpretation and venue-specific effective-date corroboration remain mandatory."
+}

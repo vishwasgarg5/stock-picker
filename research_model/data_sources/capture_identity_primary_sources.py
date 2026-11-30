@@ -95,7 +95,11 @@ def capture() -> dict:
                 "Accept": "application/pdf,application/octet-stream;q=0.9,*/*;q=0.8",
                 "Accept-Encoding": "identity",
                 "Accept-Language": "en-US,en;q=0.9",
-                "Referer": url,
+                "Referer": {
+                    "FILATEX": "https://nsdl.co.in/",
+                    "INDNIPPON": "https://indianippon.com/",
+                    "UNIPLY": "https://uniplyindustrieslimited.com/",
+                }.get(lead["symbol"], url),
                 "Connection": "close",
             }
             body = b""

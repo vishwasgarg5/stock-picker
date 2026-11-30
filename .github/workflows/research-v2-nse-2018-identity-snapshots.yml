@@ -1,0 +1,131 @@
+name: V2 2018 NSE Daily Identity Snapshot Probe
+
+on:
+  push:
+    branches:
+      - research/v2-improvement-spec
+    paths:
+      - "research_model/data_sources/nse_security_master_probe.py"
+      - "research_model/data_sources/nse_mii_parser.py"
+      - ".github/workflows/research-v2-nse-2018-identity-snapshots.yml"
+      - "data/research_model/reviews/year=2018/q1-q2/identity_transition_candidates.csv"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: v2-nse-2018-identity-snapshots-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  historical-snapshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout isolated research branch
+        uses: actions/checkout@v6
+        with:
+          ref: research/v2-improvement-spec
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Install HTTP dependency
+        run: python -m pip install --disable-pip-version-check requests
+      - name: Probe NSE daily CM security masters for all 11 transition boundaries
+        continue-on-error: true
+        run: |
+          python -m research_model.data_sources.nse_security_master_probe \
+            --dates \
+            2018-03-21 2018-03-22 \
+            2018-04-05 2018-04-06 \
+            2018-04-13 2018-04-16 \
+            2018-04-19 2018-04-20 \
+            2018-04-25 2018-04-26 \
+            2018-06-07 2018-06-08 \
+            2018-06-15 2018-06-18 \
+            2018-06-25 2018-06-26 2018-06-27 2018-06-28 \
+            --output /tmp/nse-2018-identity-probe
+      - name: Parse available snapshots and compare candidate identity pairs
+        if: always()
+        continue-on-error: true
+        run: |
+          python - <<'PY'
+          import csv, json
+          from pathlib import Path
+          from research_model.data_sources.nse_mii_parser import parse_nse_mii_security_file
+
+          root = Path("/tmp/nse-2018-identity-probe")
+          report_path = root / "probe_report.json"
+          if not report_path.exists():
+              raise SystemExit("No probe report was produced")
+          report = json.loads(report_path.read_text())
+          candidates_path = Path("data/research_model/reviews/year=2018/q1-q2/identity_transition_candidates.csv")
+          with candidates_path.open(encoding="utf-8-sig", newline="") as f:
+              candidates = list(csv.DictReader(f))
+          candidate_symbols = {r["symbol"]: r for r in candidates}
+          detail, snapshots = [], []
+          for item in report["records"]:
+              summary = {
+                  "snapshot_date": item["session_date"],
+                  "capture_status": item["capture_status"],
+                  "error": item.get("error", ""),
+                  "rows_parsed": 0,
+                  "candidate_symbols_found": 0,
+              }
+              if item["capture_status"] == "CAPTURED_UNREVIEWED":
+                  payload = (root / item["archive_path"]).read_bytes()
+                  rows = parse_nse_mii_security_file(payload, item["session_date"], item["retrieved_url"])
+                  summary["rows_parsed"] = len(rows)
+                  matched = [r for r in rows if r["symbol"] in candidate_symbols and r["series"] == "EQ"]
+                  summary["candidate_symbols_found"] = len({r["symbol"] for r in matched})
+                  for row in matched:
+                      cand = candidate_symbols[row["symbol"]]
+                      detail.append({
+                          "snapshot_date": row["snapshot_date"],
+                          "symbol": row["symbol"],
+                          "series": row["series"],
+                          "observed_isin": row["isin"],
+                          "isin_status": row["isin_status"],
+                          "expected_old_isin": cand["old_isin"],
+                          "expected_new_isin": cand["new_isin"],
+                          "matches_old_candidate": row["isin"] == cand["old_isin"],
+                          "matches_new_candidate": row["isin"] == cand["new_isin"],
+                          "listing_date": row["listing_date"],
+                          "removal_date": row["removal_date"],
+                          "deleted_flag": row["deleted_flag"],
+                      })
+              snapshots.append(summary)
+          with (root / "transition_identity_observations.csv").open("w", encoding="utf-8", newline="") as f:
+              fields = list(detail[0]) if detail else [
+                  "snapshot_date","symbol","series","observed_isin","isin_status",
+                  "expected_old_isin","expected_new_isin","matches_old_candidate",
+                  "matches_new_candidate","listing_date","removal_date","deleted_flag"
+              ]
+              writer = csv.DictWriter(f, fieldnames=fields)
+              writer.writeheader()
+              writer.writerows(detail)
+          output = {
+              "source_status": "CAPTURED_UNREVIEWED_ONLY",
+              "dates_requested": report["dates_requested"],
+              "dates_captured": report["dates_captured"],
+              "dates_failed": report["dates_failed"],
+              "capture_complete": report["capture_complete"],
+              "candidate_transitions": len(candidates),
+              "parsed_candidate_observations": len(detail),
+              "snapshot_summaries": snapshots,
+              "identity_intervals_approved": 0,
+              "note": "Daily snapshots are point-in-time observations only. No interval is approved or inferred from missing dates.",
+          }
+          (root / "transition_identity_summary.json").write_text(json.dumps(output, indent=2) + "\n")
+          print(json.dumps(output, indent=2))
+          PY
+      - name: Upload raw snapshots and identity-observation report
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: nse-2018-identity-boundary-snapshots
+          path: /tmp/nse-2018-identity-probe/
+          if-no-files-found: warn
+          retention-days: 90

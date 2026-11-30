@@ -74,7 +74,16 @@ def main():
         discovery = {r["symbol"]: r for r in csv.DictReader(f)}
     with MANIFEST.open(encoding="utf-8-sig", newline="") as f:
         manifest = list(csv.DictReader(f))
-    assert len(manifest) == 11, f"Expected 11 current manifest rows, found {len(manifest)}"
+    # Include separately captured dated United Spirits notices without rewriting
+    # the original 11-source capture manifest.
+    supplemental = ROOT / "mcdowell_2018_split_notice_manifest.csv"
+    if supplemental.exists():
+        with supplemental.open(encoding="utf-8-sig", newline="") as f:
+            extra = list(csv.DictReader(f))
+        for item in extra:
+            item["symbol"] = "MCDOWELL-N"
+            manifest.append(item)
+    assert len(manifest) == 13, f"Expected 13 current evidence documents, found {len(manifest)}"
     rows = []
     for item in manifest:
         path = ROOT / item["archive_path"]

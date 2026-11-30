@@ -10,6 +10,10 @@ on:
       - ".github/workflows/research-v2-identity-source-capture.yml"
   workflow_dispatch:
 
+concurrency:
+  group: v2-identity-source-capture-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -52,10 +56,25 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/research_model/source_evidence/year=2018/q1-q2
+          if git diff --cached --quiet; then
+            echo "Source archives and manifests unchanged"
+            exit 0
+          fi
           git commit -m "data(research): capture 2018 identity primary-source evidence"
-          git fetch origin research/v2-improvement-spec
-          git rebase origin/research/v2-improvement-spec
-          git push origin HEAD:research/v2-improvement-spec
+          for attempt in 1 2 3; do
+            git fetch origin research/v2-improvement-spec
+            if ! git rebase origin/research/v2-improvement-spec; then
+              git rebase --abort || true
+              echo "Rebase conflict; preserve artifact and reconcile in a fresh capture run"
+              exit 1
+            fi
+            if git push origin HEAD:research/v2-improvement-spec; then
+              exit 0
+            fi
+            echo "Push raced with another research-branch update; retrying"
+            sleep 2
+          done
+          exit 1
       - name: Upload source capture evidence
         if: always()
         uses: actions/upload-artifact@v6

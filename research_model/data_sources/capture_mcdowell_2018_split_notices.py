@@ -7,7 +7,7 @@ import csv, hashlib, json, re, ssl
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urljoin, urlparse, urlsplit, parse_qs
 from urllib.request import Request, urlopen
 
 SOURCE_PAGE = "https://www.diageoindia.com/en/investors/shareholder-centre/notice-board?page=8"
@@ -16,7 +16,7 @@ OUT = ROOT / "archive" / "MCDOWELL-N"
 MANIFEST = ROOT / "mcdowell_2018_split_notice_manifest.csv"
 REPORT = ROOT / "mcdowell_2018_split_notice_report.json"
 TARGETS = {
-    "2018-04-13-board-outcome": "board meeting outcome share split",
+    "2018-04-13-board-outcome": "board meeting outcome",
     "2018-06-05-postal-ballot-results": "share split postal ballot results",
 }
 
@@ -77,7 +77,7 @@ def main():
     for document_id, phrase in TARGETS.items():
         candidates = []
         for row in parser.rows:
-            row_text = re.sub(r"\\s+", " ", " ".join(row["text"])).strip().lower()
+            row_text = re.sub(r"\\s+", " ", re.sub(r"[\\u2010-\\u2015–—]+", " ", " ".join(row["text"]))).strip().lower()
             if phrase in row_text:
                 for href, label in row["links"]:
                     if href and ".pdf" in href.lower():

@@ -38,6 +38,8 @@ def load_session_dates(
     end_date: str,
 ) -> list[str]:
     start, end = date.fromisoformat(start_date), date.fromisoformat(end_date)
+    if start.year != end.year or (start.month - 1) // 3 != (end.month - 1) // 3:
+        raise ValueError("start_date and end_date must be in the same calendar quarter")
     if end < start:
         raise ValueError("end_date must not precede start_date")
     wanted = "".join(ch for ch in index_name.upper() if ch.isalnum())

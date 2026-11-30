@@ -287,6 +287,13 @@ def test_registry_rejects_non_https_canonical_url(tmp_path):
     assert any("canonical_url must be an absolute HTTPS URL" in error for error in report["errors"])
 
 
+def test_msei_exchange_circular_venue_is_supported(tmp_path):
+    manifest = tmp_path / "documents.csv"
+    write_manifest(manifest, [make_row(venue="MSEI", source_class="EXCHANGE_CIRCULAR")])
+    report = validate_source_archive(manifest)
+    assert report["error_count"] == 0
+
+
 def test_nse_daily_security_file_variants_have_distinct_source_scopes():
     from pathlib import Path
 

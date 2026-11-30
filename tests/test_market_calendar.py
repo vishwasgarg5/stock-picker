@@ -61,3 +61,69 @@ def test_nse_holiday_api_parser_handles_cm_segment():
 def test_nse_holiday_api_parser_fails_closed_on_unknown_schema():
     with pytest.raises(ValueError):
         calendar._extract_cm_holidays({"unknown": []})
+
+
+def test_official_holiday_fetch_falls_back_to_legacy_nse_host(monkeypatch):
+    import requests
+
+    calls = []
+
+    class FakeResponse:
+        def __init__(self, payload=None, error=None):
+            self.payload = payload
+            self.error = error
+
+        def raise_for_status(self):
+            if self.error:
+                raise self.error
+
+        def json(self):
+            return self.payload
+
+    class FakeSession:
+        def get(self, url, **kwargs):
+            calls.append(url)
+            if url.endswith("/api/holiday-master?type=trading") and "betanseapi" in url:
+                return FakeResponse(error=requests.HTTPError("403 Forbidden"))
+            if url.endswith("/api/holiday-master?type=trading"):
+                return FakeResponse({"CM": [
+                    {"tradingDate": "26-Jan-2026", "description": "Republic Day"}
+                ]})
+            return FakeResponse({})
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(calendar.requests, "Session", FakeSession)
+    source, holidays = calendar._fetch_official_holidays(timeout=1)
+
+    assert source == calendar.NSE_HOLIDAY_API
+    assert holidays == [{
+        "date": "2026-01-26",
+        "name": "Republic Day",
+        "type": "FULL_DAY_HOLIDAY",
+        "source": calendar.NSE_HOLIDAY_API,
+    }]
+    assert calls[0] == "https://betanseapi.nseindia.com/"
+    assert calls[1] == calendar.NSE_HOLIDAY_API_URLS[0]
+    assert calls[2] == "https://www.nseindia.com/"
+    assert calls[3] == calendar.NSE_HOLIDAY_API
+
+
+def test_official_holiday_fetch_fails_closed_when_all_official_hosts_fail(monkeypatch):
+    import requests
+
+    class FakeResponse:
+        def raise_for_status(self):
+            raise requests.HTTPError("403 Forbidden")
+
+    class FakeSession:
+        def get(self, url, **kwargs):
+            return FakeResponse()
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(calendar.requests, "Session", FakeSession)
+    with pytest.raises(RuntimeError, match="Unable to retrieve a verified NSE CM holiday calendar"):
+        calendar._fetch_official_holidays(timeout=1)

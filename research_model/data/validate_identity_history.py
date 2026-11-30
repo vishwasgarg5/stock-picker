@@ -132,8 +132,8 @@ def validate_identity_history(path: str | Path, source_documents: str | Path | N
                             errors.append(f"source-document manifest row {manifest_line}: archived byte length mismatch")
                         if SHA_RE.fullmatch(digest) and hashlib.sha256(payload).hexdigest() != digest:
                             errors.append(f"source-document manifest row {manifest_line}: archived SHA-256 mismatch")
-                        if len(errors) == 0 or (len(errors) == 0):
-                            byte_verified_documents += int(len(payload) == expected_size and SHA_RE.fullmatch(digest) and hashlib.sha256(payload).hexdigest() == digest)
+                        if len(payload) == expected_size and SHA_RE.fullmatch(digest) and hashlib.sha256(payload).hexdigest() == digest:
+                            byte_verified_documents += 1
                 if digest:
                     source_documents_by_hash[digest].append({
                         "capture_status": (document.get("capture_status") or "").strip().upper(),

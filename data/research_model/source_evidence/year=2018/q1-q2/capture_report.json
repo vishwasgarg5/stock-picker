@@ -6,17 +6,17 @@
   "failed": 3,
   "failures": [
     {
-      "error": "HTTP Error 404: Not Found",
+      "error": "unexpected HTTP status/body: 404/1641",
       "symbol": "UNIPLY",
       "url": "https://uniplyindustrieslimited.com/wp-content/uploads/2024/07/Annual-Report-2017-2018.pdf"
     },
     {
-      "error": "Remote end closed connection without response",
+      "error": "curl fallback failed (56): curl: (56) Recv failure: Connection reset by peer",
       "symbol": "FILATEX",
       "url": "https://nsdl.co.in/downloadables/Issuer%20Details%20May%202020.pdf"
     },
     {
-      "error": "HTTP Error 403: Forbidden",
+      "error": "unexpected HTTP status/body: 403/59",
       "symbol": "INDNIPPON",
       "url": "https://indianippon.com/wp-content/uploads/2018/08/annual_report_2017_2018.pdf.pdf"
     }

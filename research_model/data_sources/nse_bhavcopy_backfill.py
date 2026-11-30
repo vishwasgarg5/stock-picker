@@ -69,7 +69,7 @@ def load_session_dates(
             holidays[holiday_date.isoformat()] = row.get("holiday_name", "")
     if start.year not in covered_years:
         raise ValueError(f"No verified NSE CM holiday coverage for {start.year}")
-    found: set[str] = set()
+    index_dates: set[str] = set()
     with Path(calendar_file).open("r", encoding="utf-8-sig", newline="") as handle:
         reader = csv.DictReader(handle)
         if not {"date", "index"}.issubset(set(reader.fieldnames or [])):
@@ -80,15 +80,41 @@ def load_session_dates(
                 continue
             raw_date = str(row.get("date", "")).strip()[:10]
             try:
-                day = date.fromisoformat(raw_date)
+                index_dates.add(date.fromisoformat(raw_date).isoformat())
             except ValueError:
                 continue
-            if start <= day <= end and day.weekday() < 5 and day.isoformat() not in holidays:
-                found.add(day.isoformat())
-    if not found:
-        raise ValueError(f"No {index_name} trading dates found between {start_date} and {end_date}")
-    return sorted(found)
 
+    # Generate the expected NSE CM weekday sessions from the verified,
+    # year-complete exchange holiday list. Index OHLCV is only a cross-check:
+    # it can have missing rows and must never silently define coverage.
+    expected: list[str] = []
+    current = start
+    while current <= end:
+        day = current.isoformat()
+        if current.weekday() < 5 and day not in holidays:
+            expected.append(day)
+        current = date.fromordinal(current.toordinal() + 1)
+    if not expected:
+        raise ValueError(f"No NSE CM weekday sessions found between {start_date} and {end_date}")
+
+
+
+
+def _load_index_dates(calendar_file: str | Path, index_name: str) -> set[str]:
+    wanted = "".join(ch for ch in index_name.upper() if ch.isalnum())
+    observed: set[str] = set()
+    with Path(calendar_file).open("r", encoding="utf-8-sig", newline="") as handle:
+        reader = csv.DictReader(handle)
+        if not {"date", "index"}.issubset(set(reader.fieldnames or [])):
+            raise ValueError("index history must contain date and index columns")
+        for row in reader:
+            current_index = "".join(ch for ch in str(row.get("index", "")).upper() if ch.isalnum())
+            if current_index == wanted:
+                try:
+                    observed.add(date.fromisoformat(str(row.get("date", "")).strip()[:10]).isoformat())
+                except ValueError:
+                    continue
+    return observed
 
 def backfill_quarter(
     calendar_file: str | Path,
@@ -166,6 +192,8 @@ def backfill_quarter(
         "requested_start_date": start_date,
         "requested_end_date": end_date,
         "calendar_sessions_found": len(dates),
+        "calendar_basis": "weekdays_excluding_verified_NSE_CM_holidays",
+        "index_calendar_missing_expected_sessions": sorted(set(dates) - _load_index_dates(calendar_file, index_name)),
         "sessions_selected": len(selected),
         "sessions_captured": captured,
         "sessions_failed": len(selected) - captured,

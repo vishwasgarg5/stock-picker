@@ -149,3 +149,18 @@ def test_scope_complete_is_false_when_any_selected_session_fails(tmp_path, monke
     assert report["sessions_failed"] == 2
     assert report["capture_complete"] is False
     assert report["scope_complete"] is False
+
+
+def test_expected_weekday_sessions_do_not_depend_on_index_rows(tmp_path):
+    calendar = tmp_path / "incomplete_index.csv"
+    calendar.write_text(
+        "date,index,close\\n2018-03-27,NIFTY50,1\\n", encoding="utf-8"
+    )
+    holidays = tmp_path / "holidays.csv"
+    make_holidays(holidays)
+
+    # 28 March is an expected weekday session even though the index file has
+    # no row for it; index OHLCV gaps must not silently drop NSE sessions.
+    assert load_session_dates(
+        calendar, "NIFTY50", "2018-03-27", "2018-03-28", holidays
+    ) == ["2018-03-27", "2018-03-28"]

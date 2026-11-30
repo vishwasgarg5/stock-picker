@@ -17,6 +17,7 @@ on:
       - "research_model/data_sources/nse_legacy_master_route_probe.py"
       - "research_model/data_sources/nse_mii_parser.py"
       - "research_model/data_sources/nse_historical_bhavcopy_probe.py"
+      - "research_model/data_sources/nse_bhavcopy_identity.py"
       - ".github/workflows/nse-historical-master-probe.yml"
   workflow_dispatch:
 
@@ -98,7 +99,7 @@ jobs:
                   "invalid_isin_rows": sum(row["isin_status"] == "INVALID_FORMAT_OR_CHECKSUM" for row in rows),
                   "missing_isin_rows": sum(row["isin_status"] == "MISSING" for row in rows),
               })
-          (root / "identity_parser_summary.json").write_text(json.dumps(summaries, indent=2) + "\\n")
+          (root / "identity_parser_summary.json").write_text(json.dumps(summaries, indent=2) + "\n")
           print(json.dumps(summaries, indent=2))
           PY
       - name: Upload raw captures and probe reports

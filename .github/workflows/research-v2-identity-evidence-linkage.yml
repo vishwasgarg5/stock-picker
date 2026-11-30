@@ -9,6 +9,7 @@ on:
       - "tests/research_model/test_validate_identity_history.py"
       - "research_model/schemas/security_identity_history.csv"
       - "data/research_model/source_evidence/year=2018/q1-q2/identity_source_document_manifest.csv"
+      - "data/research_model/source_evidence/year=2018/q1-q2/identity_source_document_review.csv"
       - ".github/workflows/research-v2-identity-evidence-linkage.yml"
   pull_request:
     branches:
@@ -49,6 +50,8 @@ jobs:
         uses: actions/upload-artifact@v6
         with:
           name: identity-evidence-linkage-report
-          path: identity-evidence-linkage-report.json
+          path: |
+            identity-evidence-linkage-report.json
+            data/research_model/source_evidence/year=2018/q1-q2/identity_source_document_review.csv
           if-no-files-found: error
           retention-days: 90

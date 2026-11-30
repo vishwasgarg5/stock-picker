@@ -332,7 +332,7 @@ class IdentityHistoryTests(unittest.TestCase):
         accepted_ids = {row["document_id"] for row in reviewed if row["review_decision"] in accepted_decisions}
         manifest_ids = {row["document_id"] for row in manifest}
         self.assertEqual(len(reviewed), 45)
-        self.assertEqual(len(manifest), 10)
+        self.assertEqual(len(manifest), 13)
         self.assertEqual(manifest_ids, accepted_ids)
         self.assertTrue({row["source_id"] for row in manifest}.issubset(registered_ids))
         for row in manifest:

@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-30T07:44:23Z",
+  "generated_at_utc": "2026-11-30T07:48:32Z",
   "manifest_rows": 13,
   "archives_hash_verified": 13,
   "pdf_ocr_documents": [
@@ -7,6 +7,7 @@
   ],
   "content_review_required": [
     "AMRUTANJAN",
+    "AVANTIFEED",
     "CONCOR",
     "FILATEX",
     "INDNIPPON",
@@ -19,9 +20,7 @@
     "MCDOWELL-N",
     "MCDOWELL-N"
   ],
-  "generic_or_unconfirmed_sources": [
-    "AVANTIFEED"
-  ],
+  "generic_or_unconfirmed_sources": [],
   "approved_corporate_action_events": 0,
   "identity_intervals_created": 0,
   "warning": "Text extraction is a triage aid only. Human source interpretation and venue-specific effective-date corroboration remain mandatory."

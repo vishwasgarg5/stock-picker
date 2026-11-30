@@ -1,0 +1,65 @@
+name: V2 2018 NSE Transition Security-Master Discovery
+
+on:
+  push:
+    branches:
+      - research/v2-improvement-spec
+    paths:
+      - "research_model/data_sources/probe_nse_transition_security_masters.py"
+      - ".github/workflows/research-v2-nse-transition-security-master-discovery.yml"
+      - "data/research_model/reviews/year=2018/q1-q2/identity_transition_candidates.csv"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe-transition-dates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout research branch
+        uses: actions/checkout@v6
+        with:
+          ref: research/v2-improvement-spec
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Install HTTP dependency
+        run: python -m pip install --disable-pip-version-check requests
+      - name: Probe official NSE security-master archives on all transition dates
+        run: python -m research_model.data_sources.probe_nse_transition_security_masters --output /tmp/nse-transition-masters
+      - name: Verify hashes and inspect captured gzip schemas
+        if: always()
+        run: |
+          python - <<'PY'
+          import csv, gzip, hashlib, json
+          from pathlib import Path
+          root = Path("/tmp/nse-transition-masters")
+          manifest = root / "transition_master_capture_manifest.csv"
+          if not manifest.exists():
+              raise SystemExit("Transition master manifest was not produced")
+          with manifest.open(newline="", encoding="utf-8") as handle:
+              rows = list(csv.DictReader(handle))
+          for row in rows:
+              if row["capture_status"] != "CAPTURED_UNREVIEWED":
+                  continue
+              payload = (root / row["archive_path"]).read_bytes()
+              assert hashlib.sha256(payload).hexdigest() == row["sha256"]
+              assert len(payload) == int(row["byte_length"])
+              raw = gzip.decompress(payload)
+              (root / (Path(row["archive_path"]).stem + ".header.txt")).write_text(raw[:1200].decode("utf-8-sig", errors="replace"))
+          report = json.loads((root / "transition_master_capture_report.json").read_text())
+          report["hashes_checked"] = sum(r["capture_status"] == "CAPTURED_UNREVIEWED" for r in rows)
+          (root / "transition_master_capture_report.json").write_text(json.dumps(report, indent=2) + "\n")
+          print(json.dumps(report, indent=2))
+          PY
+      - name: Upload discovery captures and report
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: nse-2018-transition-security-master-discovery
+          path: /tmp/nse-transition-masters/
+          if-no-files-found: error
+          retention-days: 90

@@ -55,11 +55,14 @@ jobs:
                   "rows_parsed": len(rows),
                   "unique_symbols": len({row["symbol"] for row in rows}),
                   "unique_isins": len({row["isin"] for row in rows if row["isin"]}),
+              "invalid_isin_rows": sum(row["isin_status"] == "INVALID_FORMAT_OR_CHECKSUM" for row in rows),
+              "missing_isin_rows": sum(row["isin_status"] == "MISSING" for row in rows),
               })
           (root / "parser_validation_summary.json").write_text(json.dumps(summaries, indent=2) + "\n")
           print(json.dumps(summaries, indent=2))
           PY
       - name: Probe documented legacy monthly Masters routes
+        continue-on-error: true
         run: python -m research_model.data_sources.nse_legacy_master_route_probe --effective-months 1999-03 2020-03 2024-02 --output /tmp/nse-legacy-master-probe
       - name: Upload raw captures and probe reports
         if: always()

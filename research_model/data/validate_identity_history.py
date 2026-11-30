@@ -301,7 +301,8 @@ def validate_identity_history(path: str | Path, source_documents: str | Path | N
         "overlapping_venue_security_code_intervals": security_code_overlap_count,
         "identity_policy": "VENUE_SCOPED_ISIN_INTERVALS; DIFFERENT_VENUES_REMAIN_DISTINCT; DIFFERENT_ISINS_NEVER_AUTO_LINKED",
         "source_document_manifest": Path(source_documents).as_posix() if source_documents is not None else None,
-        "source_document_manifest_checked": source_documents is not None,\n        "archive_root_checked": str(archive_root_resolved) if archive_root_resolved is not None else None,\n        "archive_byte_integrity": "CHECKED" if archive_root_resolved is not None else "NOT_CHECKED",\n        "byte_verified_documents": byte_verified_documents,
+        "source_document_manifest_checked": source_documents is not None,
+        "archive_root_checked": str(archive_root_resolved) if archive_root_resolved is not None else None,\n        "archive_byte_integrity": "CHECKED" if archive_root_resolved is not None else "NOT_CHECKED",\n        "byte_verified_documents": byte_verified_documents,
         "independent_verification": "NOT_PERFORMED_BY_THIS_VALIDATOR",
         "approval": "HUMAN_REVIEW_REQUIRED_EVEN_IF_STRUCTURALLY_VALID",
         "error_count": len(errors),
@@ -314,7 +315,8 @@ def validate_identity_history(path: str | Path, source_documents: str | Path | N
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("csv_path", type=Path)
-    parser.add_argument("--source-documents", type=Path, help="Captured-document manifest to bind identity evidence to reviewed source artifacts")\n    parser.add_argument("--archive-root", type=Path, help="Root directory containing source-document archive files")
+    parser.add_argument("--source-documents", type=Path, help="Captured-document manifest to bind identity evidence to reviewed source artifacts")
+    parser.add_argument("--archive-root", type=Path, help="Root directory containing source-document archive files")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     report = validate_identity_history(args.csv_path, args.source_documents, args.archive_root)

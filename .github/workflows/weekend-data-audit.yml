@@ -36,14 +36,51 @@ jobs:
 
       - name: Refresh official NSE market calendar
         run: python -m src.market_calendar
+
+      - name: Verify official calendar refresh receipt
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from urllib.parse import urlparse
+
+          calendar = json.loads(Path("data/nse_market_calendar.json").read_text(encoding="utf-8"))
+          receipt = json.loads(Path("data/nse_market_calendar_audit.json").read_text(encoding="utf-8"))
+          source = calendar.get("source", "")
+          host = urlparse(source).hostname
+          assert receipt.get("status") == "REFRESHED", receipt
+          assert receipt.get("holiday_count", 0) > 0, receipt
+          assert host in {"betanseapi.nseindia.com", "www.nseindia.com"}, source
+          assert calendar.get("exchange") == "NSE" and calendar.get("segment") == "CM", calendar
+          print(json.dumps({
+              "status": receipt["status"],
+              "source": source,
+              "holiday_count": receipt["holiday_count"],
+              "special_session_count": receipt["special_session_count"],
+          }, indent=2))
+          PY
+
+      - name: Upload official calendar smoke-test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nse-calendar-refresh-${{ github.run_id }}
+          path: |
+            data/nse_market_calendar.json
+            data/nse_market_calendar_audit.json
+          if-no-files-found: error
       - name: Refresh source-backed market history and audit all collected/model artifacts
+        if: github.ref == 'refs/heads/main'
         run: python -m src.weekend_data_quality_audit
       - name: Refresh index OHLCV and constituent intelligence
+        if: github.ref == 'refs/heads/main'
         run: python -m src.index_constituent_intelligence
       - name: Run chronological index-feature shadow validation
+        if: github.ref == 'refs/heads/main'
         run: python -m src.index_feature_validation
 
       - name: Commit only refreshed OHLCV and weekend audit reports
+        if: github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -36,8 +36,7 @@ jobs:
         env:
           PYTHONPATH: ${{ github.workspace }}
         run: pytest -q tests/research_model/test_source_inventory.py
-      - name: Generate read-only main-branch inventory
-        if: github.event_name == 'push'
+      - name: Generate read-only repository inventory
         run: |
           python -m research_model.data_sources.source_inventory --root . --output /tmp/research-source-inventory.json
           python - <<'PY'
@@ -51,3 +50,9 @@ jobs:
               "promotion_blockers": report["promotion_blockers"],
           }, indent=2))
           PY
+      - name: Upload inventory report
+        uses: actions/upload-artifact@v6
+        with:
+          name: research-source-inventory
+          path: /tmp/research-source-inventory.json
+          if-no-files-found: error

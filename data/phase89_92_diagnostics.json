@@ -7,7 +7,7 @@
   ],
   "phase89_receipt_reconciliation": {
     "status": "REVIEW_REQUIRED",
-    "rows": 201,
+    "rows": 205,
     "repeated_hash_groups": 4,
     "confirmed_repeated_hash_groups": 4,
     "multiple_confirmed_message_id_groups": 4,
@@ -41,7 +41,7 @@
   "phase92_storage_migration_readiness": {
     "source_exists": true,
     "source_sha256_recorded": true,
-    "source_size_bytes": 89831017,
+    "source_size_bytes": 89831115,
     "source_over_github_recommended_50mb": true,
     "backup_and_restore_test_required": true,
     "reader_compatibility_test_required": true,
@@ -51,7 +51,7 @@
     "production_reader_switched": false,
     "source_modified": false,
     "status": "MIGRATION_PLANNING_REQUIRED",
-    "sha256": "8e34b02cf45d3c47cbeebd11bd08c6d391b5d8555fa026718ffeb6a9e1603206"
+    "sha256": "6a04dca688b7f8d7b547f424e1725b366c080e3362794e4ee6f80cee0b4e20fb"
   },
   "safety": {
     "production_champion": "V1",

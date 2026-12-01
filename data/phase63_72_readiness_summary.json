@@ -1,5 +1,5 @@
 {
-  "as_of_utc": "2026-11-29T19:33:41.837695+00:00",
+  "as_of_utc": "2026-12-01T00:27:54.097540+00:00",
   "status": "DIAGNOSTICS_RECORDED",
   "blocking_or_review_sections": [],
   "sections": {
@@ -107,38 +107,38 @@
     },
     "telegram_receipts": {
       "status": "REVIEW",
-      "rows": 201,
-      "rows_with_usable_message_keys": 201,
-      "api_confirmed_rows": 128,
+      "rows": 205,
+      "rows_with_usable_message_keys": 205,
+      "api_confirmed_rows": 132,
       "duplicate_message_keys": 6,
       "by_file": {
         "telegram_sent.csv": {
-          "rows": 79,
-          "confirmed": 52,
+          "rows": 80,
+          "confirmed": 53,
           "legacy_unverified": 27,
           "duplicate_message_keys": 6,
           "rows_missing_message_key": 0,
           "rows_in_duplicate_key_groups": 10
         },
         "telegram_evening_sent.csv": {
-          "rows": 43,
-          "confirmed": 25,
+          "rows": 44,
+          "confirmed": 26,
           "legacy_unverified": 18,
           "duplicate_message_keys": 0,
           "rows_missing_message_key": 0,
           "rows_in_duplicate_key_groups": 0
         },
         "telegram_paper_sent.csv": {
-          "rows": 44,
-          "confirmed": 25,
+          "rows": 45,
+          "confirmed": 26,
           "legacy_unverified": 19,
           "duplicate_message_keys": 0,
           "rows_missing_message_key": 0,
           "rows_in_duplicate_key_groups": 0
         },
         "telegram_paper_v2_sent.csv": {
-          "rows": 35,
-          "confirmed": 26,
+          "rows": 36,
+          "confirmed": 27,
           "legacy_unverified": 9,
           "duplicate_message_keys": 0,
           "rows_missing_message_key": 0,

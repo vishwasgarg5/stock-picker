@@ -5,8 +5,8 @@
   "symbols_without_history": 0,
   "symbols_training_ready_50_sessions": 499,
   "history_start": "2018-01-01",
-  "history_end": "2026-11-27",
-  "total_valid_rows": 918981,
+  "history_end": "2026-11-30",
+  "total_valid_rows": 918982,
   "minimum_training_sessions": 50,
   "depth_bands": {
     "1y": 489,
@@ -46,12 +46,13 @@
     "lookup_failures": {
       "BAGMANE": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/quote-equity?symbol=BAGMANE",
       "BIRET": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/quote-equity?symbol=BIRET",
-      "EMBASSY": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/quote-equity?symbol=EMBASSY",
-      "HEGRAPHITE": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/quote-equity?symbol=HEGRAPHITE"
+      "EMBASSY": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/quote-equity?symbol=EMBASSY"
     },
     "security_master_fallback": {
       "status": "SOURCE_UNAVAILABLE",
       "attempted_dates": [
+        "2026-12-01",
+        "2026-11-30",
         "2026-11-29",
         "2026-11-28",
         "2026-11-27",
@@ -59,11 +60,17 @@
         "2026-11-25",
         "2026-11-24",
         "2026-11-23",
-        "2026-11-22",
-        "2026-11-21",
-        "2026-11-20"
+        "2026-11-22"
       ],
       "errors": [
+        {
+          "date": "2026-11-26",
+          "error": "NSE MII master has no parseable requested symbols/listing dates; expected named CSV columns or documented NEATCM pipe layout"
+        },
+        {
+          "date": "2026-11-25",
+          "error": "NSE MII master has no parseable requested symbols/listing dates; expected named CSV columns or documented NEATCM pipe layout"
+        },
         {
           "date": "2026-11-24",
           "error": "404 Client Error: Not Found for url: https://nsearchives.nseindia.com/content/cm/NSE_CM_security_24112026.csv.gz"
@@ -75,23 +82,26 @@
         {
           "date": "2026-11-22",
           "error": "404 Client Error: Not Found for url: https://nsearchives.nseindia.com/content/cm/NSE_CM_security_22112026.csv.gz"
-        },
-        {
-          "date": "2026-11-21",
-          "error": "404 Client Error: Not Found for url: https://nsearchives.nseindia.com/content/cm/NSE_CM_security_21112026.csv.gz"
-        },
-        {
-          "date": "2026-11-20",
-          "error": "NSE MII master has no parseable requested symbols/listing dates; expected named CSV columns or documented NEATCM pipe layout"
         }
       ]
     },
     "equity_listing_fallback": {
-      "status": "PASS",
-      "source": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-      "symbols_found": 1,
-      "symbols_requested": 4,
-      "prior_endpoint_errors": []
+      "status": "SOURCE_UNAVAILABLE",
+      "attempted_sources": [
+        "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+        "https://archives.nseindia.com/content/equities/EQUITY_L.csv"
+      ],
+      "symbols_requested": 3,
+      "errors": [
+        {
+          "source": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+          "error": "CSV parsed but no requested symbols matched"
+        },
+        {
+          "source": "https://archives.nseindia.com/content/equities/EQUITY_L.csv",
+          "error": "403 Client Error: Forbidden for url: https://archives.nseindia.com/content/equities/EQUITY_L.csv"
+        }
+      ]
     },
     "source": "NSE official quote-equity API, daily MII CM security master, and Securities available for Equity segment CSV",
     "cache_file": "data/nse_listing_master.csv"

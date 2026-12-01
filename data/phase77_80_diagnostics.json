@@ -1,5 +1,5 @@
 {
-  "as_of_utc": "2026-11-29T19:33:43.155937+00:00",
+  "as_of_utc": "2026-12-01T00:27:55.537722+00:00",
   "phases": [
     77,
     78,
@@ -8,40 +8,40 @@
   ],
   "phase77_delivery": {
     "status": "RECEIPT_AUDIT_INCOMPLETE",
-    "rows": 201,
-    "confirmed": 128,
+    "rows": 205,
+    "confirmed": 132,
     "legacy_unverified": 73,
     "missing_status": 0,
     "duplicates": 6,
-    "confirmed_receipt_pct": 63.68,
+    "confirmed_receipt_pct": 64.39,
     "per_file": {
       "telegram_sent.csv": {
-        "rows": 79,
-        "confirmed": 52,
+        "rows": 80,
+        "confirmed": 53,
         "legacy_unverified": 27,
         "missing_status": 0,
         "duplicate_keys": 6,
         "rows_missing_message_key": 0
       },
       "telegram_evening_sent.csv": {
-        "rows": 43,
-        "confirmed": 25,
+        "rows": 44,
+        "confirmed": 26,
         "legacy_unverified": 18,
         "missing_status": 0,
         "duplicate_keys": 0,
         "rows_missing_message_key": 0
       },
       "telegram_paper_sent.csv": {
-        "rows": 44,
-        "confirmed": 25,
+        "rows": 45,
+        "confirmed": 26,
         "legacy_unverified": 19,
         "missing_status": 0,
         "duplicate_keys": 0,
         "rows_missing_message_key": 0
       },
       "telegram_paper_v2_sent.csv": {
-        "rows": 35,
-        "confirmed": 26,
+        "rows": 36,
+        "confirmed": 27,
         "legacy_unverified": 9,
         "missing_status": 0,
         "duplicate_keys": 0,
@@ -89,7 +89,7 @@
   "phase80_storage_migration_plan": {
     "status": "PLAN_REQUIRED",
     "source_path": "data/ohlcv.csv",
-    "source_bytes": 89831017,
+    "source_bytes": 89831115,
     "source_mib": 85.67,
     "steps": [
       "Create a checksum and row/date/symbol baseline before any change.",

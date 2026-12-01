@@ -7,40 +7,40 @@
   ],
   "phase85_receipt_anomaly_classification": {
     "status": "REVIEW_REQUIRED",
-    "rows": 201,
+    "rows": 205,
     "repeated_hash_rows": 10,
     "missing_hash_rows": 0,
     "hash_coverage_pct": 100.0,
     "per_file": {
       "telegram_sent.csv": {
-        "rows": 79,
+        "rows": 80,
         "hash_coverage_pct": 100.0,
         "status_coverage_pct": 100.0,
-        "message_id_coverage_pct": 65.82,
+        "message_id_coverage_pct": 66.25,
         "repeated_hash_rows": 10,
         "unique_repeated_hashes": 4
       },
       "telegram_evening_sent.csv": {
-        "rows": 43,
+        "rows": 44,
         "hash_coverage_pct": 100.0,
         "status_coverage_pct": 100.0,
-        "message_id_coverage_pct": 58.14,
+        "message_id_coverage_pct": 59.09,
         "repeated_hash_rows": 0,
         "unique_repeated_hashes": 0
       },
       "telegram_paper_sent.csv": {
-        "rows": 44,
+        "rows": 45,
         "hash_coverage_pct": 100.0,
         "status_coverage_pct": 100.0,
-        "message_id_coverage_pct": 56.82,
+        "message_id_coverage_pct": 57.78,
         "repeated_hash_rows": 0,
         "unique_repeated_hashes": 0
       },
       "telegram_paper_v2_sent.csv": {
-        "rows": 35,
+        "rows": 36,
         "hash_coverage_pct": 100.0,
         "status_coverage_pct": 100.0,
-        "message_id_coverage_pct": 74.29,
+        "message_id_coverage_pct": 75.0,
         "repeated_hash_rows": 0,
         "unique_repeated_hashes": 0
       }
@@ -78,10 +78,10 @@
   "phase88_storage_performance": {
     "status": "BENCHMARK_PARITY_PASS",
     "source_path": "data/ohlcv.csv",
-    "source_bytes": 89831017,
-    "gzip_bytes": 19055656,
+    "source_bytes": 89831115,
+    "gzip_bytes": 19055666,
     "size_reduction_pct": 78.79,
-    "rows": 961978,
+    "rows": 961979,
     "columns": [
       "date",
       "symbol",
@@ -93,15 +93,15 @@
       "dividends",
       "stock_splits"
     ],
-    "raw_read_seconds": 0.3561,
-    "gzip_read_seconds": 0.5929,
-    "gzip_read_time_delta_pct": 66.52,
-    "raw_dataframe_memory_bytes": 179905041,
-    "gzip_dataframe_memory_bytes": 179905041,
+    "raw_read_seconds": 0.3467,
+    "gzip_read_seconds": 0.5793,
+    "gzip_read_time_delta_pct": 67.07,
+    "raw_dataframe_memory_bytes": 179905228,
+    "gzip_dataframe_memory_bytes": 179905228,
     "dataframe_memory_equal": true,
     "dataframe_parity": true,
-    "sha256_before": "8e34b02cf45d3c47cbeebd11bd08c6d391b5d8555fa026718ffeb6a9e1603206",
-    "sha256_after": "8e34b02cf45d3c47cbeebd11bd08c6d391b5d8555fa026718ffeb6a9e1603206",
+    "sha256_before": "6a04dca688b7f8d7b547f424e1725b366c080e3362794e4ee6f80cee0b4e20fb",
+    "sha256_after": "6a04dca688b7f8d7b547f424e1725b366c080e3362794e4ee6f80cee0b4e20fb",
     "source_unchanged": true,
     "prototype_only": true,
     "production_reader_switched": false,

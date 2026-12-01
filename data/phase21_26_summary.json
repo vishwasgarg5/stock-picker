@@ -7,7 +7,7 @@
     25,
     26
   ],
-  "as_of": "2026-11-29",
+  "as_of": "2026-12-01",
   "phase21": {
     "calibration_buckets": 5,
     "evaluation_rows": 420
@@ -26,7 +26,7 @@
   },
   "phase24": {
     "status": "INCREMENTAL_HISTORY_MERGE_ALREADY_USED_BY_PIPELINE",
-    "history_rows": 961978,
+    "history_rows": 961979,
     "duplicate_date_symbol_rows": 0
   },
   "phase25": {

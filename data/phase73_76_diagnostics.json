@@ -1,5 +1,5 @@
 {
-  "as_of_utc": "2026-11-29T19:33:42.872907+00:00",
+  "as_of_utc": "2026-12-01T00:27:55.228408+00:00",
   "phases": [
     73,
     74,
@@ -37,13 +37,13 @@
   "phase76_storage_audit": {
     "status": "ABOVE_GITHUB_RECOMMENDED_SIZE",
     "path": "data/ohlcv.csv",
-    "bytes": 89831017,
+    "bytes": 89831115,
     "size_mb": 85.67,
-    "rows": 961978,
+    "rows": 961979,
     "duplicate_symbol_date_keys": 0,
     "date_span": {
       "first": "2018-01-01",
-      "last": "2026-11-27"
+      "last": "2026-11-30"
     },
     "recommended_action": "Plan and test a staged compressed/partitioned storage migration with rollback; do not replace the source file in this diagnostic.",
     "storage_changed": false,

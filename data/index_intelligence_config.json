@@ -3,57 +3,47 @@
   "market_regime": "BULL",
   "risk_multiplier": 0.8,
   "news_sentiment": "BULLISH",
-  "news_score": 0.45999999999999996,
-  "market_reason": "General market: Indian Stock Markets Surge as Sensex Jumps 2,009 Points, Nifty Closes Above 24,500 - INDIA New England News",
-  "market_reason_url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPWUR6S1h6dUlLemFfbXByQ3JtUUtrelNkdmlqWjRaQUdWN3d1cVUwY3ltdjNvRnVubFVpMkowUlhadFQ1cVdBYnVtQWM3RmVBeU4tS01mZ0hOZGg1RTMwTHBPSjNaODVnYTJsdDJBSVoyYm9SWVp5QklELXBrZzJSR0RZblRVT2dYZHZZajhqTGJOYm1haHpWVE5lUEp5YlYtdXQ5MmU2Vm1vVE1K?oc=5",
-  "news_headline": "General market: Indian Stock Markets Surge as Sensex Jumps 2,009 Points, Nifty Closes Above 24,500 - INDIA New England News",
+  "news_score": 1.0,
+  "market_reason": "General market: Sensex Surges 863 Points; Nifty Near 25,860 on Strong Asia - HDFC Sky",
+  "market_reason_url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxQMlVfNDlUNGVVSXprVEVtdGVpTFptS2RLcHZXTHlVeW5RYmdNcFpXMTNGT055SUgzamdaWENfVkJpRUJlWE1DTkNvUnBPQ1g0Wm05UjRaMzhtUEJ2WGs3QWtYNEdKd25WUlZGYVVBWjNocUJrOUJBTGZRVHJXVGpJTHV0Z1JubnR1VVU1bF9SR2htam1oa3Q1V1FwRzlqUDExZWFUcHUtUG1vZm50SG50VUxTMGd1eFF0Wm9KSmE2Z2U4SHh4Q0tNMk1odnV4MHRlMU9nMmRSZWtfaXdzSkxQczdIcUFEUkRFdGlEWG9lQUtuODJ1ZGR5aFlXRG5VRlJJLXM4?oc=5",
+  "news_headline": "General market: Sensex Surges 863 Points; Nifty Near 25,860 on Strong Asia - HDFC Sky",
   "news_reasons": [
     {
       "event": "General market",
       "impact": 1.0,
-      "headline": "Indian Stock Markets Surge as Sensex Jumps 2,009 Points, Nifty Closes Above 24,500 - INDIA New England News",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPWUR6S1h6dUlLemFfbXByQ3JtUUtrelNkdmlqWjRaQUdWN3d1cVUwY3ltdjNvRnVubFVpMkowUlhadFQ1cVdBYnVtQWM3RmVBeU4tS01mZ0hOZGg1RTMwTHBPSjNaODVnYTJsdDJBSVoyYm9SWVp5QklELXBrZzJSR0RZblRVT2dYZHZZajhqTGJOYm1haHpWVE5lUEp5YlYtdXQ5MmU2Vm1vVE1K?oc=5"
+      "headline": "Sensex Surges 863 Points; Nifty Near 25,860 on Strong Asia - HDFC Sky",
+      "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxQMlVfNDlUNGVVSXprVEVtdGVpTFptS2RLcHZXTHlVeW5RYmdNcFpXMTNGT055SUgzamdaWENfVkJpRUJlWE1DTkNvUnBPQ1g0Wm05UjRaMzhtUEJ2WGs3QWtYNEdKd25WUlZGYVVBWjNocUJrOUJBTGZRVHJXVGpJTHV0Z1JubnR1VVU1bF9SR2htam1oa3Q1V1FwRzlqUDExZWFUcHUtUG1vZm50SG50VUxTMGd1eFF0Wm9KSmE2Z2U4SHh4Q0tNMk1odnV4MHRlMU9nMmRSZWtfaXdzSkxQczdIcUFEUkRFdGlEWG9lQUtuODJ1ZGR5aFlXRG5VRlJJLXM4?oc=5"
     },
     {
       "event": "General market",
       "impact": 1.0,
-      "headline": "Options traders turn cautious as Indian stocks lead global gains in Nov - Business Standard",
-      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQZy1UQWU3M242TVdabTU5OXlLd0pVV0tWVXlqREplV2xrQ3BsYTJGTnVUVUIxTW92STlBOWxxeGx3RnNSUUlyWm9xMVhVZEF1TjFFZUJreWcyRTdocXpwVDRVb2F2aGlob20zeE5wOXUwbzUwUWRwWi1yRlE2S0RyeWdHa2ZXX2xYeHl5NHdvS3JPbk5OME9vNXAxdkhiSkZnZ3M5Sll1ZjJhMk5TZHZLT0cxX1ZFSWNsTmJBWDlKSmthT1g4R2xXU3Q5ZWpMdS1LWGVZcF9NbVJWZ9IB2gFBVV95cUxQZy1UQWU3M242TVdabTU5OXlLd0pVV0tWVXlqREplV2xrQ3BsYTJGTnVUVUIxTW92STlBOWxxeGx3RnNSUUlyWm9xMVhVZEF1TjFFZUJreWcyRTdocXpwVDRVb2F2aGlob20zeE5wOXUwbzUwUWRwWi1yRlE2S0RyeWdHa2ZXX2xYeHl5NHdvS3JPbk5OME9vNXAxdkhiSkZnZ3M5Sll1ZjJhMk5TZHZLT0cxX1ZFSWNsTmJBWDlKSmthT1g4R2xXU3Q5ZWpMdS1LWGVZcF9NbVJWZw?oc=5"
+      "headline": "Stock Market Today: Sensex Surges 1188 Points, Nifty Nears 26,000; Infosys and Adani Enterprises Lead Gains - India Infoline",
+      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNWnVhSUNvcl9tYmlmVU9VSDRzY0cxdFRHRFE2SnI4LUk1dEhsMm9UNHEyVlpra1VmQUZaWnFpQmJRREJfbGNGS0UxNWZqV296RC0wbmtzd0lseG01OFNHU3RHdXMxaEhXaWRseWJkN1Uzb3ZCeUFUd3BiTUhnY2JkdEEzaVRqVTRYUlpNLTRzNnNtaTh6ekRLbUVDRGZqSE53a05IVlYyRUktVHZtN243Q2g5cUZVVTBuc05uNGdvUEVnY1p6U1FkYzE3ZjJ1dXdmdERSdENxLWdlamxnaFc0?oc=5"
     },
     {
       "event": "General market",
       "impact": 1.0,
-      "headline": "Indian Stock Markets Extend Winning Streak to Seven Sessions as Sensex Surges 1,718 Points - INDIA New England News",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNVHJDT0hWamk1V0lZRGpKUzBNZmtlZlpKYnc3MlNyU0FGUk5FWXpYTVBoRjluUGN2dTJQdVhDMnR2enFDZUFCU2lHNnVOREdWV3JaOEdfY19CMG81Qm81SkIyeHVsbktMUDNrSGEzR1g3cXpYV0tEdGNWZmxoMklkYUN0REhQNEQyUFJ0NmV5MF84cUNDa1lGR0ZwSmpVSlo4VUUybjJYMzZSclBSZlltX0hvQ0pEd2NRWWc?oc=5"
+      "headline": "Why Is the Market Rising Today? Sensex Up 1,200 Points - Univest",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOcEpzSEpRTXNHRUJoQ25CWk5pT1RHSmFmOE5XTzczQnZlTldUTkVveG5BSnBFVU5NTVJBck04dWZMbXVPMmFwcURXemZCZEtud2M1M0laNjJpNE9GXzhpUUZYRnNCZzhVanJlTzViNFdzVl9GSGFoeldyREk5S2JOMlJYUVhxVElmX3RxazlEalNjMUlyaUpYR1FUUlZhVDF3UUJsZ0xJSTUtbk11?oc=5"
     },
     {
-      "event": "Crude oil",
-      "impact": -0.35,
-      "headline": "RBI rate decision, crude oil prices among key factors to watch in stock market this week - Moneycontrol.com",
-      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOWWFEU3dHV3dZaDRiTW1FbEJIOWE2eUtUT2c1MkhKR0FLa0JyNm9ZckcxeElHVWZiV3BVNDRNcjhjdjRPNVFoNVRETnZWRFB6UkxqUXdDSTJENS1xNE5FUFo4blIwaGhUSHhNUUxfbFk1dXg2eWhYTFd3Q3JySWo4Z05XYU02bXlwREhzbVplQVg5SHFZQnpuWTRZQk8xVy1PMjJ1cm9naU1nT0RVWTBwaDd2SVQ0Sy1HNVFCTWxyV1FEWjhuT2hSOFpMNHVvS0h2MUVNNVJiUlEtNXNVdjBQWVdNUmF5QQ?oc=5"
+      "event": "General market",
+      "impact": 1.0,
+      "headline": "Stock Market Today: How Did Sensex Jump Nearly 700 Points And Nifty Open Near 25,800? 5 Key Factors Driving The Rally - Jagran Josh",
+      "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxQLU5aUjExdlRKRzQ3cTBZV0dwdnI0MTh1OGtFbGNOTzg3SVkySHhfX3JXZU5BRU1rb1hWN24wUWRKSjFyZXdBMGhEUXVlZUU0ekNpNmVKMU1RNFVuYnJ5V0dWNk9la2NzM3BTM0tpdVZENFRrbndNekxDYjI0Tk1zOVQ4MjlzSUtTSENoX2s3TlRtcU11ck9MRU45aVlVU1l2dEEzSmI1Snh0RlBCa3VBYzNCSW8tMDVES0ZYT2JRd3FuM1BNSzJadHBSbTA0MVd4R29Pb2Y1azBNMU5ZbVBnaHFNazdJcFNaX1dGVmQ3RXdiaFd5SS01TFotT0M3bHdMeXfSAYgCQVVfeXFMTXNtWUV0bUQyMXJWTUVYRUs3a1kwbUpMWGdnOUc3WFBVcDF1bWwxbzR4TnltNklucEVTVklQTFBkcWZ2YTJUWFFoU3VHYVZzTVBKNE5PWGV2MEY4M3BmenkxQjc2UXh2RnJSNTJhVmMzMGgwZFBlSFpSOVBuUGlmY0tuVkdEbEtST0M2U1NFWHVMMDBpNTVSODR4Z18xeWVjNE5adUdDTWM1TElhTFNvdWw1c1h5Z2ZlbUpOdmY5NXgyZjA0WTBseHJoVlBiMXdjZ2lRSURwaFJKREtiNVhtWUdHSDdwd0Y0a3FNd2s4QVpUeVJkMExBNDFCXy1HbGhqbzVxSUNjaXQw?oc=5"
     },
     {
-      "event": "RBI / rates",
-      "impact": -0.35,
-      "headline": "Indian Markets: RBI Policy, FIIs, Oil Prices Key Drivers - Rediff MoneyWiz",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQUmkzRzJFUzdjS1FPT09pMEFScHNxYTJWVUlSSzBabUJRTWRFYWZsVzhQREgyNzJQYjAtRnVuQXkySXF0ZDVRXzFTWDdMQl9IWFlDaC1pVnlqQzRybXpvdGUzM1B2aGFUTUZJUWtIZnl1d21CcTdlLWMwZW1ET05FV2k3d0ZqQ19RNnAxa3lrd21CMWduOEhtYXF5Znh4S3pPbGtGOVBMQXnSAa4BQVVfeXFMUFRhRXRMN284RWdCZ2J0M21DbHlwWk1CR0VsZTdTQm9DaTNlMWZ0TlBxaUtkbzNueUJxRHVZb1Q3MVljaV95b2I4ei1RRURyNk5rOG1aTXdzVTI0RUtkemRLNFYwNlJWMWFXQjJHV1A1VVVzM1hndEhvWnMyRm5VVlkxRFNVc0o2MTJKaTVqTnljbTI1SkpyZjdscHNLQVVtZG9OV3ZjTllYOWY5TXB3?oc=5"
+      "event": "General market",
+      "impact": 1.0,
+      "headline": "Stock Market Today: Sensex Up 900 Pts, Nifty Above 25,850 - Univest",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxON0hFY2tibUZjdUR1OF9HcmNMaEhWVHJVanQ1Ymhha1FfWVNnUXdHNFZiOURkajRHbE16VHlabDAtRFBjcGVYVEJYbDY1eEdzNU00Q3JiVzkteUF1M29tNjNoRkVyQXZ4cDJOVHU0WnpxT1ZCNFRrR1ZqdlBnem5iTHVrUXRNQ0VYcmVIZkFLNFM5NWJj?oc=5"
     }
   ],
-  "market_intelligence_score": 55.31021252371917,
+  "market_intelligence_score": 56.17421252371917,
   "risk_level": "NEUTRAL",
-  "market_confidence": 0.5977919127134727,
+  "market_confidence": 0.6055679127134725,
   "data_quality": "HIGH",
   "index_data_available": true,
   "breadth_pct_above_sma20": 60.72106261859582,
-  "sector_news_impacts": {
-    "bank": 4.0,
-    "financial": 4.0,
-    "real estate": 3.5,
-    "auto": 2.0,
-    "airlines": 3.0,
-    "paints": 2.4000000000000004,
-    "chemicals": 1.7999999999999998,
-    "tyres": 1.7999999999999998,
-    "oil & gas": -2.4000000000000004
-  }
+  "sector_news_impacts": {}
 }

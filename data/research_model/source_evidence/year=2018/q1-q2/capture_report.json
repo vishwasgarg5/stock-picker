@@ -3,27 +3,37 @@
   "captured": 18,
   "captured_this_run": 0,
   "corporate_action_events_approved": 0,
-  "failed": 3,
+  "failed": 5,
   "failures": [
     {
-      "error": "HTTP Error 404: Not Found",
+      "error": "unexpected HTTP status/body: 404/1641",
       "symbol": "UNIPLY",
       "url": "https://uniplyindustrieslimited.com/wp-content/uploads/2024/07/Annual-Report-2017-2018.pdf"
     },
     {
-      "error": "Remote end closed connection without response",
+      "error": "curl fallback failed (56): curl: (56) Recv failure: Connection reset by peer",
       "symbol": "FILATEX",
       "url": "https://nsdl.co.in/downloadables/Issuer%20Details%20May%202020.pdf"
     },
     {
-      "error": "HTTP Error 403: Forbidden",
+      "error": "unexpected HTTP status/body: 403/59",
       "symbol": "INDNIPPON",
       "url": "https://indianippon.com/wp-content/uploads/2018/08/annual_report_2017_2018.pdf.pdf"
+    },
+    {
+      "error": "unexpected HTTP status/body: 404/40074",
+      "symbol": "INDNIPPON",
+      "url": "https://indianippon.com/result/Annual_Report_2016_2017.pdf"
+    },
+    {
+      "error": "unexpected HTTP status/body: 404/40074",
+      "symbol": "INDNIPPON",
+      "url": "https://indianippon.com/result/Annual_Report_2011_2012.pdf"
     }
   ],
   "identity_intervals_created": 0,
   "manifest": "data/research_model/source_evidence/year=2018/q1-q2/capture_manifest.csv",
-  "official_leads": 3,
+  "official_leads": 5,
   "previously_captured_preserved": 18,
   "skipped_non_official": [
     {

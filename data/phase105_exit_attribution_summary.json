@@ -7,21 +7,21 @@
   "thresholds_changed": false,
   "automatic_promotion": false,
   "status": "SCORED",
-  "executed_trade_rows": 244,
+  "executed_trade_rows": 249,
   "pnl_source_field": "profit_loss",
   "exit_reason_field_used": "exit_reason",
   "reason_groups": 6,
-  "gross_loss_magnitude": 39763.35285870464,
+  "gross_loss_magnitude": 41070.93234600933,
   "unknown_or_unrecorded_reason_rows": 149,
-  "unknown_or_unrecorded_reason_pct": 61.065573770491795,
+  "unknown_or_unrecorded_reason_pct": 59.83935742971887,
   "unknown_reason_losing_rows": 77,
   "unknown_reason_net_pnl": -3565.7362627785315,
   "unknown_reason_gross_loss": 30038.43403035043,
-  "unknown_reason_share_of_gross_loss_pct": 75.54301101592011,
+  "unknown_reason_share_of_gross_loss_pct": 73.13794042289162,
   "metadata_non_null_counts_all_trades": {
-    "entry_price": 244,
-    "exit_price": 244,
-    "exit_date": 25
+    "entry_price": 249,
+    "exit_price": 249,
+    "exit_date": 30
   },
   "metadata_non_null_counts_unknown_reason_trades": {
     "entry_price": 149,
@@ -30,8 +30,8 @@
   },
   "exit_reason_coverage_by_ledger_schema": {
     "schema_v3": {
-      "trade_rows": 25,
-      "recorded_exit_reason_rows": 25,
+      "trade_rows": 30,
+      "recorded_exit_reason_rows": 30,
       "missing_exit_reason_rows": 0,
       "exit_reason_coverage_pct": 100.0
     },

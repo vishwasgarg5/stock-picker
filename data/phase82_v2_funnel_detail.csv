@@ -1,14 +1,14 @@
 stage,input_rows,output_rows,rejected_rows,detail,drop_rows,drop_pct_of_input
-predictions_loaded,430,430,0.0,Raw prediction rows loaded,0,0.0
-phase2_join,430,430,,"Rows with a matching Phase-2 record; unmatched rows are missing metadata, not explicit rejections",0,0.0
-actual_data_join_and_validation,430,380,50.0,Matched OHLC actuals; valid dates/prices/confidence; target date not beyond available history,50,11.627906976744185
-confidence_percentile_gate,380,228,152.0,Required percentile >= 0.50,152,40.0
-phase2_metadata_coverage,228,228,0.0,Only matched Phase-2 records can be classified as selected or explicitly rejected,0,0.0
-phase2_selected_gate,228,226,2.0,Phase 2 selected flag equals 1 among matched records,2,0.8771929824561403
-phase4_reject:minimum_expected_return,179,0,179.0,179 candidates rejected for minimum_expected_return; diagnostic only,179,100.0
-phase4_reject:phase4_confidence_floor,37,0,37.0,37 candidates rejected for phase4_confidence_floor; diagnostic only,37,100.0
+predictions_loaded,440,440,0.0,Raw prediction rows loaded,0,0.0
+phase2_join,440,440,,"Rows with a matching Phase-2 record; unmatched rows are missing metadata, not explicit rejections",0,0.0
+actual_data_join_and_validation,440,400,40.0,Matched OHLC actuals; valid dates/prices/confidence; target date not beyond available history,40,9.090909090909092
+confidence_percentile_gate,400,240,160.0,Required percentile >= 0.50,160,40.0
+phase2_metadata_coverage,240,240,0.0,Only matched Phase-2 records can be classified as selected or explicitly rejected,0,0.0
+phase2_selected_gate,240,236,4.0,Phase 2 selected flag equals 1 among matched records,4,1.6666666666666667
+phase4_reject:minimum_expected_return,188,0,188.0,188 candidates rejected for minimum_expected_return; diagnostic only,188,100.0
+phase4_reject:phase4_confidence_floor,38,0,38.0,38 candidates rejected for phase4_confidence_floor; diagnostic only,38,100.0
 phase4_reject:symbol_cooldown,8,0,8.0,8 candidates rejected for symbol_cooldown; diagnostic only,8,100.0
-phase4_eligibility_gate,226,2,224.0,phase4_eligible flag true,224,99.11504424778761
+phase4_eligibility_gate,236,2,234.0,phase4_eligible flag true,234,99.15254237288136
 atr_sanity_gate,2,2,0.0,ATR percent <= 8.00; missing ATR is currently allowed,0,0.0
 daily_trade_cap,2,2,0.0,Maximum 5 selected rows per target date,0,0.0
 whole_share_sizing_gate,2,2,0.0,BUY rows must afford at least one whole share at the recorded reference price,0,0.0

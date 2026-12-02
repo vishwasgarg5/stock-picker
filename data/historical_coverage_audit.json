@@ -5,8 +5,8 @@
   "symbols_without_history": 0,
   "symbols_training_ready_50_sessions": 499,
   "history_start": "2018-01-01",
-  "history_end": "2026-11-30",
-  "total_valid_rows": 918982,
+  "history_end": "2026-12-02",
+  "total_valid_rows": 920481,
   "minimum_training_sessions": 50,
   "depth_bands": {
     "1y": 489,
@@ -14,8 +14,8 @@
     "5y": 404,
     "8y": 358
   },
-  "median_observed_sessions": 2205,
-  "median_history_years": 8.75,
+  "median_observed_sessions": 2208,
+  "median_history_years": 8.76,
   "missing_universe_symbols": [],
   "symbols_with_verified_listing_date": 498,
   "symbols_without_verified_listing_date": [
@@ -51,6 +51,7 @@
     "security_master_fallback": {
       "status": "SOURCE_UNAVAILABLE",
       "attempted_dates": [
+        "2026-12-02",
         "2026-12-01",
         "2026-11-30",
         "2026-11-29",
@@ -59,10 +60,13 @@
         "2026-11-26",
         "2026-11-25",
         "2026-11-24",
-        "2026-11-23",
-        "2026-11-22"
+        "2026-11-23"
       ],
       "errors": [
+        {
+          "date": "2026-11-27",
+          "error": "NSE MII master has no parseable requested symbols/listing dates; expected named CSV columns or documented NEATCM pipe layout"
+        },
         {
           "date": "2026-11-26",
           "error": "NSE MII master has no parseable requested symbols/listing dates; expected named CSV columns or documented NEATCM pipe layout"
@@ -78,10 +82,6 @@
         {
           "date": "2026-11-23",
           "error": "NSE MII master has no parseable requested symbols/listing dates; expected named CSV columns or documented NEATCM pipe layout"
-        },
-        {
-          "date": "2026-11-22",
-          "error": "404 Client Error: Not Found for url: https://nsearchives.nseindia.com/content/cm/NSE_CM_security_22112026.csv.gz"
         }
       ]
     },

@@ -9,14 +9,14 @@
   "phase48_ledger": {
     "v1": {
       "model": "V1",
-      "rows": 430,
-      "executed_trades": 240,
+      "rows": 440,
+      "executed_trades": 245,
       "incomplete_rows": 140,
       "reconciliation_mismatch_rows": 0,
       "invalid_non_finite_rows": 0,
       "gross_rows_reconstructed_from_prices": 140,
       "ledger_status": "INCOMPLETE_OR_MISMATCH",
-      "gross_pnl": -2616.3819980263906,
+      "gross_pnl": -3052.612283670922,
       "net_pnl": null,
       "recorded_costs": null,
       "missing_values_imputed": false,
@@ -42,16 +42,16 @@
     "status": "SCORED",
     "scored_rows": 180,
     "target_dates": 9,
-    "close_mape_pct": 1.9946541696076188,
-    "baseline_close_mape_pct": 1.9994525173261402,
+    "close_mape_pct": 2.0053912479631792,
+    "baseline_close_mape_pct": 2.010759422262366,
     "forecast_beats_baseline": true,
     "ohlc_mape_pct": {
       "open": 0.5583365726061827,
-      "high": 1.300938893063441,
-      "low": 1.4120239530964258,
-      "close": 1.9946541696076188
+      "high": 1.2977195350882405,
+      "low": 1.4152703950302519,
+      "close": 2.0053912479631792
     },
-    "directional_accuracy_pct": 53.888888888888886,
+    "directional_accuracy_pct": 54.44444444444444,
     "method": "saved chronological predictions versus saved base-close baseline; no refit or production model changes"
   },
   "phase50_rejection_reason_rows": 6,
@@ -66,8 +66,8 @@
       {
         "source": "no_trade_reason",
         "reason": "phase4_ineligible",
-        "rows": 234,
-        "pct_of_candidate_rows": 58.5
+        "rows": 237,
+        "pct_of_candidate_rows": 59.25
       },
       {
         "source": "no_trade_reason",
@@ -78,20 +78,20 @@
       {
         "source": "no_trade_reason",
         "reason": "phase2_not_selected",
-        "rows": 4,
-        "pct_of_candidate_rows": 1.0
+        "rows": 1,
+        "pct_of_candidate_rows": 0.25
       },
       {
         "source": "phase4_reject_reason",
         "reason": "minimum_expected_return",
-        "rows": 188,
-        "pct_of_candidate_rows": 47.0
+        "rows": 190,
+        "pct_of_candidate_rows": 47.5
       },
       {
         "source": "phase4_reject_reason",
         "reason": "phase4_confidence_floor",
-        "rows": 38,
-        "pct_of_candidate_rows": 9.5
+        "rows": 39,
+        "pct_of_candidate_rows": 9.75
       },
       {
         "source": "phase4_reject_reason",
@@ -114,7 +114,7 @@
       "v2_net_pnl_exceeds_v1": false,
       "forecast_beats_baseline": true
     },
-    "matched_sessions": 39,
+    "matched_sessions": 40,
     "minimum_matched_sessions": 20,
     "v2_executed_trades": 2,
     "minimum_v2_executed_trades": 50,

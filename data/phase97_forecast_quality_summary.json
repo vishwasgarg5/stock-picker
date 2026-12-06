@@ -6,20 +6,20 @@
   "rejected_temporal_rows": 0,
   "model": {
     "scored_rows": 180,
-    "close_mape_pct": 1.9946541696076188,
-    "close_mae": 48.04969178110518,
-    "directional_accuracy_pct": 53.333333333333336
+    "close_mape_pct": 2.0053912479631792,
+    "close_mae": 48.146561405442945,
+    "directional_accuracy_pct": 54.44444444444444
   },
   "previous_close_baseline": {
     "scored_rows": 180,
-    "close_mape_pct": 1.9994525173261402,
-    "close_mae": 48.31722556220161,
+    "close_mape_pct": 2.010759422262366,
+    "close_mae": 48.417280748155385,
     "directional_accuracy_pct": null
   },
   "five_session_momentum_baseline": {
     "scored_rows": 180,
-    "close_mape_pct": 8.15580599478271,
-    "close_mae": 203.180018605473,
+    "close_mape_pct": 8.16272827510275,
+    "close_mae": 202.31785048413514,
     "directional_accuracy_pct": 41.11111111111111
   },
   "model_beats_previous_close_baseline": true,

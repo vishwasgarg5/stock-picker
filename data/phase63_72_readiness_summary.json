@@ -1,11 +1,11 @@
 {
-  "as_of_utc": "2026-12-02T09:04:43.750729+00:00",
+  "as_of_utc": "2026-12-06T19:32:57.242923+00:00",
   "status": "DIAGNOSTICS_RECORDED",
   "blocking_or_review_sections": [],
   "sections": {
     "prediction_report": {
       "status": "PASS",
-      "target_date": "2026-12-02",
+      "target_date": "2026-12-07",
       "rows_for_target_date": 10,
       "top10_rows": 10,
       "top10_complete": true,
@@ -14,15 +14,15 @@
       "duplicate_symbol_rows": 0,
       "top10_symbols": [
         "CUPID",
-        "ACE",
-        "EIHOTEL",
-        "ZENTEC",
-        "ITCHOTELS",
-        "BAJAJHLDNG",
+        "GROWW",
+        "DIVISLAB",
+        "MAHABANK",
+        "BANKINDIA",
         "MCX",
-        "AEGISVOPAK",
-        "DEEPAKFERT",
-        "FORCEMOT"
+        "INOXINDIA",
+        "FORCEMOT",
+        "BANKBARODA",
+        "AXISBANK"
       ],
       "ranked_candidates_are_not_buy_approval": true
     },
@@ -30,18 +30,18 @@
       "status": "PASS",
       "scored_rows": 180,
       "unique_dates": 9,
-      "model_close_mape_pct": 1.9946541696076188,
-      "baseline_close_mape_pct": 1.9994525173261402,
-      "error_delta_pct_points": -0.00479834771852139,
+      "model_close_mape_pct": 2.0053912479631792,
+      "baseline_close_mape_pct": 2.010759422262366,
+      "error_delta_pct_points": -0.005368174299186901,
       "beats_baseline": true,
-      "directional_accuracy_pct": 53.888888888888886,
+      "directional_accuracy_pct": 54.44444444444444,
       "recent_5_sessions": 5,
       "recent_5_sessions_scored_rows": 100,
-      "recent_5_sessions_model_close_mape_pct": 1.776562315979366,
-      "recent_5_sessions_baseline_close_mape_pct": 1.7802596639199482,
-      "recent_5_sessions_error_delta_pct_points": -0.003697347940582185,
+      "recent_5_sessions_model_close_mape_pct": 1.795889057019375,
+      "recent_5_sessions_baseline_close_mape_pct": 1.8006120928051552,
+      "recent_5_sessions_error_delta_pct_points": -0.00472303578578015,
       "recent_5_sessions_beats_baseline": true,
-      "recent_5_sessions_directional_accuracy_pct": 56.00000000000001,
+      "recent_5_sessions_directional_accuracy_pct": 56.99999999999999,
       "per_date_comparison": [
         {
           "target_date": "2026-09-24",
@@ -102,9 +102,9 @@
         {
           "target_date": "2026-12-02",
           "scored_rows": 20,
-          "model_close_mape_pct": 1.676471540990342,
-          "baseline_close_mape_pct": 1.6940822541094498,
-          "error_delta_pct_points": -0.01761071311910789
+          "model_close_mape_pct": 1.7731052461903878,
+          "baseline_close_mape_pct": 1.7958443985354855,
+          "error_delta_pct_points": -0.022739152345097713
         }
       ],
       "same_scored_rows_for_comparison": true,
@@ -112,8 +112,8 @@
     },
     "paper_ledger": {
       "status": "PASS",
-      "rows": 430,
-      "executed_rows": 100,
+      "rows": 440,
+      "executed_rows": 105,
       "incomplete_executed_rows": 0,
       "net_pnl_reconciliation_mismatch_rows": 0,
       "unknown_values_imputed": false,
@@ -121,38 +121,38 @@
     },
     "telegram_receipts": {
       "status": "REVIEW",
-      "rows": 206,
-      "rows_with_usable_message_keys": 206,
-      "api_confirmed_rows": 133,
+      "rows": 210,
+      "rows_with_usable_message_keys": 210,
+      "api_confirmed_rows": 137,
       "duplicate_message_keys": 6,
       "by_file": {
         "telegram_sent.csv": {
-          "rows": 81,
-          "confirmed": 54,
+          "rows": 82,
+          "confirmed": 55,
           "legacy_unverified": 27,
           "duplicate_message_keys": 6,
           "rows_missing_message_key": 0,
           "rows_in_duplicate_key_groups": 10
         },
         "telegram_evening_sent.csv": {
-          "rows": 44,
-          "confirmed": 26,
+          "rows": 45,
+          "confirmed": 27,
           "legacy_unverified": 18,
           "duplicate_message_keys": 0,
           "rows_missing_message_key": 0,
           "rows_in_duplicate_key_groups": 0
         },
         "telegram_paper_sent.csv": {
-          "rows": 45,
-          "confirmed": 26,
+          "rows": 46,
+          "confirmed": 27,
           "legacy_unverified": 19,
           "duplicate_message_keys": 0,
           "rows_missing_message_key": 0,
           "rows_in_duplicate_key_groups": 0
         },
         "telegram_paper_v2_sent.csv": {
-          "rows": 36,
-          "confirmed": 27,
+          "rows": 37,
+          "confirmed": 28,
           "legacy_unverified": 9,
           "duplicate_message_keys": 0,
           "rows_missing_message_key": 0,

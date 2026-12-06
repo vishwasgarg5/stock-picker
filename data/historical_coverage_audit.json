@@ -1,12 +1,12 @@
 {
   "status": "REVIEW_REQUIRED",
-  "universe_symbols": 501,
-  "symbols_with_history": 501,
+  "universe_symbols": 500,
+  "symbols_with_history": 500,
   "symbols_without_history": 0,
   "symbols_training_ready_50_sessions": 499,
   "history_start": "2018-01-01",
   "history_end": "2026-12-04",
-  "total_valid_rows": 921484,
+  "total_valid_rows": 921478,
   "minimum_training_sessions": 50,
   "depth_bands": {
     "1y": 489,
@@ -17,7 +17,7 @@
   "median_observed_sessions": 2210,
   "median_history_years": 8.77,
   "missing_universe_symbols": [],
-  "symbols_with_verified_listing_date": 498,
+  "symbols_with_verified_listing_date": 497,
   "symbols_without_verified_listing_date": [
     "BAGMANE",
     "BIRET",
@@ -25,7 +25,7 @@
   ],
   "listing_history_status_counts": {
     "STARTS_AFTER_LISTING_DATE_REVIEW": 350,
-    "STARTS_AT_FIRST_POSSIBLE_SESSION": 142,
+    "STARTS_AT_FIRST_POSSIBLE_SESSION": 141,
     "DATA_PRECEDES_LISTING_DATE": 6,
     "LISTING_DATE_UNKNOWN": 3
   },
@@ -34,8 +34,8 @@
   "note": "History is measured from verified NSE listing dates where available. Pre-listing dates are excluded; calendar sessions without OHLCV are review indicators, not proof of missing trades because a security may not trade every session.",
   "listing_master_refresh": {
     "status": "PARTIAL",
-    "symbols_requested": 501,
-    "symbols_cached": 498,
+    "symbols_requested": 500,
+    "symbols_cached": 497,
     "symbols_fetched": 0,
     "symbols_from_security_master": 0,
     "symbols_unresolved": [
@@ -51,6 +51,7 @@
     "security_master_fallback": {
       "status": "SOURCE_UNAVAILABLE",
       "attempted_dates": [
+        "2026-12-06",
         "2026-12-05",
         "2026-12-04",
         "2026-12-03",
@@ -59,10 +60,13 @@
         "2026-11-30",
         "2026-11-29",
         "2026-11-28",
-        "2026-11-27",
-        "2026-11-26"
+        "2026-11-27"
       ],
       "errors": [
+        {
+          "date": "2026-12-01",
+          "error": "NSE MII master has no parseable requested symbols/listing dates; expected named CSV columns or documented NEATCM pipe layout"
+        },
         {
           "date": "2026-11-30",
           "error": "NSE MII master has no parseable requested symbols/listing dates; expected named CSV columns or documented NEATCM pipe layout"
@@ -77,10 +81,6 @@
         },
         {
           "date": "2026-11-27",
-          "error": "NSE MII master has no parseable requested symbols/listing dates; expected named CSV columns or documented NEATCM pipe layout"
-        },
-        {
-          "date": "2026-11-26",
           "error": "NSE MII master has no parseable requested symbols/listing dates; expected named CSV columns or documented NEATCM pipe layout"
         }
       ]

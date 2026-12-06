@@ -1,5 +1,5 @@
 {
-  "as_of_utc": "2026-12-02T09:04:44.842556+00:00",
+  "as_of_utc": "2026-12-06T19:32:58.291260+00:00",
   "phases": [
     73,
     74,
@@ -12,9 +12,9 @@
     "buy_rows": 2,
     "skip_rows": 398,
     "skip_reason_counts": {
-      "phase4_ineligible": 234,
+      "phase4_ineligible": 237,
       "confidence_percentile": 160,
-      "phase2_not_selected": 4
+      "phase2_not_selected": 1
     },
     "missing_skip_reasons": 0,
     "production_filters_changed": false,
@@ -24,8 +24,8 @@
     "status": "DESCRIPTIVE_ONLY",
     "scored_rows": 180,
     "target_dates": 9,
-    "directional_accuracy_pct": 53.888888888888886,
-    "recent_5_directional_accuracy_pct": 56.00000000000001,
+    "directional_accuracy_pct": 54.44444444444444,
+    "recent_5_directional_accuracy_pct": 56.99999999999999,
     "production_model_changed": false,
     "method": "saved chronological scores; no refit or threshold search"
   },
@@ -37,13 +37,13 @@
   "phase76_storage_audit": {
     "status": "ABOVE_GITHUB_RECOMMENDED_SIZE",
     "path": "data/ohlcv.csv",
-    "bytes": 89968406,
-    "size_mb": 85.8,
-    "rows": 963478,
+    "bytes": 90058659,
+    "size_mb": 85.89,
+    "rows": 964481,
     "duplicate_symbol_date_keys": 0,
     "date_span": {
       "first": "2018-01-01",
-      "last": "2026-12-02"
+      "last": "2026-12-04"
     },
     "recommended_action": "Plan and test a staged compressed/partitioned storage migration with rollback; do not replace the source file in this diagnostic.",
     "storage_changed": false,

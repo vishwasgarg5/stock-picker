@@ -4,12 +4,12 @@
   "symbols": 91,
   "ohlc_mape_pct": {
     "open_mape_pct": 0.5583365726061827,
-    "high_mape_pct": 1.300938893063441,
-    "low_mape_pct": 1.4120239530964258,
-    "close_mape_pct": 1.9946541696076188
+    "high_mape_pct": 1.2977195350882405,
+    "low_mape_pct": 1.4152703950302519,
+    "close_mape_pct": 2.0053912479631792
   },
-  "close_mape_pct": 1.9946541696076188,
-  "mean_signed_error_pct": 0.5382643328695988,
+  "close_mape_pct": 2.0053912479631792,
+  "mean_signed_error_pct": 0.5443050275082254,
   "overprediction_rows": 107,
   "underprediction_rows": 73,
   "diagnostic_only": true

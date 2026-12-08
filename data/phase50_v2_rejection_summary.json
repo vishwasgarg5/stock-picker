@@ -9,8 +9,8 @@
     {
       "source": "no_trade_reason",
       "reason": "phase4_ineligible",
-      "rows": 237,
-      "pct_of_candidate_rows": 59.25
+      "rows": 235,
+      "pct_of_candidate_rows": 58.75
     },
     {
       "source": "no_trade_reason",
@@ -21,14 +21,14 @@
     {
       "source": "no_trade_reason",
       "reason": "phase2_not_selected",
-      "rows": 1,
-      "pct_of_candidate_rows": 0.25
+      "rows": 3,
+      "pct_of_candidate_rows": 0.75
     },
     {
       "source": "phase4_reject_reason",
       "reason": "minimum_expected_return",
-      "rows": 190,
-      "pct_of_candidate_rows": 47.5
+      "rows": 188,
+      "pct_of_candidate_rows": 47.0
     },
     {
       "source": "phase4_reject_reason",

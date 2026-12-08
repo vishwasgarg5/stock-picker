@@ -13,12 +13,12 @@
   "skip_rows": 398,
   "skip_rows_without_reason": 0,
   "skip_reason_counts": {
-    "phase4_ineligible": 237,
+    "phase4_ineligible": 235,
     "confidence_percentile": 160,
-    "phase2_not_selected": 1
+    "phase2_not_selected": 3
   },
   "phase4_reject_reason_counts": {
-    "minimum_expected_return": 190,
+    "minimum_expected_return": 188,
     "phase4_confidence_floor": 39,
     "symbol_cooldown": 8
   },
@@ -50,11 +50,11 @@
     "confidence_gate_output_rows": 240,
     "confidence_gate_rejected_rows": 160,
     "phase2_gate_input_rows": 240,
-    "phase2_gate_output_rows": 239,
-    "phase2_gate_rejected_rows": 1,
-    "phase4_eligibility_input_rows": 239,
+    "phase2_gate_output_rows": 237,
+    "phase2_gate_rejected_rows": 3,
+    "phase4_eligibility_input_rows": 237,
     "phase4_eligibility_output_rows": 2,
-    "phase4_eligibility_rejected_rows": 237,
+    "phase4_eligibility_rejected_rows": 235,
     "confidence_pct_non_null_rows": 400,
     "confidence_pct_missing_rows": 0,
     "phase2_flag_persisted_in_decision_ledger": false,
@@ -113,17 +113,17 @@
     {
       "stage": "phase2_selected_gate",
       "input_rows": 240,
-      "output_rows": 239,
-      "rejected_rows": 1,
+      "output_rows": 237,
+      "rejected_rows": 3,
       "detail": "Phase 2 selected flag equals 1 among matched records",
       "unclassified_rows": 0
     },
     {
       "stage": "phase4_reject:minimum_expected_return",
-      "input_rows": 190,
+      "input_rows": 188,
       "output_rows": 0,
-      "rejected_rows": 190,
-      "detail": "190 candidates rejected for minimum_expected_return; diagnostic only",
+      "rejected_rows": 188,
+      "detail": "188 candidates rejected for minimum_expected_return; diagnostic only",
       "unclassified_rows": 0
     },
     {
@@ -144,9 +144,9 @@
     },
     {
       "stage": "phase4_eligibility_gate",
-      "input_rows": 239,
+      "input_rows": 237,
       "output_rows": 2,
-      "rejected_rows": 237,
+      "rejected_rows": 235,
       "detail": "phase4_eligible flag true",
       "unclassified_rows": 0
     },

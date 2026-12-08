@@ -1,6 +1,6 @@
 primary_reason,phase4_reason,rows
 confidence_percentile,NOT_RECORDED,160
-phase2_not_selected,NOT_RECORDED,1
-phase4_ineligible,minimum_expected_return,190
+phase2_not_selected,NOT_RECORDED,3
+phase4_ineligible,minimum_expected_return,188
 phase4_ineligible,phase4_confidence_floor,39
 phase4_ineligible,symbol_cooldown,8

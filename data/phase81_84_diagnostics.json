@@ -6,42 +6,42 @@
     84
   ],
   "phase81_telegram_receipts": {
-    "rows": 210,
-    "confirmed": 137,
+    "rows": 214,
+    "confirmed": 141,
     "legacy_unverified": 73,
     "unknown_status": 0,
     "duplicate_hash_rows": 10,
     "confirmed_missing_message_id": 0,
-    "api_confirmed_pct": 65.24,
+    "api_confirmed_pct": 65.89,
     "status": "RECEIPTS_NEED_RECONCILIATION",
     "per_file": {
       "telegram_sent.csv": {
-        "rows": 82,
-        "confirmed": 55,
+        "rows": 83,
+        "confirmed": 56,
         "legacy_unverified": 27,
         "unknown_status": 0,
         "duplicate_hash_rows": 10,
         "confirmed_missing_message_id": 0
       },
       "telegram_evening_sent.csv": {
-        "rows": 45,
-        "confirmed": 27,
+        "rows": 46,
+        "confirmed": 28,
         "legacy_unverified": 18,
         "unknown_status": 0,
         "duplicate_hash_rows": 0,
         "confirmed_missing_message_id": 0
       },
       "telegram_paper_sent.csv": {
-        "rows": 46,
-        "confirmed": 27,
+        "rows": 47,
+        "confirmed": 28,
         "legacy_unverified": 19,
         "unknown_status": 0,
         "duplicate_hash_rows": 0,
         "confirmed_missing_message_id": 0
       },
       "telegram_paper_v2_sent.csv": {
-        "rows": 37,
-        "confirmed": 28,
+        "rows": 38,
+        "confirmed": 29,
         "legacy_unverified": 9,
         "unknown_status": 0,
         "duplicate_hash_rows": 0,
@@ -58,13 +58,13 @@
     "skip_rows": 398,
     "missing_reason_rows": 0,
     "skip_reason_counts": {
-      "phase4_ineligible": 237,
+      "phase4_ineligible": 235,
       "confidence_percentile": 160,
-      "phase2_not_selected": 1
+      "phase2_not_selected": 3
     },
     "largest_reason": "phase4_ineligible",
     "largest_recorded_drop_stage": "phase4_eligibility_gate",
-    "largest_recorded_drop_rows": 237,
+    "largest_recorded_drop_rows": 235,
     "production_filters_changed": false,
     "thresholds_deployed": false,
     "warning": "Historical rejection counts are descriptive; do not relax filters without out-of-sample evidence."
@@ -94,16 +94,16 @@
   "phase84_storage_prototype": {
     "status": "ROUNDTRIP_PARITY_PASS",
     "source_path": "data/ohlcv.csv",
-    "source_bytes": 90058659,
-    "prototype_compressed_bytes": 19104735,
+    "source_bytes": 90058770,
+    "prototype_compressed_bytes": 19104764,
     "prototype_compression_ratio_pct": 78.79,
     "schema_equal": true,
     "row_count_equal": true,
     "dataframe_roundtrip_equal": true,
     "unique_date_symbol_key_columns_present": true,
     "duplicate_date_symbol_rows": 0,
-    "source_sha256_before": "e4264d8d396a130fb13e408c396105693ae0a50968df5a9473f6f9b2295cbee0",
-    "source_sha256_after": "e4264d8d396a130fb13e408c396105693ae0a50968df5a9473f6f9b2295cbee0",
+    "source_sha256_before": "de528ab3749bc7b8029b6fa4a5549e85c6a12dd1febeaca8c612cefda669a48e",
+    "source_sha256_after": "de528ab3749bc7b8029b6fa4a5549e85c6a12dd1febeaca8c612cefda669a48e",
     "source_unchanged": true,
     "prototype_written_to_repo": false,
     "migration_executed": false,

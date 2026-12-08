@@ -4,11 +4,11 @@ phase2_join,450,450,,"Rows with a matching Phase-2 record; unmatched rows are mi
 actual_data_join_and_validation,450,400,50.0,Matched OHLC actuals; valid dates/prices/confidence; target date not beyond available history,50
 confidence_percentile_gate,400,240,160.0,Required percentile >= 0.50,160
 phase2_metadata_coverage,240,240,0.0,Only matched Phase-2 records can be classified as selected or explicitly rejected,0
-phase2_selected_gate,240,239,1.0,Phase 2 selected flag equals 1 among matched records,1
-phase4_reject:minimum_expected_return,190,0,190.0,190 candidates rejected for minimum_expected_return; diagnostic only,190
+phase2_selected_gate,240,237,3.0,Phase 2 selected flag equals 1 among matched records,3
+phase4_reject:minimum_expected_return,188,0,188.0,188 candidates rejected for minimum_expected_return; diagnostic only,188
 phase4_reject:phase4_confidence_floor,39,0,39.0,39 candidates rejected for phase4_confidence_floor; diagnostic only,39
 phase4_reject:symbol_cooldown,8,0,8.0,8 candidates rejected for symbol_cooldown; diagnostic only,8
-phase4_eligibility_gate,239,2,237.0,phase4_eligible flag true,237
+phase4_eligibility_gate,237,2,235.0,phase4_eligible flag true,235
 atr_sanity_gate,2,2,0.0,ATR percent <= 8.00; missing ATR is currently allowed,0
 daily_trade_cap,2,2,0.0,Maximum 5 selected rows per target date,0
 whole_share_sizing_gate,2,2,0.0,BUY rows must afford at least one whole share at the recorded reference price,0

@@ -1,24 +1,24 @@
 area,metric,value,as_of
-OHLC/model,evaluation_rows,440,2026-12-08
-OHLC/model,close_abs_pct_error,1.8502030189046146,2026-12-08
-OHLC/model,open_abs_pct_error,0.7526211807188723,2026-12-08
-OHLC/model,high_abs_pct_error,1.4272523501828793,2026-12-08
-OHLC/model,low_abs_pct_error,1.3722067930123076,2026-12-08
-OHLC/model,baseline_close_abs_pct_error,1.8473625944034386,2026-12-08
-OHLC/model,direction_accuracy_pct,50.90909090909091,2026-12-08
-OHLC/model,recent_5_close_mape_pct,1.973132433019165,2026-12-08
-OHLC/model,recent_5_baseline_close_mape_pct,1.9923403511906246,2026-12-08
-OHLC/model,recent_5_vs_baseline_improvement_pct,0.9640881970784276,2026-12-08
-OHLC/model,recent_10_close_mape_pct,1.6412885177926977,2026-12-08
-OHLC/model,recent_10_baseline_close_mape_pct,1.6579201755670288,2026-12-08
-OHLC/model,recent_10_vs_baseline_improvement_pct,1.0031639652761215,2026-12-08
-OHLC/model,recent_20_close_mape_pct,1.6784371245751728,2026-12-08
-OHLC/model,recent_20_baseline_close_mape_pct,1.6793877895248148,2026-12-08
-OHLC/model,recent_20_vs_baseline_improvement_pct,0.05660782789846941,2026-12-08
-V1,sessions,44,2026-12-08
-V1,net_pnl,-6643.793464063698,2026-12-08
+OHLC/model,evaluation_rows,450,2026-12-08
+OHLC/model,close_abs_pct_error,1.8412001527618806,2026-12-08
+OHLC/model,open_abs_pct_error,0.742398154940585,2026-12-08
+OHLC/model,high_abs_pct_error,1.4226382957678223,2026-12-08
+OHLC/model,low_abs_pct_error,1.3628583759310067,2026-12-08
+OHLC/model,baseline_close_abs_pct_error,1.8385696226621835,2026-12-08
+OHLC/model,direction_accuracy_pct,51.33333333333333,2026-12-08
+OHLC/model,recent_5_close_mape_pct,1.9698654034852905,2026-12-08
+OHLC/model,recent_5_baseline_close_mape_pct,1.992022015457724,2026-12-08
+OHLC/model,recent_5_vs_baseline_improvement_pct,1.1122674247825648,2026-12-08
+OHLC/model,recent_10_close_mape_pct,1.657997859425395,2026-12-08
+OHLC/model,recent_10_baseline_close_mape_pct,1.6784749739589,2026-12-08
+OHLC/model,recent_10_vs_baseline_improvement_pct,1.2199833093255452,2026-12-08
+OHLC/model,recent_20_close_mape_pct,1.6839886118661738,2026-12-08
+OHLC/model,recent_20_baseline_close_mape_pct,1.6863705668991646,2026-12-08
+OHLC/model,recent_20_vs_baseline_improvement_pct,0.14124742685533986,2026-12-08
+V1,sessions,45,2026-12-08
+V1,net_pnl,-6142.458008802467,2026-12-08
 V1,max_drawdown_pct,,2026-12-08
-V2,sessions,40,2026-12-08
+V2,sessions,41,2026-12-08
 V2,net_pnl,936.7033915710449,2026-12-08
 V2,max_drawdown_pct,-0.020562739280804987,2026-12-08
 V2,trades,2.0,2026-12-08
@@ -43,7 +43,7 @@ Ranking challenger,recent_20_lift_pct,0.302076852624821,2026-12-08
 Ranking challenger,recent_5_positive_lift_pct,-10.0,2026-12-08
 Ranking challenger,recent_10_positive_lift_pct,1.0,2026-12-08
 Ranking challenger,recent_20_positive_lift_pct,2.5,2026-12-08
-Strategy A/B,common_sessions,40,2026-12-08
+Strategy A/B,common_sessions,41,2026-12-08
 Strategy A/B,v2_trades,2,2026-12-08
 Strategy A/B,pnl_lift,0.0,2026-12-08
 Strategy A/B,return_lift_pct,0.0,2026-12-08

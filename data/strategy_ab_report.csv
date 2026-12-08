@@ -1,2 +1,2 @@
 as_of,production_strategy,status,common_sessions,v2_trades,v1_net_pnl,v2_net_pnl,pnl_lift,v1_return_pct,v2_return_pct,return_lift_pct,v1_max_drawdown_pct,v2_max_drawdown_pct,session_win_rate_pct,drawdown_gate
-2026-12-08,V1,collecting,40,2,-6349.793327804956,936.7033915710449,0.0,-6.349793327804956,0.9367033915710449,0.0,,-0.020562739280804987,0.0,False
+2026-12-08,V1,collecting,41,2,-5848.457872543725,936.7033915710449,0.0,-5.848457872543725,0.9367033915710449,0.0,,-0.020562739280804987,0.0,False

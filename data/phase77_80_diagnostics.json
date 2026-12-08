@@ -1,5 +1,5 @@
 {
-  "as_of_utc": "2026-12-08T00:42:55.801943+00:00",
+  "as_of_utc": "2026-12-08T22:54:29.598524+00:00",
   "phases": [
     77,
     78,
@@ -8,16 +8,16 @@
   ],
   "phase77_delivery": {
     "status": "RECEIPT_AUDIT_INCOMPLETE",
-    "rows": 214,
-    "confirmed": 141,
+    "rows": 215,
+    "confirmed": 142,
     "legacy_unverified": 73,
     "missing_status": 0,
     "duplicates": 6,
-    "confirmed_receipt_pct": 65.89,
+    "confirmed_receipt_pct": 66.05,
     "per_file": {
       "telegram_sent.csv": {
-        "rows": 83,
-        "confirmed": 56,
+        "rows": 84,
+        "confirmed": 57,
         "legacy_unverified": 27,
         "missing_status": 0,
         "duplicate_keys": 6,
@@ -53,13 +53,13 @@
   },
   "phase78_v2_funnel": {
     "status": "BUY_ACTIVITY_PRESENT",
-    "rows": 400,
+    "rows": 410,
     "buy_rows": 2,
-    "skip_rows": 398,
+    "skip_rows": 408,
     "skip_reason_counts": {
-      "phase4_ineligible": 235,
-      "confidence_percentile": 160,
-      "phase2_not_selected": 3
+      "phase4_ineligible": 240,
+      "confidence_percentile": 164,
+      "phase2_not_selected": 4
     },
     "missing_skip_reason_rows": 0,
     "funnel_rows": 13,
@@ -67,20 +67,20 @@
     "largest_recorded_drop_stage": "phase4_eligibility_gate",
     "production_filters_changed": false,
     "thresholds_deployed": false,
-    "largest_recorded_drop_rows": 235
+    "largest_recorded_drop_rows": 240
   },
   "phase79_forecast_evidence": {
     "status": "MODEL_BEATS_BASELINE",
-    "scored_rows": 180,
-    "target_dates": 9,
-    "model_mape_pct": 2.0053912479631792,
-    "baseline_mape_pct": 2.010759422262366,
-    "delta_pct_points": -0.005368174299186901,
+    "scored_rows": 200,
+    "target_dates": 10,
+    "model_mape_pct": 1.9958186097105972,
+    "baseline_mape_pct": 2.000458794002214,
+    "delta_pct_points": -0.004640184291616611,
     "beats_baseline": true,
     "recent_sessions": 5,
-    "recent_model_mape_pct": 1.7958890570193753,
-    "recent_baseline_mape_pct": 1.8006120928051554,
-    "recent_delta_pct_points": -0.00472303578578015,
+    "recent_model_mape_pct": 1.923258244300231,
+    "recent_baseline_mape_pct": 1.9279077229073898,
+    "recent_delta_pct_points": -0.004649478607158697,
     "recent_beats_baseline": true,
     "same_scored_rows": true,
     "model_changed": false,
@@ -89,8 +89,8 @@
   "phase80_storage_migration_plan": {
     "status": "PLAN_REQUIRED",
     "source_path": "data/ohlcv.csv",
-    "source_bytes": 90058770,
-    "source_mib": 85.89,
+    "source_bytes": 90104250,
+    "source_mib": 85.93,
     "steps": [
       "Create a checksum and row/date/symbol baseline before any change.",
       "Prototype compressed or partitioned output beside the original file.",

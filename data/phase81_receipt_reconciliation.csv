@@ -82,6 +82,7 @@ telegram_sent.csv,79,TELEGRAM_API_CONFIRMED,True,False,True
 telegram_sent.csv,80,TELEGRAM_API_CONFIRMED,True,False,True
 telegram_sent.csv,81,TELEGRAM_API_CONFIRMED,True,False,True
 telegram_sent.csv,82,TELEGRAM_API_CONFIRMED,True,False,True
+telegram_sent.csv,83,TELEGRAM_API_CONFIRMED,True,False,True
 telegram_evening_sent.csv,0,LEGACY_UNVERIFIED,True,False,False
 telegram_evening_sent.csv,1,LEGACY_UNVERIFIED,True,False,False
 telegram_evening_sent.csv,2,LEGACY_UNVERIFIED,True,False,False

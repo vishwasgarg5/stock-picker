@@ -1,11 +1,11 @@
 {
-  "as_of_utc": "2026-12-08T00:42:54.669306+00:00",
+  "as_of_utc": "2026-12-08T22:54:28.083866+00:00",
   "status": "DIAGNOSTICS_RECORDED",
   "blocking_or_review_sections": [],
   "sections": {
     "prediction_report": {
       "status": "PASS",
-      "target_date": "2026-12-07",
+      "target_date": "2026-12-08",
       "rows_for_target_date": 10,
       "top10_rows": 10,
       "top10_complete": true,
@@ -13,35 +13,35 @@
       "invalid_ohlc_rows": 0,
       "duplicate_symbol_rows": 0,
       "top10_symbols": [
+        "GESHIP",
         "CUPID",
-        "GROWW",
-        "DIVISLAB",
-        "MAHABANK",
         "BANKINDIA",
-        "MCX",
-        "INOXINDIA",
-        "FORCEMOT",
-        "BANKBARODA",
-        "AXISBANK"
+        "ACUTAAS",
+        "ANTHEM",
+        "LAURUSLABS",
+        "DIVISLAB",
+        "AEGISVOPAK",
+        "PRIVISCL",
+        "BBOX"
       ],
       "ranked_candidates_are_not_buy_approval": true
     },
     "forecast_baseline": {
       "status": "PASS",
-      "scored_rows": 180,
-      "unique_dates": 9,
-      "model_close_mape_pct": 2.0053912479631792,
-      "baseline_close_mape_pct": 2.010759422262366,
-      "error_delta_pct_points": -0.005368174299186901,
+      "scored_rows": 200,
+      "unique_dates": 10,
+      "model_close_mape_pct": 1.9958186097105968,
+      "baseline_close_mape_pct": 2.000458794002214,
+      "error_delta_pct_points": -0.0046401842916170555,
       "beats_baseline": true,
-      "directional_accuracy_pct": 54.44444444444444,
+      "directional_accuracy_pct": 54.50000000000001,
       "recent_5_sessions": 5,
       "recent_5_sessions_scored_rows": 100,
-      "recent_5_sessions_model_close_mape_pct": 1.795889057019375,
-      "recent_5_sessions_baseline_close_mape_pct": 1.8006120928051552,
-      "recent_5_sessions_error_delta_pct_points": -0.00472303578578015,
+      "recent_5_sessions_model_close_mape_pct": 1.923258244300231,
+      "recent_5_sessions_baseline_close_mape_pct": 1.92790772290739,
+      "recent_5_sessions_error_delta_pct_points": -0.004649478607158919,
       "recent_5_sessions_beats_baseline": true,
-      "recent_5_sessions_directional_accuracy_pct": 56.99999999999999,
+      "recent_5_sessions_directional_accuracy_pct": 57.99999999999999,
       "per_date_comparison": [
         {
           "target_date": "2026-09-24",
@@ -105,6 +105,13 @@
           "model_close_mape_pct": 1.7731052461903878,
           "baseline_close_mape_pct": 1.7958443985354855,
           "error_delta_pct_points": -0.022739152345097713
+        },
+        {
+          "target_date": "2026-12-07",
+          "scored_rows": 20,
+          "model_close_mape_pct": 1.909664865437355,
+          "baseline_close_mape_pct": 1.9077531396608405,
+          "error_delta_pct_points": 0.001911725776514439
         }
       ],
       "same_scored_rows_for_comparison": true,
@@ -112,8 +119,8 @@
     },
     "paper_ledger": {
       "status": "PASS",
-      "rows": 440,
-      "executed_rows": 105,
+      "rows": 450,
+      "executed_rows": 110,
       "incomplete_executed_rows": 0,
       "net_pnl_reconciliation_mismatch_rows": 0,
       "unknown_values_imputed": false,
@@ -121,14 +128,14 @@
     },
     "telegram_receipts": {
       "status": "REVIEW",
-      "rows": 214,
-      "rows_with_usable_message_keys": 214,
-      "api_confirmed_rows": 141,
+      "rows": 215,
+      "rows_with_usable_message_keys": 215,
+      "api_confirmed_rows": 142,
       "duplicate_message_keys": 6,
       "by_file": {
         "telegram_sent.csv": {
-          "rows": 83,
-          "confirmed": 56,
+          "rows": 84,
+          "confirmed": 57,
           "legacy_unverified": 27,
           "duplicate_message_keys": 6,
           "rows_missing_message_key": 0,
@@ -164,10 +171,10 @@
     },
     "v2_evidence": {
       "status": "PASS",
-      "rows": 400,
-      "unique_sessions": 40,
+      "rows": 410,
+      "unique_sessions": 41,
       "buy_rows": 2,
-      "skip_rows": 398,
+      "skip_rows": 408,
       "skip_rows_without_reason": 0,
       "existing_promotion_safe": false,
       "promotion_ready": false,

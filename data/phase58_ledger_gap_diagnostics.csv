@@ -244,3 +244,8 @@ row_index,symbol,target_date,missing_quantity,missing_entry_price,missing_exit_p
 432,EIHOTEL,2026-12-02,False,False,False,False,False,False,,True,True,FIELDS_PRESENT
 433,ZENTEC,2026-12-02,False,False,False,False,False,False,,True,True,FIELDS_PRESENT
 434,ITCHOTELS,2026-12-02,False,False,False,False,False,False,,True,True,FIELDS_PRESENT
+440,CUPID,2026-12-07,False,False,False,False,False,False,,True,False,FIELDS_PRESENT
+441,GROWW,2026-12-07,False,False,False,False,False,False,,True,False,FIELDS_PRESENT
+442,DIVISLAB,2026-12-07,False,False,False,False,False,False,,True,False,FIELDS_PRESENT
+443,MAHABANK,2026-12-07,False,False,False,False,False,False,,True,False,FIELDS_PRESENT
+444,BANKINDIA,2026-12-07,False,False,False,False,False,False,,True,False,FIELDS_PRESENT

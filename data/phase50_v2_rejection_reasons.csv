@@ -1,7 +1,7 @@
 reason_source,reason,rows
-no_trade_reason,phase4_ineligible,240
-no_trade_reason,confidence_percentile,164
+no_trade_reason,phase4_ineligible,246
+no_trade_reason,confidence_percentile,168
 no_trade_reason,phase2_not_selected,4
-phase4_reject_reason,minimum_expected_return,192
-phase4_reject_reason,phase4_confidence_floor,40
+phase4_reject_reason,minimum_expected_return,197
+phase4_reject_reason,phase4_confidence_floor,41
 phase4_reject_reason,symbol_cooldown,8

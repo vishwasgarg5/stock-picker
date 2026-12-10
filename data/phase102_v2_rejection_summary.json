@@ -1,10 +1,10 @@
 {
   "status": "SCORED",
-  "skipped_rows_with_actuals": 408,
+  "skipped_rows_with_actuals": 418,
   "rejection_reasons": 3,
   "confidence_field_used": "confidence_v3",
-  "high_confidence_skips": 82,
-  "high_confidence_mean_close_return_pct": 0.07585721260899969,
+  "high_confidence_skips": 84,
+  "high_confidence_mean_close_return_pct": 0.10830364034773945,
   "high_confidence_positive_rate_pct": 50.0,
   "counterfactuals_are_not_executable_pnl": true,
   "selection_gates_changed": false,

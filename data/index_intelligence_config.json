@@ -3,54 +3,54 @@
   "market_regime": "BULL",
   "risk_multiplier": 0.8,
   "news_sentiment": "BEARISH",
-  "news_score": -0.58,
-  "market_reason": "Crude oil: Sensex, Nifty Rise 3rd Day on Asian Cues, Lower Crude Oil - Rediff MoneyWiz",
-  "market_reason_url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQZHVRWF83QUZVcmxaOGdRTlpYclo1SjFzTUwzUVNOYUlrVmRtYVJCbE53b2k1eTBSZV9wTmtNSFIyWlVjam96X01vWXhDRWtySkJJeGxWMXBZb3Q2a1JhSHpLejIxRzdvRGk1XzI4S3BVOXlhTE9uT3hNd0RMRjJSRHpQWFpaMy1MLTN3R1NvZkJWMV9mUHpDQkRneVNoYlF3cFZHOE14TnpmV2NjMEF6a9IBsAFBVV95cUxQZHVRWF83QUZVcmxaOGdRTlpYclo1SjFzTUwzUVNOYUlrVmRtYVJCbE53b2k1eTBSZV9wTmtNSFIyWlVjam96X01vWXhDRWtySkJJeGxWMXBZb3Q2a1JhSHpLejIxRzdvRGk1XzI4S3BVOXlhTE9uT3hNd0RMRjJSRHpQWFpaMy1MLTN3R1NvZkJWMV9mUHpDQkRneVNoYlF3cFZHOE14TnpmV2NjMEF6aw?oc=5",
-  "news_headline": "Crude oil: Sensex, Nifty Rise 3rd Day on Asian Cues, Lower Crude Oil - Rediff MoneyWiz",
+  "news_score": 0.6,
+  "market_reason": "Crude oil: Sensex, Nifty rise for third straight day on firm Asian market cues, lower crude oil prices - bfsi.economictimes.indiatimes.com",
+  "market_reason_url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPOENfMTRDbDZUNWpPYlgwcS1DTG44STc1RkVRQ2M5U29oUXprczhZZHRkUU40anpIajNsTHFaTlVNd3hiMFRnb0NldjJaVm1ZU2QwcXlrUFJ0S1VKMzJfTGZ3OG5lQ2oxNjNPN0NMNlJFVWxCNDV1elZma1prcWhwSDFrTVZzX2o3eC1KcVh0eFY4VnV3MlNnM05USFI4UWZlTFdmbXFPN042R08yVWpOcUlDdVlqZnRWX3NNdEExVDgxSFltdDRxUlR4RFFzS1BnQVZrMEtlM05vb1YweHhQd1F0UVTSAeoBQVVfeXFMT255ZWNMU0Z2Y3NfNkxJZmZvYkxfME5JRTNpSk84U1VrZS1EcnlsTkZobVpuTTNzaDFOeW9zbDVUU2FUbzB2U3ZEVEliNHRXNEFDeElrdG14czhRWmgycEFKVFQ5NVd5MU9ESmxXekxaN1ByUEkzQmNMOWtxQWRrRXdzb0ZBT3ZLd2YwQVdMLXlTOG5sTkFPZ3Y5dkhwektRbDdzWkV2VXlpSkJrS1ZheVJHdmhZNmM4OVFVZlhMaVdyUTBlQ1Jma2trRXNsSkl5WDFvLUdxRnZ0Ujh2UE9mYkhkeVBYRldjRVh3?oc=5",
+  "news_headline": "Crude oil: Sensex, Nifty rise for third straight day on firm Asian market cues, lower crude oil prices - bfsi.economictimes.indiatimes.com",
   "news_reasons": [
     {
       "event": "Crude oil",
       "impact": -1.0,
-      "headline": "Sensex, Nifty Rise 3rd Day on Asian Cues, Lower Crude Oil - Rediff MoneyWiz",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQZHVRWF83QUZVcmxaOGdRTlpYclo1SjFzTUwzUVNOYUlrVmRtYVJCbE53b2k1eTBSZV9wTmtNSFIyWlVjam96X01vWXhDRWtySkJJeGxWMXBZb3Q2a1JhSHpLejIxRzdvRGk1XzI4S3BVOXlhTE9uT3hNd0RMRjJSRHpQWFpaMy1MLTN3R1NvZkJWMV9mUHpDQkRneVNoYlF3cFZHOE14TnpmV2NjMEF6a9IBsAFBVV95cUxQZHVRWF83QUZVcmxaOGdRTlpYclo1SjFzTUwzUVNOYUlrVmRtYVJCbE53b2k1eTBSZV9wTmtNSFIyWlVjam96X01vWXhDRWtySkJJeGxWMXBZb3Q2a1JhSHpLejIxRzdvRGk1XzI4S3BVOXlhTE9uT3hNd0RMRjJSRHpQWFpaMy1MLTN3R1NvZkJWMV9mUHpDQkRneVNoYlF3cFZHOE14TnpmV2NjMEF6aw?oc=5"
-    },
-    {
-      "event": "Crude oil",
-      "impact": -1.0,
-      "headline": "Sensex rises 900 pts from day's low, Nifty reclaims 26,100: Decline in crude oil prices among key... - Moneycontrol.com",
-      "url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxOaWR6RUZ4dWZoMUlQM0xvUjRyZ0RKYi1HN2dzdUlkdjNKU3RMREoxZWxfZXF4MkNWSEQzMlVwOVJIMWNCUkNMWHJxMmk0QmM5dzl1Q3NCdVo1V1FvOHdsbWQtQnFyYlVMTWhIbHQ5NG9EOG1fbjJyd0x0Rk1SX0d2cmFsZDI0OTNHdG8xSUE3R1FrT2M4ZGVqNkpfWmpScXBxZm5TYXRPeFlWajdIemExeDZjcFhRUC1fM0h3YXNoLWtUOWNLeHZnOWplNHV0dVpjOE94RWExcmk2NDNRWDY2RXhONlROM1ZuODl0TVV3UFI4bDZRZzhiSmJ3Q0t3QmEzdFdCREN2a0xmam11aVHSAZMCQVVfeXFMTWRNNnFfdzM1RlBxdkwyTGUyVWVjU3N0ZHg3aXU0eTNwTVdLYUNtY1RMYzBJcVFHSHMwT0kwRGVLZXI2RUxsNUljSHMzNWs4RDItd2ZTN0FieEhQSFVpckQwTFhOektwZUNMMDc3RE5NTEdReGprUG1pMHNvYU0zd2RuUTkybWJuQlNVZUloZ0NQbTA4UUVtdzZWMUR6M3BUeVB6ZENXZXg4aWdueUIzakFZUjVVU1ZjTEdIX0hQZVFMNzhCZ1o5bTA0ZEJEc3hqZmlDRlFqb1NuRHVHSW1qVnVLSkJhSHlnakZXdnMwczhKZGdfRHN3ejlCdnp5NUgtTlo0b1dyNXdhbDUwREdJSWNiSE0?oc=5"
+      "headline": "Sensex, Nifty rise for third straight day on firm Asian market cues, lower crude oil prices - bfsi.economictimes.indiatimes.com",
+      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPOENfMTRDbDZUNWpPYlgwcS1DTG44STc1RkVRQ2M5U29oUXprczhZZHRkUU40anpIajNsTHFaTlVNd3hiMFRnb0NldjJaVm1ZU2QwcXlrUFJ0S1VKMzJfTGZ3OG5lQ2oxNjNPN0NMNlJFVWxCNDV1elZma1prcWhwSDFrTVZzX2o3eC1KcVh0eFY4VnV3MlNnM05USFI4UWZlTFdmbXFPN042R08yVWpOcUlDdVlqZnRWX3NNdEExVDgxSFltdDRxUlR4RFFzS1BnQVZrMEtlM05vb1YweHhQd1F0UVTSAeoBQVVfeXFMT255ZWNMU0Z2Y3NfNkxJZmZvYkxfME5JRTNpSk84U1VrZS1EcnlsTkZobVpuTTNzaDFOeW9zbDVUU2FUbzB2U3ZEVEliNHRXNEFDeElrdG14czhRWmgycEFKVFQ5NVd5MU9ESmxXekxaN1ByUEkzQmNMOWtxQWRrRXdzb0ZBT3ZLd2YwQVdMLXlTOG5sTkFPZ3Y5dkhwektRbDdzWkV2VXlpSkJrS1ZheVJHdmhZNmM4OVFVZlhMaVdyUTBlQ1Jma2trRXNsSkl5WDFvLUdxRnZ0Ujh2UE9mYkhkeVBYRldjRVh3?oc=5"
     },
     {
       "event": "General market",
       "impact": 1.0,
-      "headline": "Sensex Gains 386 Points, Nifty 50 Above 25,900; Consumer Durables and Realty Stocks Lead Gains - Dalal Street Investment Journal",
-      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPLW9SdXBEemRHcmpUZGlrTWdTUjBocGJISU9QVE05Z0xfNG1ORWM4Q2UweFVob2VQMHhxRmtJY3Y3SF85LU5YZnhmQnB2dU1Kb2FjUktxblU0ZzlOc1BXNjlvUjR1dDZXZEI2SDZKZEdZQThjQzdrMWZJX1pidl81b1NXWjJvcklQZGdHX1B1LU8zcnZud0ZfUUpoRHJGQ1ZuNXJ4b1lyZjJNUzZTU3BpeFdqYVN4ME53OWgxM19CdE1QWXhBaDV4VkdnQ1hLWE0?oc=5"
+      "headline": "Sensex Jumps 422 Pts, Nifty Reclaims 26K on IT, Banking Boost - Rediff MoneyWiz",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNakc4NkR3RExBOEtQelhWNThUXzV0UnNjdTF1eUtsd0dXRFFEQl9pd3daSlRUWnJ4WVl4amtSelZWMkxyYW56U3Q5M08tdFVJN1RnZU44VFZJSlM3ekRaR1hyWVgyQkdYZHljbVl6eHh6cFd1SHhBSzVmQTFfNDVBNEZxbUYwVVBWUk0wUnBBZW16TDhiQnM3QlpmVFlBcGo0S00xTHlZdU1TcWw0cVBaMVdyM0F6UdIBtgFBVV95cUxNakc4NkR3RExBOEtQelhWNThUXzV0UnNjdTF1eUtsd0dXRFFEQl9pd3daSlRUWnJ4WVl4amtSelZWMkxyYW56U3Q5M08tdFVJN1RnZU44VFZJSlM3ekRaR1hyWVgyQkdYZHljbVl6eHh6cFd1SHhBSzVmQTFfNDVBNEZxbUYwVVBWUk0wUnBBZW16TDhiQnM3QlpmVFlBcGo0S00xTHlZdU1TcWw0cVBaMVdyM0F6UQ?oc=5"
     },
     {
-      "event": "Crude oil",
-      "impact": -1.0,
-      "headline": "Nifty reclaims 26,000 mark; Sensex jumps 600 points: Oil slip below $90/barrel - Bhaskar English",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPb3N4N21NY2ZKUjRHenl2b0dBUGtvd0JBdjVCWEtfdnFHRmhKbU1tSzhlczhGdVFuWmFWdVA3dlhJNXdheEF6S29wTEtKcFAyU2tlV0FXZnROYVR4THBIOUhVMVhRaDl3Qm5oSktxeTRGVF9QQnktMmRkeEE2bGZORDNoa2xHRlpETlZJV01NSjYyNjlGYWdkTVAtZ1d0NnhQOVVOWjZ0cUw3NkpSTDMweVRqMNIBswFBVV95cUxPb3N4N21NY2ZKUjRHenl2b0dBUGtvd0JBdjVCWEtfdnFHRmhKbU1tSzhlczhGdVFuWmFWdVA3dlhJNXdheEF6S29wTEtKcFAyU2tlV0FXZnROYVR4THBIOUhVMVhRaDl3Qm5oSktxeTRGVF9QQnktMmRkeEE2bGZORDNoa2xHRlpETlZJV01NSjYyNjlGYWdkTVAtZ1d0NnhQOVVOWjZ0cUw3NkpSTDMweVRqMA?oc=5"
+      "event": "General market",
+      "impact": 1.0,
+      "headline": "Sensex jumps 422 points, Nifty reclaims 26,000 mark on buying in IT, banking shares - The Hindu",
+      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNcFhpZnNwN0sxSExrb3k3ZGNOeDdITHR5Mm9meHZDZjlKSVdfQlBZeGRNMDdMZHBXbURfSkhjdm9UTWVacXpiQW41Wkh3UFQ0RDI1SVlCcktBZGdNaWdfWG0ybWQ0czJIT2xWNDM0R19OYno2ZkxqaDhyR2NqV0ZQODhveGxTcEc4N3JoVXlQY2xQMGZLUHhDQlB2Unh1QTJOdWV1Ml9PN1FuREZvM3JCTXNmSTdsdzVXejU5NkthZ05SOFJtV3ZPc0t1MkdaeVh5ZS1iNEdhTWFwd9IB4AFBVV95cUxONFVxR2l1LUZoZ2RxWVZndUI2YXp3UV96bDRmMXd2elBoUjAxSkFwVWFRdGJSdUppN3hLODBnZm1jWHhXRE52eXloVTRrVVI0UlJzM3NjSHRNQnlWR2ZCWXJEdHpnVWVTX3Z0QS14d0p1ZDV5eUlCenJRa0gyc09zVnRWcUFFQTh4dVdWdkZfQTBMVkJ0VzZUbGw4cWhXV01zMTcySEozaW1DOEZUckZ5MktjVWw4VVZUdXVqSl9MdWJybDJhVExIandtcUxjai0wZVNSWE5DTmtBTW91LUZZag?oc=5"
     },
     {
-      "event": "RBI / rates",
-      "impact": -0.9,
-      "headline": "Nifty Share Price Slips 1.53% in December After RBI Rate Hike - JournalArta",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOQi13R2NVZmNDTktmd0ZhMFZCOEhNcmRsSTlDX1RqUHY2cHN2UkFibnpiVW1WVmN5QWFaZVlhVFlNSXd5Y2RsT1dhdDdaMXRQcXFycFJEU08tdURPcE5ETjBWTmppTzQwY0dFSWxSS3NJUTdyQ1F1b3BIR0tZemJEd2RXTUdIYTRCZDNFZGdDemE?oc=5"
+      "event": "General market",
+      "impact": 1.0,
+      "headline": "Nifty sectoral Titans: IT index rises 26% in two months; bank, pharma, realty follow - Business Today",
+      "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQYkN4WmpZaTR2cTVkdWFXZnRhWXlQY2REclUzaWozWERhbkVSMmg0VjBZQzNMX1hNdUM2WVRlMklEZmIxc2pScUNCeGl3YnNfTnZncnkxcVZqWTRHZUY2M095UXFYdzBfSjFaQzA0NjZ1dnMtRkhJT0N5YXVaWExoQk5Gc1VXTHhPcHVaWXdQakg2VDBYaUdqa25QODNOekI2RnZocUp2M3VmYjVDemZVOU1YZjdnTmJEekxrZDNXbENGOFQtTnVsNHBzbndZVXBZY1BPaWFVX2VSRnp1WWNhUlNxTnpYRjU40gHuAUFVX3lxTE5qa2FtZ25ZS0JfNWpxeWlEUUlPMm8tbVF6b242QWVaVi1Gd0VUNkFlY1lBVWRwUlQ3MkZhTm1OajJVdzYzeVFFX29kaHVyeU1GVEpaOEJPUy1xVGhqNURYclVKNm9kcXFLa3hlMkx6Mi1oMW5wQ1lWYzF0TzdEOWVJOWwxbXluSmlWOHdyUHZNRkJfODN4Tmk4TUNHSGMyTk9POVY2QkoxMGpHNGVnQnBaUTB2OFJqbFNlR0tnQlY1UTBpUDVCaXM4ZnlzX1lkN3NYbmo1Rmg0c2paLUZ0XzdwMFhoLVdWbnlXZXZnRnc?oc=5"
+    },
+    {
+      "event": "General market",
+      "impact": 1.0,
+      "headline": "Stock Market Today: Sensex Rises 106 Points, Nifty Ends Flat at 25,964; IT Stocks Lead Gains - APAC Media",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPUUVpaE1GYWdoLU0wWTRORFg0c2FnNVdQa25keFR4bmR4STYydjBFNUlEeUZ4U3ByTVZia3JFX2FwTW5XSE1JUXlxWE5nLWlIT244bmZjbTFCMkZZdkJYd3RsamIzMjZIdEJhNWF4VW5Da2w2eXpPampmX016cEhaTkdUWHVRd0pPb3oxV25rSWw1RnVlMy12c0x3?oc=5"
     }
   ],
-  "market_intelligence_score": 51.3312220113852,
+  "market_intelligence_score": 56.08122218691969,
   "risk_level": "NEUTRAL",
-  "market_confidence": 0.5619809981024668,
+  "market_confidence": 0.6047309996822773,
   "data_quality": "HIGH",
   "index_data_available": true,
-  "breadth_pct_above_sma20": 49.146110056926,
+  "breadth_pct_above_sma20": 51.802656546489565,
   "sector_news_impacts": {
-    "airlines": 6.0,
-    "paints": 4.8,
-    "chemicals": 3.6,
-    "tyres": 3.6,
-    "oil & gas": -4.8,
+    "airlines": 2.0,
+    "paints": 1.6,
+    "chemicals": 1.2,
+    "tyres": 1.2,
+    "oil & gas": -1.6,
     "information technology": 1.2,
     "it": 1.2,
     "pharma": 0.6,

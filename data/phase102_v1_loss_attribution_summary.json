@@ -1,11 +1,11 @@
 {
   "status": "SCORED",
-  "executed_trade_rows": 259,
-  "symbols": 100,
-  "net_pnl_sum": -6142.458008802469,
-  "loss_making_symbols": 65,
-  "worst_symbol": "IDBI",
-  "worst_symbol_net_pnl": -1416.610809326172,
+  "executed_trade_rows": 264,
+  "symbols": 101,
+  "net_pnl_sum": -8864.052375837382,
+  "loss_making_symbols": 67,
+  "worst_symbol": "GESHIP",
+  "worst_symbol_net_pnl": -1451.7512131347657,
   "exit_reason_field_used": "exit_reason",
   "diagnostic_only": true
 }

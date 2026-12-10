@@ -1,17 +1,17 @@
 {
   "status": "INSUFFICIENT_HOLDOUT",
-  "scored_rows": 200,
-  "unique_symbols": 97,
-  "target_sessions": 10,
-  "model_close_mape_pct": 1.9958186097105968,
-  "previous_close_baseline_mape_pct": 2.000458794002214,
-  "relative_mape_improvement_pct": 0.2319560045690159,
-  "direction_accuracy_pct": 54.50000000000001,
+  "scored_rows": 220,
+  "unique_symbols": 103,
+  "target_sessions": 11,
+  "model_close_mape_pct": 2.026029455713761,
+  "previous_close_baseline_mape_pct": 2.029325361862338,
+  "relative_mape_improvement_pct": 0.16241388446219462,
+  "direction_accuracy_pct": 54.090909090909086,
   "sessions_model_mape_beats_baseline": 5,
-  "sessions_baseline_beats_model": 5,
+  "sessions_baseline_beats_model": 6,
   "session_cluster_bootstrap_95pct_ci_ape_improvement_pct_points": [
-    -0.005640032158377836,
-    0.014027791631869676
+    -0.006120688474190755,
+    0.012120403746506869
   ],
   "bootstrap_repeats": 2000,
   "uncertainty_method": "deterministic bootstrap resampling target-session mean APE differences",

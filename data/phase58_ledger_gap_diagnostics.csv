@@ -249,3 +249,8 @@ row_index,symbol,target_date,missing_quantity,missing_entry_price,missing_exit_p
 442,DIVISLAB,2026-12-07,False,False,False,False,False,False,,True,False,FIELDS_PRESENT
 443,MAHABANK,2026-12-07,False,False,False,False,False,False,,True,False,FIELDS_PRESENT
 444,BANKINDIA,2026-12-07,False,False,False,False,False,False,,True,False,FIELDS_PRESENT
+450,GESHIP,2026-12-08,False,False,False,False,False,False,,True,True,FIELDS_PRESENT
+451,CUPID,2026-12-08,False,False,False,False,False,False,,True,True,FIELDS_PRESENT
+452,BANKINDIA,2026-12-08,False,False,False,False,False,False,,True,True,FIELDS_PRESENT
+453,ACUTAAS,2026-12-08,False,False,False,False,False,False,,True,True,FIELDS_PRESENT
+454,ANTHEM,2026-12-08,False,False,False,False,False,False,,True,False,FIELDS_PRESENT

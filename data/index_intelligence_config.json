@@ -3,60 +3,52 @@
   "market_regime": "BULL",
   "risk_multiplier": 0.8,
   "news_sentiment": "BEARISH",
-  "news_score": 0.6,
-  "market_reason": "Crude oil: Sensex, Nifty rise for third straight day on firm Asian market cues, lower crude oil prices - bfsi.economictimes.indiatimes.com",
-  "market_reason_url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPOENfMTRDbDZUNWpPYlgwcS1DTG44STc1RkVRQ2M5U29oUXprczhZZHRkUU40anpIajNsTHFaTlVNd3hiMFRnb0NldjJaVm1ZU2QwcXlrUFJ0S1VKMzJfTGZ3OG5lQ2oxNjNPN0NMNlJFVWxCNDV1elZma1prcWhwSDFrTVZzX2o3eC1KcVh0eFY4VnV3MlNnM05USFI4UWZlTFdmbXFPN042R08yVWpOcUlDdVlqZnRWX3NNdEExVDgxSFltdDRxUlR4RFFzS1BnQVZrMEtlM05vb1YweHhQd1F0UVTSAeoBQVVfeXFMT255ZWNMU0Z2Y3NfNkxJZmZvYkxfME5JRTNpSk84U1VrZS1EcnlsTkZobVpuTTNzaDFOeW9zbDVUU2FUbzB2U3ZEVEliNHRXNEFDeElrdG14czhRWmgycEFKVFQ5NVd5MU9ESmxXekxaN1ByUEkzQmNMOWtxQWRrRXdzb0ZBT3ZLd2YwQVdMLXlTOG5sTkFPZ3Y5dkhwektRbDdzWkV2VXlpSkJrS1ZheVJHdmhZNmM4OVFVZlhMaVdyUTBlQ1Jma2trRXNsSkl5WDFvLUdxRnZ0Ujh2UE9mYkhkeVBYRldjRVh3?oc=5",
-  "news_headline": "Crude oil: Sensex, Nifty rise for third straight day on firm Asian market cues, lower crude oil prices - bfsi.economictimes.indiatimes.com",
+  "news_score": -0.9199999999999999,
+  "market_reason": "General market: Sensex falls 100 points to 84,350: Nifty decreases by 50 points; heavy selling in IT and metal shares - Bhaskar English",
+  "market_reason_url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOZXYxTUI0dC1qZTZrcVU0S1I5c2V5WDhLLURPWElra2N2dTlHeXlHUFQ2YzZUdGpzYzhhWUZ4MFBjRlZ2eUtBaWZORFdiQWFwekMyd3ZLR1NPVnYwcXp4YXFKd2diSEI2MC1COWFYcjZBS244VEY3MlJhaTlEc1ZkdmFoVUxqVkhKSjhJUWNtTUZ0QkxKRjQxV1liQms5alNtWWJRNGhGeHA0UXAxNHJpY2JJR1E3QkM3b2fSAboBQVVfeXFMTmV2MU1CNHQtamU2a3FVNEtSOXNleVg4Sy1ET1hJa2tjdnU5R3l5R1BUNmM2VHRqc2M4YVlGeDBQY0ZWdnlLQWlmTkRXYkFhcHpDMnd2S0dTT1Z2MHF6eGFxSndnYkhCNjAtQjlhWHI2QUtuOFRGNzJSYWk5RHNWZHZhaFVMalZISko4SVFjbU1GdEJMSkY0MVdZYkJrOWpTbVliUTRoRnhwNFFwMTRyaWNiSUdRN0JDN29n?oc=5",
+  "news_headline": "General market: Sensex falls 100 points to 84,350: Nifty decreases by 50 points; heavy selling in IT and metal shares - Bhaskar English",
   "news_reasons": [
     {
-      "event": "Crude oil",
+      "event": "General market",
       "impact": -1.0,
-      "headline": "Sensex, Nifty rise for third straight day on firm Asian market cues, lower crude oil prices - bfsi.economictimes.indiatimes.com",
-      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPOENfMTRDbDZUNWpPYlgwcS1DTG44STc1RkVRQ2M5U29oUXprczhZZHRkUU40anpIajNsTHFaTlVNd3hiMFRnb0NldjJaVm1ZU2QwcXlrUFJ0S1VKMzJfTGZ3OG5lQ2oxNjNPN0NMNlJFVWxCNDV1elZma1prcWhwSDFrTVZzX2o3eC1KcVh0eFY4VnV3MlNnM05USFI4UWZlTFdmbXFPN042R08yVWpOcUlDdVlqZnRWX3NNdEExVDgxSFltdDRxUlR4RFFzS1BnQVZrMEtlM05vb1YweHhQd1F0UVTSAeoBQVVfeXFMT255ZWNMU0Z2Y3NfNkxJZmZvYkxfME5JRTNpSk84U1VrZS1EcnlsTkZobVpuTTNzaDFOeW9zbDVUU2FUbzB2U3ZEVEliNHRXNEFDeElrdG14czhRWmgycEFKVFQ5NVd5MU9ESmxXekxaN1ByUEkzQmNMOWtxQWRrRXdzb0ZBT3ZLd2YwQVdMLXlTOG5sTkFPZ3Y5dkhwektRbDdzWkV2VXlpSkJrS1ZheVJHdmhZNmM4OVFVZlhMaVdyUTBlQ1Jma2trRXNsSkl5WDFvLUdxRnZ0Ujh2UE9mYkhkeVBYRldjRVh3?oc=5"
+      "headline": "Sensex falls 100 points to 84,350: Nifty decreases by 50 points; heavy selling in IT and metal shares - Bhaskar English",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOZXYxTUI0dC1qZTZrcVU0S1I5c2V5WDhLLURPWElra2N2dTlHeXlHUFQ2YzZUdGpzYzhhWUZ4MFBjRlZ2eUtBaWZORFdiQWFwekMyd3ZLR1NPVnYwcXp4YXFKd2diSEI2MC1COWFYcjZBS244VEY3MlJhaTlEc1ZkdmFoVUxqVkhKSjhJUWNtTUZ0QkxKRjQxV1liQms5alNtWWJRNGhGeHA0UXAxNHJpY2JJR1E3QkM3b2fSAboBQVVfeXFMTmV2MU1CNHQtamU2a3FVNEtSOXNleVg4Sy1ET1hJa2tjdnU5R3l5R1BUNmM2VHRqc2M4YVlGeDBQY0ZWdnlLQWlmTkRXYkFhcHpDMnd2S0dTT1Z2MHF6eGFxSndnYkhCNjAtQjlhWHI2QUtuOFRGNzJSYWk5RHNWZHZhaFVMalZISko4SVFjbU1GdEJMSkY0MVdZYkJrOWpTbVliUTRoRnhwNFFwMTRyaWNiSUdRN0JDN29n?oc=5"
     },
     {
-      "event": "General market",
-      "impact": 1.0,
-      "headline": "Sensex Jumps 422 Pts, Nifty Reclaims 26K on IT, Banking Boost - Rediff MoneyWiz",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNakc4NkR3RExBOEtQelhWNThUXzV0UnNjdTF1eUtsd0dXRFFEQl9pd3daSlRUWnJ4WVl4amtSelZWMkxyYW56U3Q5M08tdFVJN1RnZU44VFZJSlM3ekRaR1hyWVgyQkdYZHljbVl6eHh6cFd1SHhBSzVmQTFfNDVBNEZxbUYwVVBWUk0wUnBBZW16TDhiQnM3QlpmVFlBcGo0S00xTHlZdU1TcWw0cVBaMVdyM0F6UdIBtgFBVV95cUxNakc4NkR3RExBOEtQelhWNThUXzV0UnNjdTF1eUtsd0dXRFFEQl9pd3daSlRUWnJ4WVl4amtSelZWMkxyYW56U3Q5M08tdFVJN1RnZU44VFZJSlM3ekRaR1hyWVgyQkdYZHljbVl6eHh6cFd1SHhBSzVmQTFfNDVBNEZxbUYwVVBWUk0wUnBBZW16TDhiQnM3QlpmVFlBcGo0S00xTHlZdU1TcWw0cVBaMVdyM0F6UQ?oc=5"
+      "event": "RBI / rates",
+      "impact": -0.9,
+      "headline": "Sensex, Nifty Tumble as US Fed Rate Hike Weighs on Markets - Rediff MoneyWiz",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPVF9lUzRzZEZXd1Z3M1laUTRpNjAtMXRDNUtnbm1CUEREbEVobmdtQXdCa3BrYWZfaDFKek1UVzM5UWNwMGhLa1JjblBrN0lZWEV5dGRpOFd3MUxOQlV3U0R2TEVCeTc4LUF5Q25QdlV5X08yTG13QTBBWnpFc1JrVmdzY21GRGRBZHJQV094aS1Db0tJeHJEdjNFcEhrZ29zcnFJUURqZUlHU2F2anc?oc=5"
     },
     {
-      "event": "General market",
-      "impact": 1.0,
-      "headline": "Sensex jumps 422 points, Nifty reclaims 26,000 mark on buying in IT, banking shares - The Hindu",
-      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNcFhpZnNwN0sxSExrb3k3ZGNOeDdITHR5Mm9meHZDZjlKSVdfQlBZeGRNMDdMZHBXbURfSkhjdm9UTWVacXpiQW41Wkh3UFQ0RDI1SVlCcktBZGdNaWdfWG0ybWQ0czJIT2xWNDM0R19OYno2ZkxqaDhyR2NqV0ZQODhveGxTcEc4N3JoVXlQY2xQMGZLUHhDQlB2Unh1QTJOdWV1Ml9PN1FuREZvM3JCTXNmSTdsdzVXejU5NkthZ05SOFJtV3ZPc0t1MkdaeVh5ZS1iNEdhTWFwd9IB4AFBVV95cUxONFVxR2l1LUZoZ2RxWVZndUI2YXp3UV96bDRmMXd2elBoUjAxSkFwVWFRdGJSdUppN3hLODBnZm1jWHhXRE52eXloVTRrVVI0UlJzM3NjSHRNQnlWR2ZCWXJEdHpnVWVTX3Z0QS14d0p1ZDV5eUlCenJRa0gyc09zVnRWcUFFQTh4dVdWdkZfQTBMVkJ0VzZUbGw4cWhXV01zMTcySEozaW1DOEZUckZ5MktjVWw4VVZUdXVqSl9MdWJybDJhVExIandtcUxjai0wZVNSWE5DTmtBTW91LUZZag?oc=5"
+      "event": "RBI / rates",
+      "impact": -0.9,
+      "headline": "Fed Rate Hike Impact on Nifty, Bank Nifty: What History Shows - Univest",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQSEtaXy1sa2ZybE0zd29xR2M0WFVuQXhkVC1qUlBGZU9aZFVkem0zbHM4NFcxQW5CRU9zZ185UDllZ0loN3pPZ0pKY3E0c0VKc0k4TkVVcG1tWHk0M2ZheU43cFhNRDRmeUtwQjRWcmYxZ3RHYzNBaGs0RkM1M0FlOHZyb1p6WHhNLWdSTDA5N2hyaGpWSFlseU1SbjhST1NSaHdiLW1UVXE3Zw?oc=5"
     },
     {
-      "event": "General market",
-      "impact": 1.0,
-      "headline": "Nifty sectoral Titans: IT index rises 26% in two months; bank, pharma, realty follow - Business Today",
-      "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQYkN4WmpZaTR2cTVkdWFXZnRhWXlQY2REclUzaWozWERhbkVSMmg0VjBZQzNMX1hNdUM2WVRlMklEZmIxc2pScUNCeGl3YnNfTnZncnkxcVZqWTRHZUY2M095UXFYdzBfSjFaQzA0NjZ1dnMtRkhJT0N5YXVaWExoQk5Gc1VXTHhPcHVaWXdQakg2VDBYaUdqa25QODNOekI2RnZocUp2M3VmYjVDemZVOU1YZjdnTmJEekxrZDNXbENGOFQtTnVsNHBzbndZVXBZY1BPaWFVX2VSRnp1WWNhUlNxTnpYRjU40gHuAUFVX3lxTE5qa2FtZ25ZS0JfNWpxeWlEUUlPMm8tbVF6b242QWVaVi1Gd0VUNkFlY1lBVWRwUlQ3MkZhTm1OajJVdzYzeVFFX29kaHVyeU1GVEpaOEJPUy1xVGhqNURYclVKNm9kcXFLa3hlMkx6Mi1oMW5wQ1lWYzF0TzdEOWVJOWwxbXluSmlWOHdyUHZNRkJfODN4Tmk4TUNHSGMyTk9POVY2QkoxMGpHNGVnQnBaUTB2OFJqbFNlR0tnQlY1UTBpUDVCaXM4ZnlzX1lkN3NYbmo1Rmg0c2paLUZ0XzdwMFhoLVdWbnlXZXZnRnc?oc=5"
+      "event": "RBI / rates",
+      "impact": -0.9,
+      "headline": "Fed Rate Hike Dec 2026: US Fed Interest Rate Now 4.00%-4.25% - Univest",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1mOWJxM0RxZy10Qms3Q3lQOXgzQ3RESEhYNGxvVi1EX2dpcmI4MXZ3YUlhRndsdHB3a0FuWkpyOS1xV25VTllmNXgxMS1YaTFNd2xXbHdjN1A1dVNnWGR6T3doTXJSNmFhZFE5bUplU2RIbnRLcy1Jb1VHMXpDUQ?oc=5"
     },
     {
-      "event": "General market",
-      "impact": 1.0,
-      "headline": "Stock Market Today: Sensex Rises 106 Points, Nifty Ends Flat at 25,964; IT Stocks Lead Gains - APAC Media",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPUUVpaE1GYWdoLU0wWTRORFg0c2FnNVdQa25keFR4bmR4STYydjBFNUlEeUZ4U3ByTVZia3JFX2FwTW5XSE1JUXlxWE5nLWlIT244bmZjbTFCMkZZdkJYd3RsamIzMjZIdEJhNWF4VW5Da2w2eXpPampmX016cEhaTkdUWHVRd0pPb3oxV25rSWw1RnVlMy12c0x3?oc=5"
+      "event": "RBI / rates",
+      "impact": -0.9,
+      "headline": "Stock Market Today: GIFT Nifty, US Fed Rate Hike, Gold Rate To Watch on December 10 - Newsd.in",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPaGhOUnhEVkd6cXpJelo5SG5vNHowZmlYSDZKRFNPTk1rRERVOGtybU1UY2tla21EWGhreG9zZkR1NWZ4U3lUUl9KeTNYOHA0eDIzd2ZjZWl2Z1BpbHgtajVxaUJaMUtVQ1B3eW9RSTZhczB0OVQ1ZlFTZ3BIS3NYak1TdmtWZGIxRzlraEpGWDNWN3JXOWZiSFpuRFdIaknSAaQBQVVfeXFMTlM1MTlsanpCSjdBd2plek44cldqcTVzRFprYUt5aVY1Zk9sTzdFMEhIMWtmZGdEMUxtMGVtLTFiVkZOVHpQQS1OWWxzclQ1X1VlUDU0WnZ6YUMwY3ZQR2hEbEhtZWFOaExFUjNpSmNYQUNueGVVRzNDaWg2RWZETVBEb1lxRWN6UjhwLVZGeUgtR2t1dXVpRWNtY0FZYWFpYXo1Um4?oc=5"
     }
   ],
-  "market_intelligence_score": 56.08122218691969,
+  "market_intelligence_score": 55.420096774193546,
   "risk_level": "NEUTRAL",
-  "market_confidence": 0.6047309996822773,
+  "market_confidence": 0.598780870967742,
   "data_quality": "HIGH",
   "index_data_available": true,
-  "breadth_pct_above_sma20": 51.802656546489565,
+  "breadth_pct_above_sma20": 41.935483870967744,
   "sector_news_impacts": {
-    "airlines": 2.0,
-    "paints": 1.6,
-    "chemicals": 1.2,
-    "tyres": 1.2,
-    "oil & gas": -1.6,
-    "information technology": 1.2,
-    "it": 1.2,
-    "pharma": 0.6,
-    "bank": 0.8,
-    "financial": 0.8,
-    "real estate": 0.7,
-    "auto": 0.4
+    "bank": 3.2,
+    "financial": 3.2,
+    "real estate": 2.8,
+    "auto": 1.6
   }
 }

@@ -1,11 +1,13 @@
 {
-  "as_of_utc": "2026-12-10T02:04:51.745284+00:00",
-  "status": "DIAGNOSTICS_RECORDED",
-  "blocking_or_review_sections": [],
+  "as_of_utc": "2026-12-11T04:32:51.054675+00:00",
+  "status": "REVIEW_REQUIRED",
+  "blocking_or_review_sections": [
+    "forecast_baseline"
+  ],
   "sections": {
     "prediction_report": {
       "status": "PASS",
-      "target_date": "2026-12-09",
+      "target_date": "2026-12-10",
       "rows_for_target_date": 10,
       "top10_rows": 10,
       "top10_complete": true,
@@ -13,35 +15,35 @@
       "invalid_ohlc_rows": 0,
       "duplicate_symbol_rows": 0,
       "top10_symbols": [
-        "BANKINDIA",
-        "FORCEMOT",
-        "NAVINFLUOR",
         "GESHIP",
-        "STARHEALTH",
-        "SIGNATURE",
         "CUPID",
-        "BBOX",
-        "AETHER",
-        "CYIENT"
+        "MAHABANK",
+        "NAVINFLUOR",
+        "BANKINDIA",
+        "MCX",
+        "HCLTECH",
+        "ZENTEC",
+        "STARHEALTH",
+        "FORCEMOT"
       ],
       "ranked_candidates_are_not_buy_approval": true
     },
     "forecast_baseline": {
-      "status": "PASS",
-      "scored_rows": 220,
-      "unique_dates": 11,
-      "model_close_mape_pct": 2.026029455713761,
-      "baseline_close_mape_pct": 2.029325361862338,
-      "error_delta_pct_points": -0.00329590614857711,
-      "beats_baseline": true,
-      "directional_accuracy_pct": 54.090909090909086,
+      "status": "BASELINE_NOT_BEATEN",
+      "scored_rows": 256,
+      "unique_dates": 13,
+      "model_close_mape_pct": 1.9854363158998984,
+      "baseline_close_mape_pct": 1.9851696393495266,
+      "error_delta_pct_points": 0.0002666765503718249,
+      "beats_baseline": false,
+      "directional_accuracy_pct": 53.515625,
       "recent_5_sessions": 5,
-      "recent_5_sessions_scored_rows": 100,
-      "recent_5_sessions_model_close_mape_pct": 2.052161892605501,
-      "recent_5_sessions_baseline_close_mape_pct": 2.0516340457302924,
-      "recent_5_sessions_error_delta_pct_points": 0.0005278468752085708,
+      "recent_5_sessions_scored_rows": 96,
+      "recent_5_sessions_model_close_mape_pct": 1.9037851787584315,
+      "recent_5_sessions_baseline_close_mape_pct": 1.8977460378850268,
+      "recent_5_sessions_error_delta_pct_points": 0.006039140873404625,
       "recent_5_sessions_beats_baseline": false,
-      "recent_5_sessions_directional_accuracy_pct": 56.00000000000001,
+      "recent_5_sessions_directional_accuracy_pct": 54.166666666666664,
       "per_date_comparison": [
         {
           "target_date": "2026-09-24",
@@ -119,6 +121,20 @@
           "model_close_mape_pct": 2.3281379157453936,
           "baseline_close_mape_pct": 2.3179910404635793,
           "error_delta_pct_points": 0.01014687528181435
+        },
+        {
+          "target_date": "2026-12-09",
+          "scored_rows": 20,
+          "model_close_mape_pct": 1.8995119283189053,
+          "baseline_close_mape_pct": 1.863730333669846,
+          "error_delta_pct_points": 0.03578159464905917
+        },
+        {
+          "target_date": "2026-12-10",
+          "scored_rows": 16,
+          "model_close_mape_pct": 1.5346861279355364,
+          "baseline_close_mape_pct": 1.5298275868979718,
+          "error_delta_pct_points": 0.004858541037564557
         }
       ],
       "same_scored_rows_for_comparison": true,
@@ -126,8 +142,8 @@
     },
     "paper_ledger": {
       "status": "PASS",
-      "rows": 460,
-      "executed_rows": 115,
+      "rows": 470,
+      "executed_rows": 119,
       "incomplete_executed_rows": 0,
       "net_pnl_reconciliation_mismatch_rows": 0,
       "unknown_values_imputed": false,
@@ -135,38 +151,38 @@
     },
     "telegram_receipts": {
       "status": "REVIEW",
-      "rows": 219,
-      "rows_with_usable_message_keys": 219,
-      "api_confirmed_rows": 146,
+      "rows": 223,
+      "rows_with_usable_message_keys": 223,
+      "api_confirmed_rows": 150,
       "duplicate_message_keys": 6,
       "by_file": {
         "telegram_sent.csv": {
-          "rows": 85,
-          "confirmed": 58,
+          "rows": 86,
+          "confirmed": 59,
           "legacy_unverified": 27,
           "duplicate_message_keys": 6,
           "rows_missing_message_key": 0,
           "rows_in_duplicate_key_groups": 10
         },
         "telegram_evening_sent.csv": {
-          "rows": 47,
-          "confirmed": 29,
+          "rows": 48,
+          "confirmed": 30,
           "legacy_unverified": 18,
           "duplicate_message_keys": 0,
           "rows_missing_message_key": 0,
           "rows_in_duplicate_key_groups": 0
         },
         "telegram_paper_sent.csv": {
-          "rows": 48,
-          "confirmed": 29,
+          "rows": 49,
+          "confirmed": 30,
           "legacy_unverified": 19,
           "duplicate_message_keys": 0,
           "rows_missing_message_key": 0,
           "rows_in_duplicate_key_groups": 0
         },
         "telegram_paper_v2_sent.csv": {
-          "rows": 39,
-          "confirmed": 30,
+          "rows": 40,
+          "confirmed": 31,
           "legacy_unverified": 9,
           "duplicate_message_keys": 0,
           "rows_missing_message_key": 0,
@@ -178,10 +194,10 @@
     },
     "v2_evidence": {
       "status": "PASS",
-      "rows": 420,
-      "unique_sessions": 42,
+      "rows": 438,
+      "unique_sessions": 44,
       "buy_rows": 2,
-      "skip_rows": 418,
+      "skip_rows": 436,
       "skip_rows_without_reason": 0,
       "existing_promotion_safe": false,
       "promotion_ready": false,

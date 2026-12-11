@@ -254,3 +254,7 @@ row_index,symbol,target_date,missing_quantity,missing_entry_price,missing_exit_p
 452,BANKINDIA,2026-12-08,False,False,False,False,False,False,,True,True,FIELDS_PRESENT
 453,ACUTAAS,2026-12-08,False,False,False,False,False,False,,True,True,FIELDS_PRESENT
 454,ANTHEM,2026-12-08,False,False,False,False,False,False,,True,False,FIELDS_PRESENT
+460,BANKINDIA,2026-12-09,False,False,False,False,False,False,,True,False,FIELDS_PRESENT
+462,NAVINFLUOR,2026-12-09,False,False,False,False,False,False,,True,False,FIELDS_PRESENT
+463,GESHIP,2026-12-09,False,False,False,False,False,False,,True,False,FIELDS_PRESENT
+464,STARHEALTH,2026-12-09,False,False,False,False,False,False,,True,False,FIELDS_PRESENT

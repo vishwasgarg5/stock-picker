@@ -8,7 +8,7 @@
   },
   "phase33_chronological_prediction_replay": {
     "status": "SCORED",
-    "scored_rows": 256,
+    "scored_rows": 260,
     "unique_target_dates": 13,
     "holdout_target_dates": 5,
     "minimum_holdout_target_dates_required": 5,
@@ -26,16 +26,16 @@
       "status": "SCORED"
     },
     "holdout_metrics": {
-      "rows": 96,
-      "open_mape_pct": 0.4310610854636029,
-      "high_mape_pct": 1.5355271794852117,
-      "low_mape_pct": 1.1633405260476093,
-      "close_mape_pct": 1.9037851787584315,
-      "close_direction_accuracy_pct": 54.166666666666664,
+      "rows": 100,
+      "open_mape_pct": 0.4339290006775474,
+      "high_mape_pct": 1.5262365162813811,
+      "low_mape_pct": 1.1593633072765164,
+      "close_mape_pct": 1.8862364849023692,
+      "close_direction_accuracy_pct": 55.00000000000001,
       "status": "SCORED"
     },
-    "holdout_baseline_close_mape_pct": 1.8977460378850268,
-    "holdout_prediction_close_mape_pct": 1.9037851787584315,
+    "holdout_baseline_close_mape_pct": 1.882013488621936,
+    "holdout_prediction_close_mape_pct": 1.8862364849023692,
     "method": "chronological replay of already-recorded predictions; no model refit performed",
     "promotion_allowed": false,
     "prediction_source": "prediction_candidates_history.csv",
@@ -45,22 +45,22 @@
   "phase35_trade_metrics": [
     {
       "model": "V1",
-      "executed_trades": 259,
-      "gross_pnl": -2442.996767008328,
-      "net_pnl": -5403.036253546521,
-      "recorded_costs": 1622.3660017359462,
+      "executed_trades": 264,
+      "gross_pnl": -3904.8863849282498,
+      "net_pnl": -6955.003621466442,
+      "recorded_costs": 1712.443751735946,
       "pnl_reconciliation_delta": -9.769962616701378e-14,
-      "pnl_reconciliation_rows": 119,
+      "pnl_reconciliation_rows": 124,
       "pnl_reconciliation_incomplete_rows": 140,
       "pnl_reconciliation_status": "MISSING_GROSS_OR_COST_LEDGER",
-      "net_pnl_with_50pct_extra_cost_stress": -6214.219254414495,
-      "net_pnl_with_100pct_extra_cost_stress": -7025.402255282467,
-      "max_trade_sequence_drawdown_pct": -9.915510859991416,
-      "win_rate_pct": 42.857142857142854,
-      "expectancy_per_trade": -20.861143836086953,
+      "net_pnl_with_50pct_extra_cost_stress": -7811.225497334415,
+      "net_pnl_with_100pct_extra_cost_stress": -8667.447373202389,
+      "max_trade_sequence_drawdown_pct": -9.995041207560229,
+      "win_rate_pct": 42.42424242424242,
+      "expectancy_per_trade": -26.34471068737289,
       "status": "SAMPLE_GATE_MET",
       "costs_note": "Uses recorded costs and net profit_loss; stress cases subtract only additional assumed costs",
-      "mean_trade_return_pct": -0.16231599600999688
+      "mean_trade_return_pct": -0.19075421508484447
     },
     {
       "model": "V2",
@@ -83,12 +83,12 @@
     }
   ],
   "phase36_promotion_gate": {
-    "matched_sessions": 43,
+    "matched_sessions": 44,
     "minimum_matched_sessions": 20,
     "v2_executed_trades": 2,
     "minimum_v2_executed_trades": 50,
     "holdout_comparison_available": true,
-    "holdout_v1_net_pnl": -574.0316128082277,
+    "holdout_v1_net_pnl": -3062.439974990845,
     "holdout_v2_net_pnl": 0.0,
     "status": "NOT_ELIGIBLE_INSUFFICIENT_OR_UNFAVORABLE_EVIDENCE",
     "production_champion": "V1",
@@ -100,7 +100,7 @@
       "check": "ohlcv_available",
       "status": "PASS",
       "affected_rows": 0,
-      "detail": "966805 OHLCV rows read"
+      "detail": "966980 OHLCV rows read"
     },
     {
       "check": "ohlcv_valid_dates",
@@ -130,7 +130,7 @@
       "check": "ohlcv_freshness",
       "status": "PASS",
       "affected_rows": 0,
-      "detail": "latest date=2026-12-11 00:00:00; calendar age days=0; weekends/holidays not adjusted"
+      "detail": "latest date=2026-12-11 00:00:00; calendar age days=3; weekends/holidays not adjusted"
     }
   ],
   "phase38_news_checks": [

@@ -7,7 +7,7 @@
   ],
   "phase89_receipt_reconciliation": {
     "status": "REVIEW_REQUIRED",
-    "rows": 223,
+    "rows": 227,
     "repeated_hash_groups": 4,
     "confirmed_repeated_hash_groups": 4,
     "multiple_confirmed_message_id_groups": 4,
@@ -18,9 +18,9 @@
   },
   "phase90_segmented_forecast": {
     "status": "SEGMENTED_DIAGNOSTIC_ONLY",
-    "symbols_scored": 110,
-    "rows_scored": 256,
-    "symbols_model_beats_baseline": 60,
+    "symbols_scored": 111,
+    "rows_scored": 260,
+    "symbols_model_beats_baseline": 61,
     "symbols_baseline_beats_or_ties": 50,
     "model_or_threshold_changed": false,
     "promotion_evidence_only": true,
@@ -28,10 +28,10 @@
   },
   "phase91_v2_rejection_analysis": {
     "status": "DIAGNOSTIC_ONLY",
-    "rows": 438,
+    "rows": 440,
     "buy_rows": 2,
-    "skip_rows": 436,
-    "skip_rows_with_reason": 436,
+    "skip_rows": 438,
+    "skip_rows_with_reason": 438,
     "unique_skip_reasons": 3,
     "funnel_stages": 13,
     "risk_thresholds_changed": false,
@@ -41,7 +41,7 @@
   "phase92_storage_migration_readiness": {
     "source_exists": true,
     "source_sha256_recorded": true,
-    "source_size_bytes": 90270473,
+    "source_size_bytes": 90285610,
     "source_over_github_recommended_50mb": true,
     "backup_and_restore_test_required": true,
     "reader_compatibility_test_required": true,
@@ -51,7 +51,7 @@
     "production_reader_switched": false,
     "source_modified": false,
     "status": "MIGRATION_PLANNING_REQUIRED",
-    "sha256": "2589b3acee4f4a38ef6900d24eb7a2d1580ccdb12e295015e717e707946dadae"
+    "sha256": "cfe0569d09a725a9d88661489c523d93e5ba762edb5e884fc8b684b3978f80e3"
   },
   "safety": {
     "production_champion": "V1",

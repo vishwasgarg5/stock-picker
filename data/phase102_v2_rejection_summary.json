@@ -1,6 +1,6 @@
 {
   "status": "SCORED",
-  "skipped_rows_with_actuals": 436,
+  "skipped_rows_with_actuals": 438,
   "rejection_reasons": 3,
   "confidence_field_used": "confidence_v3",
   "high_confidence_skips": 88,

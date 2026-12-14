@@ -1,46 +1,46 @@
 {
   "phase": 50,
-  "candidate_rows": 438,
+  "candidate_rows": 440,
   "signal_counts": {
-    "SKIP": 436,
+    "SKIP": 438,
     "BUY": 2
   },
   "reason_counts": [
     {
       "source": "no_trade_reason",
       "reason": "phase4_ineligible",
-      "rows": 258,
-      "pct_of_candidate_rows": 58.9041095890411
+      "rows": 259,
+      "pct_of_candidate_rows": 58.86363636363636
     },
     {
       "source": "no_trade_reason",
       "reason": "confidence_percentile",
-      "rows": 175,
-      "pct_of_candidate_rows": 39.95433789954338
+      "rows": 176,
+      "pct_of_candidate_rows": 40.0
     },
     {
       "source": "no_trade_reason",
       "reason": "phase2_not_selected",
       "rows": 3,
-      "pct_of_candidate_rows": 0.684931506849315
+      "pct_of_candidate_rows": 0.6818181818181818
     },
     {
       "source": "phase4_reject_reason",
       "reason": "minimum_expected_return",
-      "rows": 207,
-      "pct_of_candidate_rows": 47.26027397260274
+      "rows": 208,
+      "pct_of_candidate_rows": 47.27272727272727
     },
     {
       "source": "phase4_reject_reason",
       "reason": "phase4_confidence_floor",
       "rows": 43,
-      "pct_of_candidate_rows": 9.817351598173515
+      "pct_of_candidate_rows": 9.772727272727273
     },
     {
       "source": "phase4_reject_reason",
       "reason": "symbol_cooldown",
       "rows": 8,
-      "pct_of_candidate_rows": 1.82648401826484
+      "pct_of_candidate_rows": 1.8181818181818181
     }
   ],
   "interpretation": "Reasons are observed telemetry only. Do not weaken selection or risk gates based on counts alone.",

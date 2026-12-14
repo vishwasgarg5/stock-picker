@@ -1,2 +1,2 @@
 as_of,rows,sessions,top_confidence_mape_pct,bottom_confidence_mape_pct,top_bottom_mape_improvement_pct,top_confidence_direction_pct,bottom_confidence_direction_pct,confidence_promotion_evidence,validation_status
-2026-12-11,420,42,1.6053284223656512,2.322983623041959,30.89368317356171,50.0,53.57142857142857,False,hold
+2026-12-14,440,44,1.6035365492592664,2.2880150890783657,29.915822805819598,50.0,53.40909090909091,False,hold

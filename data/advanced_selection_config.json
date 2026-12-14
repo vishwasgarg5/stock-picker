@@ -1,9 +1,9 @@
 {
-  "as_of": "2026-12-11T04:32:39.462774+00:00",
+  "as_of": "2026-12-14T02:46:28.403490+00:00",
   "advanced_control_version": "advanced_v1",
   "data_freshness": {
-    "status": "PASS",
-    "age_days": 0,
+    "status": "WARNING",
+    "age_days": 3,
     "latest_date": "2026-12-11"
   },
   "high_confidence_count": 5,

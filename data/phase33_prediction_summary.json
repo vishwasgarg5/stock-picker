@@ -1,6 +1,6 @@
 {
   "status": "SCORED",
-  "scored_rows": 256,
+  "scored_rows": 260,
   "unique_target_dates": 13,
   "holdout_target_dates": 5,
   "minimum_holdout_target_dates_required": 5,
@@ -18,16 +18,16 @@
     "status": "SCORED"
   },
   "holdout_metrics": {
-    "rows": 96,
-    "open_mape_pct": 0.4310610854636029,
-    "high_mape_pct": 1.5355271794852117,
-    "low_mape_pct": 1.1633405260476093,
-    "close_mape_pct": 1.9037851787584315,
-    "close_direction_accuracy_pct": 54.166666666666664,
+    "rows": 100,
+    "open_mape_pct": 0.4339290006775474,
+    "high_mape_pct": 1.5262365162813811,
+    "low_mape_pct": 1.1593633072765164,
+    "close_mape_pct": 1.8862364849023692,
+    "close_direction_accuracy_pct": 55.00000000000001,
     "status": "SCORED"
   },
-  "holdout_baseline_close_mape_pct": 1.8977460378850268,
-  "holdout_prediction_close_mape_pct": 1.9037851787584315,
+  "holdout_baseline_close_mape_pct": 1.882013488621936,
+  "holdout_prediction_close_mape_pct": 1.8862364849023692,
   "method": "chronological replay of already-recorded predictions; no model refit performed",
   "promotion_allowed": false,
   "prediction_source": "prediction_candidates_history.csv",

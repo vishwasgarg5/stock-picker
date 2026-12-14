@@ -1,9 +1,9 @@
 {
-  "as_of": "2026-12-11T04:32:50.791982+00:00",
+  "as_of": "2026-12-14T02:46:40.348076+00:00",
   "phase58_accounting": {
     "status": "INCOMPLETE",
-    "rows_examined": 470,
-    "executed_rows_examined": 259,
+    "rows_examined": 480,
+    "executed_rows_examined": 264,
     "incomplete_rows": 140,
     "missing_field_counts": {
       "quantity": 0,
@@ -15,17 +15,17 @@
     },
     "missing_cost_rows": 140,
     "missing_net_pnl_rows": 0,
-    "gross_reconstruction_possible_rows": 85,
+    "gross_reconstruction_possible_rows": 89,
     "values_imputed": false,
     "net_pnl_claim_safe": false
   },
   "phase59_forecast": {
     "status": "PASS",
-    "scored_rows": 256,
-    "model_close_mape_pct": 1.9854363158998984,
-    "baseline_close_mape_pct": 1.9851696393495266,
-    "error_delta_pct_points": 0.0002666765503718249,
-    "beats_baseline": false,
+    "scored_rows": 260,
+    "model_close_mape_pct": 1.9774306469223135,
+    "baseline_close_mape_pct": 1.977773680379653,
+    "error_delta_pct_points": -0.0003430334573395477,
+    "beats_baseline": true,
     "chronological_dates": 13,
     "symbol_breakdown_available": true,
     "evaluation_source": "phase33_chronological_prediction_scores.csv",
@@ -33,18 +33,18 @@
   },
   "phase60_v2": {
     "status": "PASS",
-    "rows": 438,
+    "rows": 440,
     "buy_rows": 2,
-    "skip_rows": 436,
+    "skip_rows": 438,
     "missing_skip_reason_rows": 0,
     "primary_reason_counts": {
-      "phase4_ineligible": 258,
-      "confidence_percentile": 175,
+      "phase4_ineligible": 259,
+      "confidence_percentile": 176,
       "phase2_not_selected": 3
     },
     "phase4_reason_counts": {
-      "minimum_expected_return": 207,
-      "NOT_RECORDED": 178,
+      "minimum_expected_return": 208,
+      "NOT_RECORDED": 179,
       "phase4_confidence_floor": 43,
       "symbol_cooldown": 8
     },
@@ -52,32 +52,32 @@
   },
   "phase61_telegram": {
     "status": "PASS",
-    "rows_across_logs": 223,
-    "api_confirmed_rows": 150,
+    "rows_across_logs": 227,
+    "api_confirmed_rows": 154,
     "legacy_unverified_rows": 73,
     "missing_status_rows": 0,
     "by_file": {
       "telegram_sent.csv": {
-        "rows": 86,
-        "confirmed": 59,
+        "rows": 87,
+        "confirmed": 60,
         "legacy_unverified": 27,
         "missing_status": 0
       },
       "telegram_evening_sent.csv": {
-        "rows": 48,
-        "confirmed": 30,
+        "rows": 49,
+        "confirmed": 31,
         "legacy_unverified": 18,
         "missing_status": 0
       },
       "telegram_paper_sent.csv": {
-        "rows": 49,
-        "confirmed": 30,
+        "rows": 50,
+        "confirmed": 31,
         "legacy_unverified": 19,
         "missing_status": 0
       },
       "telegram_paper_v2_sent.csv": {
-        "rows": 40,
-        "confirmed": 31,
+        "rows": 41,
+        "confirmed": 32,
         "legacy_unverified": 9,
         "missing_status": 0
       }

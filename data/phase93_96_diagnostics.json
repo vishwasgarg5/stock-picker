@@ -2,7 +2,7 @@
   "phase93_receipt_forensics": {
     "groups_with_multiple_message_ids": 4,
     "groups_with_timestamp_intervals": 4,
-    "hashed_rows": 223,
+    "hashed_rows": 227,
     "note": "Receipt logs lack full message bodies; same hash with multiple API message IDs warrants manual review but does not prove an unintended resend.",
     "repeated_hash_groups": 4,
     "resends_performed": false,
@@ -12,10 +12,10 @@
     "chronological_source": "phase33_chronological_prediction_scores.csv",
     "periods_scored": 2,
     "ranking_or_threshold_changed": false,
-    "rows_scored": 256,
+    "rows_scored": 260,
     "status": "SEGMENTED_DIAGNOSTIC_ONLY",
-    "symbols_better_than_baseline": 60,
-    "symbols_scored": 110,
+    "symbols_better_than_baseline": 61,
+    "symbols_scored": 111,
     "symbols_worse_than_baseline": 50,
     "worst_symbols": [
       {
@@ -72,22 +72,22 @@
   },
   "phase95_v2_earliest_rejection": {
     "earliest_blocking_stage": "actual_data_join_and_validation",
-    "earliest_stage_input_rows": 480,
-    "earliest_stage_rejected_rows": 42,
+    "earliest_stage_input_rows": 490,
+    "earliest_stage_rejected_rows": 50,
     "funnel_stages": 13,
     "note": "The earliest stage with rejections is a funnel bottleneck candidate; later-stage counts are not additive unique candidates.",
     "risk_thresholds_changed": false,
     "signals_changed": false,
     "stages_with_rejections": 7,
     "status": "DIAGNOSTIC_ONLY",
-    "total_rejected_rows_stage_sum": 736
+    "total_rejected_rows_stage_sum": 747
   },
   "phase96_storage_preflight": {
     "backup_restore_tested": false,
     "error_type": null,
     "estimated_size_reduction_pct": 78.79,
     "first_100_rows_parity": true,
-    "gzip_size_bytes": 19147794,
+    "gzip_size_bytes": 19151062,
     "migration_executed": false,
     "next_required_steps": [
       "full-file parity validation",
@@ -98,9 +98,9 @@
     ],
     "production_reader_switched": false,
     "rollback_tested": false,
-    "source_sha256_after": "2589b3acee4f4a38ef6900d24eb7a2d1580ccdb12e295015e717e707946dadae",
-    "source_sha256_before": "2589b3acee4f4a38ef6900d24eb7a2d1580ccdb12e295015e717e707946dadae",
-    "source_size_bytes": 90270473,
+    "source_sha256_after": "cfe0569d09a725a9d88661489c523d93e5ba762edb5e884fc8b684b3978f80e3",
+    "source_sha256_before": "cfe0569d09a725a9d88661489c523d93e5ba762edb5e884fc8b684b3978f80e3",
+    "source_size_bytes": 90285610,
     "source_unchanged": true,
     "status": "PREFLIGHT_PASSED_NO_MIGRATION"
   },

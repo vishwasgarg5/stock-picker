@@ -1,5 +1,5 @@
 {
-  "as_of_utc": "2026-12-11T04:32:52.250570+00:00",
+  "as_of_utc": "2026-12-14T02:46:41.870749+00:00",
   "phases": [
     77,
     78,
@@ -8,40 +8,40 @@
   ],
   "phase77_delivery": {
     "status": "RECEIPT_AUDIT_INCOMPLETE",
-    "rows": 223,
-    "confirmed": 150,
+    "rows": 227,
+    "confirmed": 154,
     "legacy_unverified": 73,
     "missing_status": 0,
     "duplicates": 6,
-    "confirmed_receipt_pct": 67.26,
+    "confirmed_receipt_pct": 67.84,
     "per_file": {
       "telegram_sent.csv": {
-        "rows": 86,
-        "confirmed": 59,
+        "rows": 87,
+        "confirmed": 60,
         "legacy_unverified": 27,
         "missing_status": 0,
         "duplicate_keys": 6,
         "rows_missing_message_key": 0
       },
       "telegram_evening_sent.csv": {
-        "rows": 48,
-        "confirmed": 30,
+        "rows": 49,
+        "confirmed": 31,
         "legacy_unverified": 18,
         "missing_status": 0,
         "duplicate_keys": 0,
         "rows_missing_message_key": 0
       },
       "telegram_paper_sent.csv": {
-        "rows": 49,
-        "confirmed": 30,
+        "rows": 50,
+        "confirmed": 31,
         "legacy_unverified": 19,
         "missing_status": 0,
         "duplicate_keys": 0,
         "rows_missing_message_key": 0
       },
       "telegram_paper_v2_sent.csv": {
-        "rows": 40,
-        "confirmed": 31,
+        "rows": 41,
+        "confirmed": 32,
         "legacy_unverified": 9,
         "missing_status": 0,
         "duplicate_keys": 0,
@@ -53,12 +53,12 @@
   },
   "phase78_v2_funnel": {
     "status": "BUY_ACTIVITY_PRESENT",
-    "rows": 438,
+    "rows": 440,
     "buy_rows": 2,
-    "skip_rows": 436,
+    "skip_rows": 438,
     "skip_reason_counts": {
-      "phase4_ineligible": 258,
-      "confidence_percentile": 175,
+      "phase4_ineligible": 259,
+      "confidence_percentile": 176,
       "phase2_not_selected": 3
     },
     "missing_skip_reason_rows": 0,
@@ -67,20 +67,20 @@
     "largest_recorded_drop_stage": "phase4_eligibility_gate",
     "production_filters_changed": false,
     "thresholds_deployed": false,
-    "largest_recorded_drop_rows": 258
+    "largest_recorded_drop_rows": 259
   },
   "phase79_forecast_evidence": {
-    "status": "BASELINE_NOT_BEATEN",
-    "scored_rows": 256,
+    "status": "MODEL_BEATS_BASELINE",
+    "scored_rows": 260,
     "target_dates": 13,
-    "model_mape_pct": 1.9854363158998982,
-    "baseline_mape_pct": 1.9851696393495266,
-    "delta_pct_points": 0.00026667655037160287,
-    "beats_baseline": false,
+    "model_mape_pct": 1.9774306469223129,
+    "baseline_mape_pct": 1.9777736803796528,
+    "delta_pct_points": -0.0003430334573399918,
+    "beats_baseline": true,
     "recent_sessions": 5,
-    "recent_model_mape_pct": 1.8890212167255158,
-    "recent_baseline_mape_pct": 1.8830292998455445,
-    "recent_delta_pct_points": 0.00599191687997136,
+    "recent_model_mape_pct": 1.8862364849023687,
+    "recent_baseline_mape_pct": 1.8820134886219357,
+    "recent_delta_pct_points": 0.004222996280432989,
     "recent_beats_baseline": false,
     "same_scored_rows": true,
     "model_changed": false,
@@ -89,8 +89,8 @@
   "phase80_storage_migration_plan": {
     "status": "PLAN_REQUIRED",
     "source_path": "data/ohlcv.csv",
-    "source_bytes": 90270473,
-    "source_mib": 86.09,
+    "source_bytes": 90285610,
+    "source_mib": 86.1,
     "steps": [
       "Create a checksum and row/date/symbol baseline before any change.",
       "Prototype compressed or partitioned output beside the original file.",

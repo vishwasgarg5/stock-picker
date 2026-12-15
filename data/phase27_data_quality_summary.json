@@ -1,6 +1,6 @@
 {
   "phase": 27,
-  "as_of": "2026-12-14",
+  "as_of": "2026-12-15",
   "evaluation_rows": 480,
   "candidate_rows": 280,
   "inputs": {
@@ -11,8 +11,8 @@
     },
     "data/prediction_candidates_history.csv": {
       "exists": true,
-      "sha256": "785097faca8aaef397d6e2bbad1c166899890951a4baa9c0c93a0f054d78886d",
-      "bytes": 226372
+      "sha256": "3488548e987d2ca2aabe30cf1528b8949010c4b74df0fe044c3f7fec5a234a50",
+      "bytes": 226350
     }
   },
   "integrity_checks": 9,

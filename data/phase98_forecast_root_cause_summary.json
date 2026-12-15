@@ -1,16 +1,16 @@
 {
   "status": "SCORED",
-  "scored_rows": 260,
-  "symbols": 111,
+  "scored_rows": 275,
+  "symbols": 116,
   "ohlc_mape_pct": {
-    "open_mape_pct": 0.517281550744456,
-    "high_mape_pct": 1.3743384743992193,
-    "low_mape_pct": 1.3403841171188067,
-    "close_mape_pct": 1.9774306469223135
+    "open_mape_pct": 0.5262117484626269,
+    "high_mape_pct": 1.4022244764771585,
+    "low_mape_pct": 1.3821700611471286,
+    "close_mape_pct": 2.0087649247278887
   },
-  "close_mape_pct": 1.9774306469223135,
-  "mean_signed_error_pct": 0.39905909379227045,
-  "overprediction_rows": 153,
-  "underprediction_rows": 107,
+  "close_mape_pct": 2.0087649247278887,
+  "mean_signed_error_pct": 0.41364189215066494,
+  "overprediction_rows": 163,
+  "underprediction_rows": 112,
   "diagnostic_only": true
 }

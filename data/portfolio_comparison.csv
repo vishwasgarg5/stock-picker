@@ -9,10 +9,10 @@ V1,winning_trades,113
 V1,losing_trades,155
 V1,win_rate_pct,41.39194139194139
 V1,net_pnl,-9183.066399442727
-V2,latest_date,2026-12-10
-V2,portfolio_value,100936.70339157105
-V2,cumulative_return_pct,0.9367033915710588
-V2,max_drawdown_pct,-0.020562739280804987
-V2,sessions,44
-V2,buy_trades,2
+V2,latest_date,2026-12-14
+V2,portfolio_value,100694.4951802063
+V2,cumulative_return_pct,0.6944951802063004
+V2,max_drawdown_pct,-0.2604738901158976
+V2,sessions,45
+V2,buy_trades,3
 V2,status,COLLECTING

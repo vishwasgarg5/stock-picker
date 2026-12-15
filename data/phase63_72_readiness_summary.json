@@ -1,5 +1,5 @@
 {
-  "as_of_utc": "2026-12-14T02:46:40.612997+00:00",
+  "as_of_utc": "2026-12-15T08:48:57.257619+00:00",
   "status": "DIAGNOSTICS_RECORDED",
   "blocking_or_review_sections": [],
   "sections": {
@@ -28,20 +28,20 @@
     },
     "forecast_baseline": {
       "status": "PASS",
-      "scored_rows": 260,
-      "unique_dates": 13,
-      "model_close_mape_pct": 1.9774306469223135,
-      "baseline_close_mape_pct": 1.977773680379653,
-      "error_delta_pct_points": -0.0003430334573395477,
+      "scored_rows": 275,
+      "unique_dates": 14,
+      "model_close_mape_pct": 2.0087649247278887,
+      "baseline_close_mape_pct": 2.0098169213522263,
+      "error_delta_pct_points": -0.0010519966243376366,
       "beats_baseline": true,
-      "directional_accuracy_pct": 53.84615384615385,
+      "directional_accuracy_pct": 54.18181818181819,
       "recent_5_sessions": 5,
-      "recent_5_sessions_scored_rows": 100,
-      "recent_5_sessions_model_close_mape_pct": 1.8862364849023692,
-      "recent_5_sessions_baseline_close_mape_pct": 1.882013488621936,
-      "recent_5_sessions_error_delta_pct_points": 0.004222996280433211,
+      "recent_5_sessions_scored_rows": 95,
+      "recent_5_sessions_model_close_mape_pct": 2.0151571543873392,
+      "recent_5_sessions_baseline_close_mape_pct": 2.008031130154066,
+      "recent_5_sessions_error_delta_pct_points": 0.007126024233273132,
       "recent_5_sessions_beats_baseline": false,
-      "recent_5_sessions_directional_accuracy_pct": 55.00000000000001,
+      "recent_5_sessions_directional_accuracy_pct": 53.68421052631579,
       "per_date_comparison": [
         {
           "target_date": "2026-09-24",
@@ -133,6 +133,13 @@
           "model_close_mape_pct": 1.520762468819803,
           "baseline_close_mape_pct": 1.524748530779928,
           "error_delta_pct_points": -0.003986061960125076
+        },
+        {
+          "target_date": "2026-12-14",
+          "scored_rows": 15,
+          "model_close_mape_pct": 2.551892406691204,
+          "baseline_close_mape_pct": 2.5652330982101588,
+          "error_delta_pct_points": -0.013340691518954895
         }
       ],
       "same_scored_rows_for_comparison": true,
@@ -149,38 +156,38 @@
     },
     "telegram_receipts": {
       "status": "REVIEW",
-      "rows": 227,
-      "rows_with_usable_message_keys": 227,
-      "api_confirmed_rows": 154,
+      "rows": 231,
+      "rows_with_usable_message_keys": 231,
+      "api_confirmed_rows": 158,
       "duplicate_message_keys": 6,
       "by_file": {
         "telegram_sent.csv": {
-          "rows": 87,
-          "confirmed": 60,
+          "rows": 88,
+          "confirmed": 61,
           "legacy_unverified": 27,
           "duplicate_message_keys": 6,
           "rows_missing_message_key": 0,
           "rows_in_duplicate_key_groups": 10
         },
         "telegram_evening_sent.csv": {
-          "rows": 49,
-          "confirmed": 31,
+          "rows": 50,
+          "confirmed": 32,
           "legacy_unverified": 18,
           "duplicate_message_keys": 0,
           "rows_missing_message_key": 0,
           "rows_in_duplicate_key_groups": 0
         },
         "telegram_paper_sent.csv": {
-          "rows": 50,
-          "confirmed": 31,
+          "rows": 51,
+          "confirmed": 32,
           "legacy_unverified": 19,
           "duplicate_message_keys": 0,
           "rows_missing_message_key": 0,
           "rows_in_duplicate_key_groups": 0
         },
         "telegram_paper_v2_sent.csv": {
-          "rows": 41,
-          "confirmed": 32,
+          "rows": 42,
+          "confirmed": 33,
           "legacy_unverified": 9,
           "duplicate_message_keys": 0,
           "rows_missing_message_key": 0,
@@ -192,10 +199,10 @@
     },
     "v2_evidence": {
       "status": "PASS",
-      "rows": 440,
-      "unique_sessions": 44,
-      "buy_rows": 2,
-      "skip_rows": 438,
+      "rows": 448,
+      "unique_sessions": 45,
+      "buy_rows": 3,
+      "skip_rows": 445,
       "skip_rows_without_reason": 0,
       "existing_promotion_safe": false,
       "promotion_ready": false,

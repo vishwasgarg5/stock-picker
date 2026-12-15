@@ -2,7 +2,7 @@
   "phase93_receipt_forensics": {
     "groups_with_multiple_message_ids": 4,
     "groups_with_timestamp_intervals": 4,
-    "hashed_rows": 227,
+    "hashed_rows": 231,
     "note": "Receipt logs lack full message bodies; same hash with multiple API message IDs warrants manual review but does not prove an unintended resend.",
     "repeated_hash_groups": 4,
     "resends_performed": false,
@@ -12,11 +12,11 @@
     "chronological_source": "phase33_chronological_prediction_scores.csv",
     "periods_scored": 2,
     "ranking_or_threshold_changed": false,
-    "rows_scored": 260,
+    "rows_scored": 275,
     "status": "SEGMENTED_DIAGNOSTIC_ONLY",
-    "symbols_better_than_baseline": 61,
-    "symbols_scored": 111,
-    "symbols_worse_than_baseline": 50,
+    "symbols_better_than_baseline": 64,
+    "symbols_scored": 116,
+    "symbols_worse_than_baseline": 52,
     "worst_symbols": [
       {
         "delta_pct_points": 0.2632,
@@ -39,14 +39,14 @@
         "symbol": "SIGNATURE"
       },
       {
+        "delta_pct_points": 0.1512,
+        "rows": 1,
+        "symbol": "CENTRALBK"
+      },
+      {
         "delta_pct_points": 0.1458,
         "rows": 1,
         "symbol": "AIIL"
-      },
-      {
-        "delta_pct_points": 0.1281,
-        "rows": 1,
-        "symbol": "DATAPATTNS"
       },
       {
         "delta_pct_points": 0.1018,
@@ -73,21 +73,21 @@
   "phase95_v2_earliest_rejection": {
     "earliest_blocking_stage": "actual_data_join_and_validation",
     "earliest_stage_input_rows": 490,
-    "earliest_stage_rejected_rows": 50,
+    "earliest_stage_rejected_rows": 42,
     "funnel_stages": 13,
     "note": "The earliest stage with rejections is a funnel bottleneck candidate; later-stage counts are not additive unique candidates.",
     "risk_thresholds_changed": false,
     "signals_changed": false,
     "stages_with_rejections": 7,
     "status": "DIAGNOSTIC_ONLY",
-    "total_rejected_rows_stage_sum": 747
+    "total_rejected_rows_stage_sum": 750
   },
   "phase96_storage_preflight": {
     "backup_restore_tested": false,
     "error_type": null,
     "estimated_size_reduction_pct": 78.79,
     "first_100_rows_parity": true,
-    "gzip_size_bytes": 19151062,
+    "gzip_size_bytes": 19166662,
     "migration_executed": false,
     "next_required_steps": [
       "full-file parity validation",
@@ -98,9 +98,9 @@
     ],
     "production_reader_switched": false,
     "rollback_tested": false,
-    "source_sha256_after": "cfe0569d09a725a9d88661489c523d93e5ba762edb5e884fc8b684b3978f80e3",
-    "source_sha256_before": "cfe0569d09a725a9d88661489c523d93e5ba762edb5e884fc8b684b3978f80e3",
-    "source_size_bytes": 90285610,
+    "source_sha256_after": "7928ddd7c9eef97a45b565a7bd96c955d545bcb656735a97c3e0bca4268ddcf5",
+    "source_sha256_before": "7928ddd7c9eef97a45b565a7bd96c955d545bcb656735a97c3e0bca4268ddcf5",
+    "source_size_bytes": 90360410,
     "source_unchanged": true,
     "status": "PREFLIGHT_PASSED_NO_MIGRATION"
   },

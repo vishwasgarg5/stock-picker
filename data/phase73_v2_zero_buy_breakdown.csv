@@ -6,7 +6,7 @@ phase4_ineligible,phase4_confidence_floor,44
 phase4_ineligible,symbol_cooldown,8
 FUNNEL_STAGE,predictions_loaded,0
 FUNNEL_STAGE,phase2_join,0
-FUNNEL_STAGE,actual_data_join_and_validation,40
+FUNNEL_STAGE,actual_data_join_and_validation,50
 FUNNEL_STAGE,confidence_percentile_gate,184
 FUNNEL_STAGE,phase2_metadata_coverage,0
 FUNNEL_STAGE,phase2_selected_gate,4

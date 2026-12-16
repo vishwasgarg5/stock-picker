@@ -16,7 +16,7 @@
 
 ## Trading evidence
 - Promotion gate: NOT_ELIGIBLE_INSUFFICIENT_OR_UNFAVORABLE_EVIDENCE
-- Matched sessions: 45; V2 executed trades: 3
+- Matched sessions: 46; V2 executed trades: 3
 
 ## Data and news audits
 - Data checks: 6

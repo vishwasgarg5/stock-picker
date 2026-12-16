@@ -1,9 +1,9 @@
 {
-  "as_of": "2026-12-16T05:54:08.586801+00:00",
+  "as_of": "2026-12-16T20:45:12.218324+00:00",
   "phase58_accounting": {
     "status": "INCOMPLETE",
-    "rows_examined": 490,
-    "executed_rows_examined": 267,
+    "rows_examined": 500,
+    "executed_rows_examined": 271,
     "incomplete_rows": 140,
     "missing_field_counts": {
       "quantity": 0,
@@ -15,7 +15,7 @@
     },
     "missing_cost_rows": 140,
     "missing_net_pnl_rows": 0,
-    "gross_reconstruction_possible_rows": 90,
+    "gross_reconstruction_possible_rows": 91,
     "values_imputed": false,
     "net_pnl_claim_safe": false
   },
@@ -52,32 +52,32 @@
   },
   "phase61_telegram": {
     "status": "PASS",
-    "rows_across_logs": 233,
-    "api_confirmed_rows": 160,
+    "rows_across_logs": 237,
+    "api_confirmed_rows": 164,
     "legacy_unverified_rows": 73,
     "missing_status_rows": 0,
     "by_file": {
       "telegram_sent.csv": {
-        "rows": 89,
-        "confirmed": 62,
+        "rows": 90,
+        "confirmed": 63,
         "legacy_unverified": 27,
         "missing_status": 0
       },
       "telegram_evening_sent.csv": {
-        "rows": 50,
-        "confirmed": 32,
+        "rows": 51,
+        "confirmed": 33,
         "legacy_unverified": 18,
         "missing_status": 0
       },
       "telegram_paper_sent.csv": {
-        "rows": 51,
-        "confirmed": 32,
+        "rows": 52,
+        "confirmed": 33,
         "legacy_unverified": 19,
         "missing_status": 0
       },
       "telegram_paper_v2_sent.csv": {
-        "rows": 43,
-        "confirmed": 34,
+        "rows": 44,
+        "confirmed": 35,
         "legacy_unverified": 9,
         "missing_status": 0
       }

@@ -6,7 +6,7 @@
   "symbols_training_ready_50_sessions": 499,
   "history_start": "2018-01-01",
   "history_end": "2026-12-16",
-  "total_valid_rows": 925473,
+  "total_valid_rows": 925474,
   "minimum_training_sessions": 50,
   "depth_bands": {
     "1y": 490,

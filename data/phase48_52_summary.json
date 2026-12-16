@@ -9,14 +9,14 @@
   "phase48_ledger": {
     "v1": {
       "model": "V1",
-      "rows": 490,
-      "executed_trades": 267,
+      "rows": 500,
+      "executed_trades": 271,
       "incomplete_rows": 140,
       "reconciliation_mismatch_rows": 0,
       "invalid_non_finite_rows": 0,
       "gross_rows_reconstructed_from_prices": 140,
       "ledger_status": "INCOMPLETE_OR_MISMATCH",
-      "gross_pnl": -5984.0399264931875,
+      "gross_pnl": -5636.939615213891,
       "net_pnl": null,
       "recorded_costs": null,
       "missing_values_imputed": false,
@@ -114,7 +114,7 @@
       "v2_net_pnl_exceeds_v1": false,
       "forecast_beats_baseline": true
     },
-    "matched_sessions": 45,
+    "matched_sessions": 46,
     "minimum_matched_sessions": 20,
     "v2_executed_trades": 3,
     "minimum_v2_executed_trades": 50,

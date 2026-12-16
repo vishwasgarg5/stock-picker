@@ -1,9 +1,9 @@
 {
   "status": "SCORED",
-  "executed_trade_rows": 276,
-  "symbols": 103,
-  "net_pnl_sum": -9969.579216886576,
-  "loss_making_symbols": 69,
+  "executed_trade_rows": 280,
+  "symbols": 105,
+  "net_pnl_sum": -9699.860154996928,
+  "loss_making_symbols": 70,
   "worst_symbol": "GESHIP",
   "worst_symbol_net_pnl": -1640.6759201660157,
   "exit_reason_field_used": "exit_reason",

@@ -1,7 +1,7 @@
 stage,input_rows,output_rows,rejected_rows,detail,drop_rows,drop_pct_of_input
-predictions_loaded,500,500,0.0,Raw prediction rows loaded,0,0.0
-phase2_join,500,500,,"Rows with a matching Phase-2 record; unmatched rows are missing metadata, not explicit rejections",0,0.0
-actual_data_join_and_validation,500,460,40.0,Matched OHLC actuals; valid dates/prices/confidence; target date not beyond available history,40,8.0
+predictions_loaded,510,510,0.0,Raw prediction rows loaded,0,0.0
+phase2_join,510,510,,"Rows with a matching Phase-2 record; unmatched rows are missing metadata, not explicit rejections",0,0.0
+actual_data_join_and_validation,510,460,50.0,Matched OHLC actuals; valid dates/prices/confidence; target date not beyond available history,50,9.803921568627452
 confidence_percentile_gate,460,276,184.0,Required percentile >= 0.50,184,40.0
 phase2_metadata_coverage,276,276,0.0,Only matched Phase-2 records can be classified as selected or explicitly rejected,0,0.0
 phase2_selected_gate,276,272,4.0,Phase 2 selected flag equals 1 among matched records,4,1.4492753623188406

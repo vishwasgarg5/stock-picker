@@ -3,7 +3,7 @@
   "candidate_rows": 300,
   "candidate_symbols": 123,
   "target_dates": 15,
-  "candidate_close_mape_pct": 2.0289317982335873,
+  "candidate_close_mape_pct": 2.028987393164117,
   "previous_close_baseline_mape_pct": 2.003119350393429,
   "candidate_beats_previous_close": false,
   "walk_forward": true,

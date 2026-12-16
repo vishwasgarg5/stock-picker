@@ -18,8 +18,8 @@
   },
   "five_session_momentum_baseline": {
     "scored_rows": 300,
-    "close_mape_pct": 8.120689755614354,
-    "close_mae": 272.92639140385427,
+    "close_mape_pct": 8.117464868517574,
+    "close_mae": 273.3830461513939,
     "directional_accuracy_pct": 40.666666666666664
   },
   "model_beats_previous_close_baseline": true,

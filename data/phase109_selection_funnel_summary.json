@@ -32,9 +32,9 @@
     },
     "confidence_v3": {
       "non_null_rows": 460,
-      "min": 16.885245901639347,
-      "median": 49.34442788541149,
-      "max": 86.56830601092895
+      "min": 16.857142857142854,
+      "median": 49.05946684894053,
+      "max": 87.10476190476192
     },
     "confidence_score": {
       "non_null_rows": 460,
@@ -72,25 +72,25 @@
   "funnel_stages": [
     {
       "stage": "predictions_loaded",
-      "input_rows": 500,
-      "output_rows": 500,
+      "input_rows": 510,
+      "output_rows": 510,
       "rejected_rows": 0,
       "detail": "Raw prediction rows loaded",
       "unclassified_rows": 0
     },
     {
       "stage": "phase2_join",
-      "input_rows": 500,
-      "output_rows": 500,
+      "input_rows": 510,
+      "output_rows": 510,
       "rejected_rows": 0,
       "detail": "Rows with a matching Phase-2 record; unmatched rows are missing metadata, not explicit rejections",
       "unclassified_rows": 0
     },
     {
       "stage": "actual_data_join_and_validation",
-      "input_rows": 500,
+      "input_rows": 510,
       "output_rows": 460,
-      "rejected_rows": 40,
+      "rejected_rows": 50,
       "detail": "Matched OHLC actuals; valid dates/prices/confidence; target date not beyond available history",
       "unclassified_rows": 0
     },

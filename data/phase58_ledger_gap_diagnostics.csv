@@ -263,3 +263,6 @@ row_index,symbol,target_date,missing_quantity,missing_entry_price,missing_exit_p
 472,MAHABANK,2026-12-10,False,False,False,False,False,False,,True,True,FIELDS_PRESENT
 473,NAVINFLUOR,2026-12-10,False,False,False,False,False,False,,True,True,FIELDS_PRESENT
 474,BANKINDIA,2026-12-10,False,False,False,False,False,False,,True,True,FIELDS_PRESENT
+480,CRAFTSMAN,2026-12-14,False,False,False,False,False,False,,True,True,FIELDS_PRESENT
+482,NAVINFLUOR,2026-12-14,False,False,False,False,False,False,,True,False,FIELDS_PRESENT
+484,MAHABANK,2026-12-14,False,False,False,False,False,False,,True,False,FIELDS_PRESENT

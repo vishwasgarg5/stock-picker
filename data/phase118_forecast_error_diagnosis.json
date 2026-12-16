@@ -1,27 +1,27 @@
 {
   "status": "SCORED",
-  "scored_rows": 275,
+  "scored_rows": 300,
   "invalid_non_finite_rows": 0,
-  "symbols": 116,
-  "target_sessions": 14,
-  "symbol_rows_reported_minimum_3_observations": 34,
+  "symbols": 123,
+  "target_sessions": 15,
+  "symbol_rows_reported_minimum_3_observations": 36,
   "regime_definition": "Absolute realized close move from base_close: quiet <1%, normal 1%-<2.5%, volatile >=2.5%.",
   "overall": {
-    "rows": 275,
-    "model_mape_pct": 2.008765,
-    "baseline_mape_pct": 2.009817,
-    "delta_mape_pct_points": -0.001052,
-    "signed_return_bias_pct": 0.282708,
+    "rows": 300,
+    "model_mape_pct": 2.000045,
+    "baseline_mape_pct": 2.003119,
+    "delta_mape_pct_points": -0.003074,
+    "signed_return_bias_pct": 0.303389,
     "model_beats_baseline": true
   },
   "by_period": [
     {
       "period": "CHRONOLOGICAL_HOLDOUT",
-      "rows": 95,
-      "model_mape_pct": 2.015157,
-      "baseline_mape_pct": 2.008031,
-      "delta_mape_pct_points": 0.007126,
-      "signed_return_bias_pct": 0.094145,
+      "rows": 120,
+      "model_mape_pct": 1.992026,
+      "baseline_mape_pct": 1.991659,
+      "delta_mape_pct_points": 0.000367,
+      "signed_return_bias_pct": 0.185131,
       "model_beats_baseline": false
     },
     {
@@ -36,21 +36,21 @@
   ],
   "worst_symbols": [
     {
-      "symbol": "BBOX",
-      "rows": 3,
-      "model_mape_pct": 2.613794,
-      "baseline_mape_pct": 2.399451,
-      "delta_mape_pct_points": 0.214343,
-      "signed_return_bias_pct": -2.696512,
-      "model_beats_baseline": false
-    },
-    {
       "symbol": "SIGNATURE",
       "rows": 3,
       "model_mape_pct": 1.291131,
       "baseline_mape_pct": 1.135457,
       "delta_mape_pct_points": 0.155674,
       "signed_return_bias_pct": 0.714778,
+      "model_beats_baseline": false
+    },
+    {
+      "symbol": "BBOX",
+      "rows": 4,
+      "model_mape_pct": 2.181875,
+      "baseline_mape_pct": 2.049483,
+      "delta_mape_pct_points": 0.132392,
+      "signed_return_bias_pct": -1.803047,
       "model_beats_baseline": false
     },
     {
@@ -63,21 +63,21 @@
       "model_beats_baseline": false
     },
     {
+      "symbol": "MAHABANK",
+      "rows": 12,
+      "model_mape_pct": 2.426774,
+      "baseline_mape_pct": 2.39385,
+      "delta_mape_pct_points": 0.032925,
+      "signed_return_bias_pct": 1.061463,
+      "model_beats_baseline": false
+    },
+    {
       "symbol": "IDFCFIRSTB",
       "rows": 3,
       "model_mape_pct": 2.759976,
       "baseline_mape_pct": 2.728568,
       "delta_mape_pct_points": 0.031407,
       "signed_return_bias_pct": 1.11215,
-      "model_beats_baseline": false
-    },
-    {
-      "symbol": "MAHABANK",
-      "rows": 11,
-      "model_mape_pct": 1.762433,
-      "baseline_mape_pct": 1.735839,
-      "delta_mape_pct_points": 0.026595,
-      "signed_return_bias_pct": 0.350752,
       "model_beats_baseline": false
     },
     {
@@ -129,11 +129,11 @@
   "best_symbols": [
     {
       "symbol": "CUPID",
-      "rows": 8,
-      "model_mape_pct": 3.556678,
-      "baseline_mape_pct": 3.629596,
-      "delta_mape_pct_points": -0.072918,
-      "signed_return_bias_pct": -0.511582,
+      "rows": 9,
+      "model_mape_pct": 3.255587,
+      "baseline_mape_pct": 3.323434,
+      "delta_mape_pct_points": -0.067848,
+      "signed_return_bias_pct": -0.549664,
       "model_beats_baseline": true
     },
     {
@@ -146,30 +146,21 @@
       "model_beats_baseline": true
     },
     {
+      "symbol": "FLUOROCHEM",
+      "rows": 4,
+      "model_mape_pct": 1.323605,
+      "baseline_mape_pct": 1.372646,
+      "delta_mape_pct_points": -0.049042,
+      "signed_return_bias_pct": -0.35052,
+      "model_beats_baseline": true
+    },
+    {
       "symbol": "KALYANKJIL",
       "rows": 4,
       "model_mape_pct": 2.786449,
       "baseline_mape_pct": 2.82946,
       "delta_mape_pct_points": -0.043012,
       "signed_return_bias_pct": 1.250361,
-      "model_beats_baseline": true
-    },
-    {
-      "symbol": "MOTILALOFS",
-      "rows": 8,
-      "model_mape_pct": 0.903004,
-      "baseline_mape_pct": 0.936518,
-      "delta_mape_pct_points": -0.033514,
-      "signed_return_bias_pct": 0.355994,
-      "model_beats_baseline": true
-    },
-    {
-      "symbol": "FLUOROCHEM",
-      "rows": 3,
-      "model_mape_pct": 1.317409,
-      "baseline_mape_pct": 1.348711,
-      "delta_mape_pct_points": -0.031302,
-      "signed_return_bias_pct": -0.908388,
       "model_beats_baseline": true
     },
     {
@@ -182,12 +173,30 @@
       "model_beats_baseline": true
     },
     {
+      "symbol": "MOTILALOFS",
+      "rows": 10,
+      "model_mape_pct": 1.065725,
+      "baseline_mape_pct": 1.093357,
+      "delta_mape_pct_points": -0.027632,
+      "signed_return_bias_pct": 0.403973,
+      "model_beats_baseline": true
+    },
+    {
       "symbol": "STARHEALTH",
       "rows": 3,
       "model_mape_pct": 2.102099,
       "baseline_mape_pct": 2.12873,
       "delta_mape_pct_points": -0.026631,
       "signed_return_bias_pct": -0.64501,
+      "model_beats_baseline": true
+    },
+    {
+      "symbol": "SANSERA",
+      "rows": 3,
+      "model_mape_pct": 1.410204,
+      "baseline_mape_pct": 1.436527,
+      "delta_mape_pct_points": -0.026323,
+      "signed_return_bias_pct": 1.384394,
       "model_beats_baseline": true
     },
     {
@@ -207,43 +216,34 @@
       "delta_mape_pct_points": -0.023561,
       "signed_return_bias_pct": -0.313961,
       "model_beats_baseline": true
-    },
-    {
-      "symbol": "NAVINFLUOR",
-      "rows": 8,
-      "model_mape_pct": 1.148355,
-      "baseline_mape_pct": 1.167841,
-      "delta_mape_pct_points": -0.019486,
-      "signed_return_bias_pct": 0.2519,
-      "model_beats_baseline": true
     }
   ],
   "regimes": [
     {
       "regime": "QUIET_LT_1PCT",
-      "rows": 109,
-      "model_mape_pct": 0.523179,
-      "baseline_mape_pct": 0.523003,
-      "delta_mape_pct_points": 0.000176,
-      "signed_return_bias_pct": 0.191591,
-      "model_beats_baseline": false
+      "rows": 117,
+      "model_mape_pct": 0.52221,
+      "baseline_mape_pct": 0.522512,
+      "delta_mape_pct_points": -0.000303,
+      "signed_return_bias_pct": 0.188824,
+      "model_beats_baseline": true
     },
     {
       "regime": "NORMAL_1_TO_2_5PCT",
-      "rows": 96,
-      "model_mape_pct": 1.668882,
-      "baseline_mape_pct": 1.663054,
-      "delta_mape_pct_points": 0.005828,
-      "signed_return_bias_pct": 0.374645,
-      "model_beats_baseline": false
+      "rows": 109,
+      "model_mape_pct": 1.669751,
+      "baseline_mape_pct": 1.669968,
+      "delta_mape_pct_points": -0.000218,
+      "signed_return_bias_pct": 0.426266,
+      "model_beats_baseline": true
     },
     {
       "regime": "VOLATILE_GE_2_5PCT",
-      "rows": 70,
-      "model_mape_pct": 4.78816,
-      "baseline_mape_pct": 4.800559,
-      "delta_mape_pct_points": -0.012399,
-      "signed_return_bias_pct": 0.298503,
+      "rows": 74,
+      "model_mape_pct": 4.823138,
+      "baseline_mape_pct": 4.834801,
+      "delta_mape_pct_points": -0.011663,
+      "signed_return_bias_pct": 0.303529,
       "model_beats_baseline": true
     }
   ],

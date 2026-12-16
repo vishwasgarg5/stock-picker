@@ -8,13 +8,13 @@
   },
   "phase33_chronological_prediction_replay": {
     "status": "SCORED",
-    "scored_rows": 275,
-    "unique_target_dates": 14,
-    "holdout_target_dates": 5,
+    "scored_rows": 300,
+    "unique_target_dates": 15,
+    "holdout_target_dates": 6,
     "minimum_holdout_target_dates_required": 5,
     "invalid_prediction_order_rows": 0,
     "first_target_date": "2026-09-24",
-    "last_target_date": "2026-12-14",
+    "last_target_date": "2026-12-16",
     "holdout_start_date": "2026-12-07",
     "context_metrics": {
       "rows": 180,
@@ -26,16 +26,16 @@
       "status": "SCORED"
     },
     "holdout_metrics": {
-      "rows": 95,
-      "open_mape_pct": 0.46534366061167864,
-      "high_mape_pct": 1.600233839108792,
-      "low_mape_pct": 1.3194536390527907,
-      "close_mape_pct": 2.0151571543873392,
-      "close_direction_accuracy_pct": 53.68421052631579,
+      "rows": 120,
+      "open_mape_pct": 0.5604341086980517,
+      "high_mape_pct": 1.5365394052490737,
+      "low_mape_pct": 1.3390365992576763,
+      "close_mape_pct": 1.992026241692176,
+      "close_direction_accuracy_pct": 55.00000000000001,
       "status": "SCORED"
     },
-    "holdout_baseline_close_mape_pct": 2.008031130154066,
-    "holdout_prediction_close_mape_pct": 2.0151571543873392,
+    "holdout_baseline_close_mape_pct": 1.9916592425900226,
+    "holdout_prediction_close_mape_pct": 1.992026241692176,
     "method": "chronological replay of already-recorded predictions; no model refit performed",
     "promotion_allowed": false,
     "prediction_source": "prediction_candidates_history.csv",
@@ -45,22 +45,22 @@
   "phase35_trade_metrics": [
     {
       "model": "V1",
-      "executed_trades": 264,
-      "gross_pnl": -3904.8863849282498,
-      "net_pnl": -6955.003621466442,
-      "recorded_costs": 1712.443751735946,
+      "executed_trades": 267,
+      "gross_pnl": -4646.366441690945,
+      "net_pnl": -7741.51643891029,
+      "recorded_costs": 1757.4765124170985,
       "pnl_reconciliation_delta": -9.769962616701378e-14,
-      "pnl_reconciliation_rows": 124,
+      "pnl_reconciliation_rows": 127,
       "pnl_reconciliation_incomplete_rows": 140,
       "pnl_reconciliation_status": "MISSING_GROSS_OR_COST_LEDGER",
-      "net_pnl_with_50pct_extra_cost_stress": -7811.225497334415,
-      "net_pnl_with_100pct_extra_cost_stress": -8667.447373202389,
+      "net_pnl_with_50pct_extra_cost_stress": -8620.25469511884,
+      "net_pnl_with_100pct_extra_cost_stress": -9498.99295132739,
       "max_trade_sequence_drawdown_pct": -9.995041207560229,
-      "win_rate_pct": 42.42424242424242,
-      "expectancy_per_trade": -26.34471068737289,
+      "win_rate_pct": 42.32209737827715,
+      "expectancy_per_trade": -28.994443591424307,
       "status": "SAMPLE_GATE_MET",
       "costs_note": "Uses recorded costs and net profit_loss; stress cases subtract only additional assumed costs",
-      "mean_trade_return_pct": -0.19075421508484447
+      "mean_trade_return_pct": -0.20381012724384517
     },
     {
       "model": "V2",
@@ -83,12 +83,12 @@
     }
   ],
   "phase36_promotion_gate": {
-    "matched_sessions": 44,
+    "matched_sessions": 45,
     "minimum_matched_sessions": 20,
     "v2_executed_trades": 3,
     "minimum_v2_executed_trades": 50,
     "holdout_comparison_available": true,
-    "holdout_v1_net_pnl": -3062.439974990845,
+    "holdout_v1_net_pnl": -3848.9527924346926,
     "holdout_v2_net_pnl": -242.2082113647461,
     "status": "NOT_ELIGIBLE_INSUFFICIENT_OR_UNFAVORABLE_EVIDENCE",
     "production_champion": "V1",
@@ -100,7 +100,7 @@
       "check": "ohlcv_available",
       "status": "PASS",
       "affected_rows": 0,
-      "detail": "967794 OHLCV rows read"
+      "detail": "968476 OHLCV rows read"
     },
     {
       "check": "ohlcv_valid_dates",
@@ -130,7 +130,7 @@
       "check": "ohlcv_freshness",
       "status": "PASS",
       "affected_rows": 0,
-      "detail": "latest date=2026-12-15 00:00:00; calendar age days=0; weekends/holidays not adjusted"
+      "detail": "latest date=2026-12-16 00:00:00; calendar age days=0; weekends/holidays not adjusted"
     }
   ],
   "phase38_news_checks": [
@@ -171,7 +171,7 @@
       "detail": "Need at least 20 as-of index/date pairs; source timestamp quality must be verified"
     }
   ],
-  "phase39_drift_rows": 14,
+  "phase39_drift_rows": 15,
   "production_champion": "V1",
   "v2_promoted": false,
   "production_model_changed": false,

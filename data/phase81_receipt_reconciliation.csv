@@ -87,6 +87,7 @@ telegram_sent.csv,84,TELEGRAM_API_CONFIRMED,True,False,True
 telegram_sent.csv,85,TELEGRAM_API_CONFIRMED,True,False,True
 telegram_sent.csv,86,TELEGRAM_API_CONFIRMED,True,False,True
 telegram_sent.csv,87,TELEGRAM_API_CONFIRMED,True,False,True
+telegram_sent.csv,88,TELEGRAM_API_CONFIRMED,True,False,True
 telegram_evening_sent.csv,0,LEGACY_UNVERIFIED,True,False,False
 telegram_evening_sent.csv,1,LEGACY_UNVERIFIED,True,False,False
 telegram_evening_sent.csv,2,LEGACY_UNVERIFIED,True,False,False
@@ -230,3 +231,4 @@ telegram_paper_v2_sent.csv,38,TELEGRAM_API_CONFIRMED,True,False,True
 telegram_paper_v2_sent.csv,39,TELEGRAM_API_CONFIRMED,True,False,True
 telegram_paper_v2_sent.csv,40,TELEGRAM_API_CONFIRMED,True,False,True
 telegram_paper_v2_sent.csv,41,TELEGRAM_API_CONFIRMED,True,False,True
+telegram_paper_v2_sent.csv,42,TELEGRAM_API_CONFIRMED,True,False,True

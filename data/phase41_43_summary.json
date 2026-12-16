@@ -14,17 +14,17 @@
   },
   "phase42_candidate_quality": {
     "status": "DESCRIPTIVE_ONLY",
-    "matched_rows": 625,
-    "selected_rows": 488,
-    "rejected_rows": 137,
+    "matched_rows": 650,
+    "selected_rows": 500,
+    "rejected_rows": 150,
     "method": "realized target-date close versus saved base close; descriptive association, not causal selector lift",
     "production_settings_changed": false
   },
   "phase43_threshold_sensitivity": {
     "status": "SENSITIVITY_ONLY",
     "experiments": 8,
-    "holdout_rows": 265,
-    "holdout_target_dates": 14,
+    "holdout_rows": 290,
+    "holdout_target_dates": 15,
     "holdout_start_date": "2026-11-12",
     "method": "fixed confidence percentile grid on saved predictions; chronological holdout; no model refit",
     "production_settings_changed": false,

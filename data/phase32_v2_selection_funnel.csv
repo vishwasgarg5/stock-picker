@@ -1,14 +1,14 @@
 stage,input_rows,output_rows,rejected_rows,detail
-predictions_loaded,490,490,0.0,Raw prediction rows loaded
-phase2_join,490,490,,"Rows with a matching Phase-2 record; unmatched rows are missing metadata, not explicit rejections"
-actual_data_join_and_validation,490,448,42.0,Matched OHLC actuals; valid dates/prices/confidence; target date not beyond available history
-confidence_percentile_gate,448,269,179.0,Required percentile >= 0.50
-phase2_metadata_coverage,269,269,0.0,Only matched Phase-2 records can be classified as selected or explicitly rejected
-phase2_selected_gate,269,266,3.0,Phase 2 selected flag equals 1 among matched records
-phase4_reject:minimum_expected_return,211,0,211.0,211 candidates rejected for minimum_expected_return; diagnostic only
+predictions_loaded,500,500,0.0,Raw prediction rows loaded
+phase2_join,500,500,,"Rows with a matching Phase-2 record; unmatched rows are missing metadata, not explicit rejections"
+actual_data_join_and_validation,500,460,40.0,Matched OHLC actuals; valid dates/prices/confidence; target date not beyond available history
+confidence_percentile_gate,460,276,184.0,Required percentile >= 0.50
+phase2_metadata_coverage,276,276,0.0,Only matched Phase-2 records can be classified as selected or explicitly rejected
+phase2_selected_gate,276,272,4.0,Phase 2 selected flag equals 1 among matched records
+phase4_reject:minimum_expected_return,217,0,217.0,217 candidates rejected for minimum_expected_return; diagnostic only
 phase4_reject:phase4_confidence_floor,44,0,44.0,44 candidates rejected for phase4_confidence_floor; diagnostic only
 phase4_reject:symbol_cooldown,8,0,8.0,8 candidates rejected for symbol_cooldown; diagnostic only
-phase4_eligibility_gate,266,3,263.0,phase4_eligible flag true
+phase4_eligibility_gate,272,3,269.0,phase4_eligible flag true
 atr_sanity_gate,3,3,0.0,ATR percent <= 8.00; missing ATR is currently allowed
 daily_trade_cap,3,3,0.0,Maximum 5 selected rows per target date
 whole_share_sizing_gate,3,3,0.0,BUY rows must afford at least one whole share at the recorded reference price

@@ -1,112 +1,112 @@
 {
-  "updated_at_ist": "2026-12-17T02:13:28.489306+05:30",
+  "updated_at_ist": "2026-12-17T22:57:27.756592+05:30",
   "index_ohlcv": {
     "NIFTY50": {
       "status": "PASS",
       "ticker": "^NSEI",
-      "rows_downloaded": 4721,
+      "rows_downloaded": 4723,
       "first_date": "2007-09-16",
-      "last_date": "2026-12-16",
+      "last_date": "2026-12-17",
       "source": "NSE official daily index snapshot",
-      "official_snapshot_date": "2026-12-16"
+      "official_snapshot_date": "2026-12-17"
     },
     "NIFTYNEXT50": {
       "status": "PASS",
       "ticker": "^NSMIDCP",
-      "rows_downloaded": 4736,
+      "rows_downloaded": 4738,
       "first_date": "2007-09-16",
-      "last_date": "2026-12-16",
+      "last_date": "2026-12-17",
       "source": "NSE official daily index snapshot",
-      "official_snapshot_date": "2026-12-16"
+      "official_snapshot_date": "2026-12-17"
     },
     "NIFTY100": {
       "status": "PASS",
       "ticker": "^CNX100",
-      "rows_downloaded": 5175,
+      "rows_downloaded": 5177,
       "first_date": "2005-11-29",
-      "last_date": "2026-12-16",
+      "last_date": "2026-12-17",
       "source": "NSE official daily index snapshot",
-      "official_snapshot_date": "2026-12-16"
+      "official_snapshot_date": "2026-12-17"
     },
     "NIFTY200": {
       "status": "PASS",
       "ticker": "^CNX200",
-      "rows_downloaded": 5658,
+      "rows_downloaded": 5660,
       "first_date": "2003-12-31",
-      "last_date": "2026-12-16",
+      "last_date": "2026-12-17",
       "source": "NSE official daily index snapshot",
-      "official_snapshot_date": "2026-12-16"
+      "official_snapshot_date": "2026-12-17"
     },
     "NIFTY500": {
       "status": "PASS",
       "ticker": "^CRSLDX",
-      "rows_downloaded": 5218,
+      "rows_downloaded": 5220,
       "first_date": "2005-09-25",
-      "last_date": "2026-12-16",
+      "last_date": "2026-12-17",
       "source": "NSE official daily index snapshot",
-      "official_snapshot_date": "2026-12-16"
+      "official_snapshot_date": "2026-12-17"
     },
     "BANKNIFTY": {
       "status": "PASS",
       "ticker": "^NSEBANK",
-      "rows_downloaded": 4736,
+      "rows_downloaded": 4738,
       "first_date": "2007-09-16",
-      "last_date": "2026-12-16",
+      "last_date": "2026-12-17",
       "source": "NSE official daily index snapshot",
-      "official_snapshot_date": "2026-12-16"
+      "official_snapshot_date": "2026-12-17"
     },
     "NIFTYIT": {
       "status": "PASS",
       "ticker": "^CNXIT",
-      "rows_downloaded": 4736,
+      "rows_downloaded": 4738,
       "first_date": "2007-09-16",
-      "last_date": "2026-12-16",
+      "last_date": "2026-12-17",
       "source": "NSE official daily index snapshot",
-      "official_snapshot_date": "2026-12-16"
+      "official_snapshot_date": "2026-12-17"
     },
     "NIFTYAUTO": {
       "status": "PASS",
       "ticker": "^CNXAUTO",
-      "rows_downloaded": 3782,
+      "rows_downloaded": 3784,
       "first_date": "2011-07-11",
-      "last_date": "2026-12-16",
+      "last_date": "2026-12-17",
       "source": "NSE official daily index snapshot",
-      "official_snapshot_date": "2026-12-16"
+      "official_snapshot_date": "2026-12-17"
     },
     "NIFTYFIN": {
       "status": "PASS",
       "ticker": "NIFTY_FIN_SERVICE.NS",
-      "rows_downloaded": 3743,
+      "rows_downloaded": 3745,
       "first_date": "2011-09-06",
-      "last_date": "2026-12-16",
+      "last_date": "2026-12-17",
       "source": "NSE official daily index snapshot",
-      "official_snapshot_date": "2026-12-16"
+      "official_snapshot_date": "2026-12-17"
     },
     "NIFTYPHARMA": {
       "status": "PASS",
       "ticker": "^CNXPHARMA",
-      "rows_downloaded": 3908,
+      "rows_downloaded": 3910,
       "first_date": "2011-01-30",
-      "last_date": "2026-12-16",
+      "last_date": "2026-12-17",
       "source": "NSE official daily index snapshot",
-      "official_snapshot_date": "2026-12-16"
+      "official_snapshot_date": "2026-12-17"
     },
     "NIFTYFMCG": {
       "status": "PASS",
       "ticker": "^CNXFMCG",
-      "rows_downloaded": 3893,
+      "rows_downloaded": 3895,
       "first_date": "2011-01-30",
-      "last_date": "2026-12-16",
+      "last_date": "2026-12-17",
       "source": "NSE official daily index snapshot",
-      "official_snapshot_date": "2026-12-16"
+      "official_snapshot_date": "2026-12-17"
     },
     "_official_snapshot": {
       "status": "PASS",
-      "date": "2026-12-16",
-      "source": "https://nsearchives.nseindia.com/content/indices/ind_close_all_16122026.csv",
+      "date": "2026-12-17",
+      "source": "https://nsearchives.nseindia.com/content/indices/ind_close_all_17122026.csv",
       "rows": 11,
       "attempted_sessions": [
-        "2026-12-16"
+        "2026-12-17"
       ]
     }
   },
@@ -192,7 +192,7 @@
   "index_history_file": "data/index_ohlcv.csv",
   "constituents_file": "data/index_constituents_history.csv",
   "features_file": "data/index_constituent_features.csv",
-  "feature_rows": 20874,
+  "feature_rows": 21868,
   "weight_disclaimer": "Only exchange-provided weights are official. Free-float-market-cap proxies are estimates and must not be represented as exact index weights.",
   "history_disclaimer": "Constituent snapshots are point-in-time from the first observed date. Current members/weights are never projected backwards to create historical membership."
 }

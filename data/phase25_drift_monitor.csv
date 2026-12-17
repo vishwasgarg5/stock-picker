@@ -1,3 +1,3 @@
 window,sessions,direction_accuracy_pct,close_mape_pct,baseline_mape_pct,mape_lift_pct,drift_status,recommended_action
-recent_5,5,55.99999999999999,2.0419758748271564,2.0343445720558844,-0.3751234120363343,MONITOR,Review and consider rollback if sustained degradation; no automatic model change
-prior_5,5,65.99999999999999,1.9698654034852905,1.992022015457724,1.1122674247825692,MONITOR,Review and consider rollback if sustained degradation; no automatic model change
+recent_5,5,57.99999999999999,2.012361858048844,2.016725711639706,0.21638309888527496,MONITOR,Review and consider rollback if sustained degradation; no automatic model change
+prior_5,5,64.0,1.994589213251468,2.0071814066138027,0.6273570152076235,MONITOR,Review and consider rollback if sustained degradation; no automatic model change

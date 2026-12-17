@@ -9,34 +9,34 @@
   "missing_facts_inferred": false,
   "status": "SCORED",
   "source": "data/evaluations.csv",
-  "matched_rows": 500,
+  "matched_rows": 510,
   "metrics": {
     "open": {
-      "n": 500,
-      "mae": 19.218884816570984,
-      "bias": 0.8659328176129657,
-      "mape_pct": 0.719091070398608
+      "n": 510,
+      "mae": 20.67120485798646,
+      "bias": 2.501632012854912,
+      "mape_pct": 0.7343839284664129
     },
     "high": {
-      "n": 500,
-      "mae": 45.72918563585784,
-      "bias": -5.823370315682027,
-      "mape_pct": 1.4414491380951489
+      "n": 510,
+      "mae": 47.180121885338274,
+      "bias": -3.6090539535463977,
+      "mape_pct": 1.4571151798881754
     },
     "low": {
-      "n": 500,
-      "mae": 39.424534343166556,
-      "bias": 10.756746145847668,
-      "mape_pct": 1.36377745396288
+      "n": 510,
+      "mae": 41.03898327273311,
+      "bias": 12.8977383904631,
+      "mape_pct": 1.367115055902408
     },
     "close": {
-      "n": 500,
-      "mae": 59.49021149525036,
-      "bias": -2.5413940242762556,
-      "mape_pct": 1.8612777249684107
+      "n": 510,
+      "mae": 60.21359806413678,
+      "bias": -1.0503267342412288,
+      "mape_pct": 1.8630629229883608
     }
   },
-  "close_directional_accuracy_pct": 52.400000000000006,
+  "close_directional_accuracy_pct": 52.54901960784314,
   "chronological_split_used_for_this_summary": false,
   "note": "Descriptive accuracy over persisted realized forecast evaluations; all evaluation rows are validated and scored. Use Phase 111 for chronological replay."
 }

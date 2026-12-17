@@ -7,10 +7,10 @@
     25,
     26
   ],
-  "as_of": "2026-12-16",
+  "as_of": "2026-12-17",
   "phase21": {
     "calibration_buckets": 5,
-    "evaluation_rows": 500
+    "evaluation_rows": 510
   },
   "phase22": {
     "checks": 6,
@@ -18,15 +18,15 @@
     "status": "CHECKS_PASS"
   },
   "phase23": {
-    "matched_sessions": 46,
-    "v1_trade_count": 500,
-    "v2_trade_count": 460,
+    "matched_sessions": 47,
+    "v1_trade_count": 510,
+    "v2_trade_count": 470,
     "evidence_gate": "EVIDENCE_SUFFICIENT_FOR_REVIEW",
     "production_champion": "V1"
   },
   "phase24": {
     "status": "INCREMENTAL_HISTORY_MERGE_ALREADY_USED_BY_PIPELINE",
-    "history_rows": 968477,
+    "history_rows": 968977,
     "duplicate_date_symbol_rows": 0
   },
   "phase25": {

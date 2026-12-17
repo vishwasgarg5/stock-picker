@@ -1,4 +1,4 @@
 phase,status,rows,buy_rows,skip_rows,missing_skip_reasons,production_filters_changed,thresholds_deployed,scored_rows,target_dates,directional_accuracy_pct,recent_5_directional_accuracy_pct,production_model_changed,method,path,bytes,size_mb,duplicate_symbol_date_keys,recommended_action,storage_changed,source_file_modified
-73,BUY_ACTIVITY_PRESENT,460.0,3.0,457.0,0.0,False,False,,,,,,,,,,,,,
-74,DESCRIPTIVE_ONLY,,,,,,,300.0,15.0,54.666666666666664,55.00000000000001,False,saved chronological scores; no refit or threshold search,,,,,,,
-76,ABOVE_GITHUB_RECOMMENDED_SIZE,968477.0,,,,,,,,,,,,data/ohlcv.csv,90422334.0,86.23,0.0,Plan and test a staged compressed/partitioned storage migration with rollback; do not replace the source file in this diagnostic.,False,False
+73,BUY_ACTIVITY_PRESENT,470.0,3.0,467.0,0.0,False,False,,,,,,,,,,,,,
+74,DESCRIPTIVE_ONLY,,,,,,,320.0,16.0,55.00000000000001,56.99999999999999,False,saved chronological scores; no refit or threshold search,,,,,,,
+76,ABOVE_GITHUB_RECOMMENDED_SIZE,968977.0,,,,,,,,,,,,data/ohlcv.csv,90467422.0,86.28,0.0,Plan and test a staged compressed/partitioned storage migration with rollback; do not replace the source file in this diagnostic.,False,False

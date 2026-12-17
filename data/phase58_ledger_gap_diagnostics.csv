@@ -270,3 +270,7 @@ row_index,symbol,target_date,missing_quantity,missing_entry_price,missing_exit_p
 491,ENDURANCE,2026-12-16,False,False,False,False,False,False,,True,False,FIELDS_PRESENT
 493,CUPID,2026-12-16,False,False,False,False,False,False,,True,False,FIELDS_PRESENT
 494,LAURUSLABS,2026-12-16,False,False,False,False,False,False,,True,True,FIELDS_PRESENT
+500,BLS,2026-12-17,False,False,False,False,False,False,,True,True,FIELDS_PRESENT
+501,RUBICON,2026-12-17,False,False,False,False,False,False,,True,True,FIELDS_PRESENT
+502,MINDACORP,2026-12-17,False,False,False,False,False,False,,True,True,FIELDS_PRESENT
+504,LAURUSLABS,2026-12-17,False,False,False,False,False,False,,True,True,FIELDS_PRESENT

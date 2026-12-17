@@ -7,7 +7,7 @@
   ],
   "phase89_receipt_reconciliation": {
     "status": "REVIEW_REQUIRED",
-    "rows": 237,
+    "rows": 240,
     "repeated_hash_groups": 4,
     "confirmed_repeated_hash_groups": 4,
     "multiple_confirmed_message_id_groups": 4,
@@ -18,20 +18,20 @@
   },
   "phase90_segmented_forecast": {
     "status": "SEGMENTED_DIAGNOSTIC_ONLY",
-    "symbols_scored": 123,
-    "rows_scored": 300,
-    "symbols_model_beats_baseline": 69,
-    "symbols_baseline_beats_or_ties": 54,
+    "symbols_scored": 129,
+    "rows_scored": 320,
+    "symbols_model_beats_baseline": 74,
+    "symbols_baseline_beats_or_ties": 55,
     "model_or_threshold_changed": false,
     "promotion_evidence_only": true,
     "note": "Per-symbol results are descriptive; no symbol-specific ranking or filter is changed."
   },
   "phase91_v2_rejection_analysis": {
     "status": "DIAGNOSTIC_ONLY",
-    "rows": 460,
+    "rows": 470,
     "buy_rows": 3,
-    "skip_rows": 457,
-    "skip_rows_with_reason": 457,
+    "skip_rows": 467,
+    "skip_rows_with_reason": 467,
     "unique_skip_reasons": 3,
     "funnel_stages": 13,
     "risk_thresholds_changed": false,
@@ -41,7 +41,7 @@
   "phase92_storage_migration_readiness": {
     "source_exists": true,
     "source_sha256_recorded": true,
-    "source_size_bytes": 90422334,
+    "source_size_bytes": 90467422,
     "source_over_github_recommended_50mb": true,
     "backup_and_restore_test_required": true,
     "reader_compatibility_test_required": true,
@@ -51,7 +51,7 @@
     "production_reader_switched": false,
     "source_modified": false,
     "status": "MIGRATION_PLANNING_REQUIRED",
-    "sha256": "b3a6c7c302e65c585aed230c34bf17d7e21f26fd36bfe46a76035f3cab3e78f5"
+    "sha256": "a56b8cfc02620d1ebaabd6f2f06fd23f919c7ef2908c70a1eebeed66f399eabc"
   },
   "safety": {
     "production_champion": "V1",

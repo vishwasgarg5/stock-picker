@@ -1,7 +1,7 @@
 {
   "status": "MATCHED_DATA_AVAILABLE",
-  "prediction_rows": 520,
-  "prediction_sessions": 52,
+  "prediction_rows": 530,
+  "prediction_sessions": 53,
   "prediction_session_dates": [
     "2026-09-17",
     "2026-09-18",
@@ -54,10 +54,11 @@
     "2026-12-11",
     "2026-12-15",
     "2026-12-16",
-    "2026-12-17"
+    "2026-12-17",
+    "2026-12-18"
   ],
-  "candidate_rows": 340,
-  "candidate_sessions": 17,
+  "candidate_rows": 360,
+  "candidate_sessions": 18,
   "candidate_session_dates": [
     "2026-09-23",
     "2026-11-13",
@@ -75,7 +76,8 @@
     "2026-12-11",
     "2026-12-15",
     "2026-12-16",
-    "2026-12-17"
+    "2026-12-17",
+    "2026-12-18"
   ],
   "prediction_sessions_missing_candidate_history": [
     "2026-09-17",
@@ -116,8 +118,8 @@
   ],
   "missing_candidate_session_count": 35,
   "duplicate_candidate_vintage_keys": 0,
-  "history_rows": 968977,
-  "matched_candidate_rows": 320,
+  "history_rows": 969477,
+  "matched_candidate_rows": 340,
   "candidate_rows_without_actual_close": 20,
   "minimum_sessions_required": 12,
   "minimum_rows_required": 100,

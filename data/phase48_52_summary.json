@@ -9,14 +9,14 @@
   "phase48_ledger": {
     "v1": {
       "model": "V1",
-      "rows": 510,
-      "executed_trades": 275,
+      "rows": 520,
+      "executed_trades": 279,
       "incomplete_rows": 140,
       "reconciliation_mismatch_rows": 0,
       "invalid_non_finite_rows": 0,
       "gross_rows_reconstructed_from_prices": 140,
       "ledger_status": "INCOMPLETE_OR_MISMATCH",
-      "gross_pnl": -2979.888208353539,
+      "gross_pnl": -1213.7674808144766,
       "net_pnl": null,
       "recorded_costs": null,
       "missing_values_imputed": false,
@@ -24,7 +24,7 @@
     },
     "v2": {
       "model": "V2",
-      "rows": 470,
+      "rows": 480,
       "executed_trades": 3,
       "incomplete_rows": 0,
       "reconciliation_mismatch_rows": 0,
@@ -40,64 +40,64 @@
   },
   "phase49_forecast": {
     "status": "SCORED",
-    "scored_rows": 320,
-    "target_dates": 16,
-    "close_mape_pct": 2.0378165040666905,
-    "baseline_close_mape_pct": 2.0430972764534703,
+    "scored_rows": 340,
+    "target_dates": 17,
+    "close_mape_pct": 2.3123814742904183,
+    "baseline_close_mape_pct": 2.316950256273917,
     "forecast_beats_baseline": true,
     "ohlc_mape_pct": {
-      "open": 0.5945049312732551,
-      "high": 1.423932486443179,
-      "low": 1.4276949499997094,
-      "close": 2.0378165040666905
+      "open": 0.8794464321276827,
+      "high": 1.7115788450681462,
+      "low": 1.6934285956223645,
+      "close": 2.3123814742904183
     },
-    "directional_accuracy_pct": 55.00000000000001,
+    "directional_accuracy_pct": 55.294117647058826,
     "method": "saved chronological predictions versus saved base-close baseline; no refit or production model changes"
   },
   "phase50_rejection_reason_rows": 6,
   "phase50_rejection_summary": {
     "phase": 50,
-    "candidate_rows": 470,
+    "candidate_rows": 480,
     "signal_counts": {
-      "SKIP": 467,
+      "SKIP": 477,
       "BUY": 3
     },
     "reason_counts": [
       {
         "source": "no_trade_reason",
         "reason": "phase4_ineligible",
-        "rows": 275,
-        "pct_of_candidate_rows": 58.51063829787234
+        "rows": 281,
+        "pct_of_candidate_rows": 58.54166666666667
       },
       {
         "source": "no_trade_reason",
         "reason": "confidence_percentile",
-        "rows": 188,
+        "rows": 192,
         "pct_of_candidate_rows": 40.0
       },
       {
         "source": "no_trade_reason",
         "reason": "phase2_not_selected",
         "rows": 4,
-        "pct_of_candidate_rows": 0.851063829787234
+        "pct_of_candidate_rows": 0.8333333333333334
       },
       {
         "source": "phase4_reject_reason",
         "reason": "minimum_expected_return",
-        "rows": 222,
-        "pct_of_candidate_rows": 47.23404255319149
+        "rows": 227,
+        "pct_of_candidate_rows": 47.291666666666664
       },
       {
         "source": "phase4_reject_reason",
         "reason": "phase4_confidence_floor",
-        "rows": 45,
-        "pct_of_candidate_rows": 9.574468085106384
+        "rows": 46,
+        "pct_of_candidate_rows": 9.583333333333334
       },
       {
         "source": "phase4_reject_reason",
         "reason": "symbol_cooldown",
         "rows": 8,
-        "pct_of_candidate_rows": 1.702127659574468
+        "pct_of_candidate_rows": 1.6666666666666667
       }
     ],
     "interpretation": "Reasons are observed telemetry only. Do not weaken selection or risk gates based on counts alone.",
@@ -114,7 +114,7 @@
       "v2_net_pnl_exceeds_v1": false,
       "forecast_beats_baseline": true
     },
-    "matched_sessions": 47,
+    "matched_sessions": 48,
     "minimum_matched_sessions": 20,
     "v2_executed_trades": 3,
     "minimum_v2_executed_trades": 50,

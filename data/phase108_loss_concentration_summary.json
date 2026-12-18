@@ -8,10 +8,10 @@
   "automatic_promotion": false,
   "missing_facts_inferred": false,
   "status": "SCORED",
-  "trade_rows": 284,
+  "trade_rows": 288,
   "loss_rows": 159,
   "gross_loss": 48757.679538102224,
-  "net_pnl": -7119.6183964367465,
+  "net_pnl": -5431.050068464334,
   "group_reports": [
     "phase108_loss_by_symbol.csv",
     "phase108_loss_by_session.csv",

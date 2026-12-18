@@ -1,10 +1,10 @@
 {
-  "matched_sessions": 47,
+  "matched_sessions": 48,
   "minimum_matched_sessions": 20,
   "v2_executed_trades": 3,
   "minimum_v2_executed_trades": 50,
   "holdout_comparison_available": true,
-  "holdout_v1_net_pnl": -1076.5738048706057,
+  "holdout_v1_net_pnl": 611.9945231018064,
   "holdout_v2_net_pnl": -242.2082113647461,
   "status": "NOT_ELIGIBLE_INSUFFICIENT_OR_UNFAVORABLE_EVIDENCE",
   "production_champion": "V1",

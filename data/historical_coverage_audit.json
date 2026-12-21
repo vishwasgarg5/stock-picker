@@ -6,13 +6,13 @@
   "symbols_training_ready_50_sessions": 499,
   "history_start": "2018-01-01",
   "history_end": "2026-12-18",
-  "total_valid_rows": 926476,
+  "total_valid_rows": 922130,
   "minimum_training_sessions": 50,
   "depth_bands": {
     "1y": 490,
-    "3y": 439,
-    "5y": 407,
-    "8y": 359
+    "3y": 438,
+    "5y": 405,
+    "8y": 357
   },
   "median_observed_sessions": 2220,
   "median_history_years": 8.81,
@@ -24,14 +24,20 @@
     "EMBASSY"
   ],
   "listing_history_status_counts": {
-    "STARTS_AFTER_LISTING_DATE_REVIEW": 350,
-    "STARTS_AT_FIRST_POSSIBLE_SESSION": 141,
-    "DATA_PRECEDES_LISTING_DATE": 6,
+    "STARTS_AFTER_LISTING_DATE_REVIEW": 369,
+    "STARTS_AT_FIRST_POSSIBLE_SESSION": 128,
     "LISTING_DATE_UNKNOWN": 3
   },
   "invalid_or_excluded_rows": 0,
+  "pre_listing_rows_excluded": 4346,
+  "listing_master_snapshot_sha256": "7144083a28d5300018f1d2015e8333e467f9f076f164c132f0889c3c437b1e48",
   "calendar": "NSE exchange sessions",
   "note": "History is measured from verified NSE listing dates where available. Pre-listing dates are excluded; calendar sessions without OHLCV are review indicators, not proof of missing trades because a security may not trade every session.",
+  "listing_master_snapshot": {
+    "snapshot_sha256": "7144083a28d5300018f1d2015e8333e467f9f076f164c132f0889c3c437b1e48",
+    "source": "/home/runner/work/stock-picker/stock-picker/data/nse_listing_master.csv",
+    "row_count": 498
+  },
   "listing_master_refresh": {
     "status": "PARTIAL",
     "symbols_requested": 500,
@@ -51,6 +57,8 @@
     "security_master_fallback": {
       "status": "SOURCE_UNAVAILABLE",
       "attempted_dates": [
+        "2026-12-21",
+        "2026-12-20",
         "2026-12-19",
         "2026-12-18",
         "2026-12-17",
@@ -58,11 +66,17 @@
         "2026-12-15",
         "2026-12-14",
         "2026-12-13",
-        "2026-12-12",
-        "2026-12-11",
-        "2026-12-10"
+        "2026-12-12"
       ],
       "errors": [
+        {
+          "date": "2026-12-16",
+          "error": "NSE MII master has no parseable requested symbols/listing dates; expected named CSV columns or documented NEATCM pipe layout"
+        },
+        {
+          "date": "2026-12-15",
+          "error": "NSE MII master has no parseable requested symbols/listing dates; expected named CSV columns or documented NEATCM pipe layout"
+        },
         {
           "date": "2026-12-14",
           "error": "NSE MII master has no parseable requested symbols/listing dates; expected named CSV columns or documented NEATCM pipe layout"
@@ -74,14 +88,6 @@
         {
           "date": "2026-12-12",
           "error": "404 Client Error: Not Found for url: https://nsearchives.nseindia.com/content/cm/NSE_CM_security_12122026.csv.gz"
-        },
-        {
-          "date": "2026-12-11",
-          "error": "NSE MII master has no parseable requested symbols/listing dates; expected named CSV columns or documented NEATCM pipe layout"
-        },
-        {
-          "date": "2026-12-10",
-          "error": "NSE MII master has no parseable requested symbols/listing dates; expected named CSV columns or documented NEATCM pipe layout"
         }
       ]
     },

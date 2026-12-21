@@ -1,0 +1,125 @@
+name: Frozen NSE Listing Master Refresh
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/listing-master-refresh.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: listing-master-refresh-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[listing-snapshot-refresh]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt pytest
+
+      - name: Run listing-master and historical-audit regression gate
+        run: python -m pytest -q tests/test_listing_master.py tests/test_historical_coverage_audit.py tests/test_historical_listing_provenance.py
+
+      - name: Capture immutable OHLCV input hash
+        id: source
+        run: |
+          test -f data/ohlcv.csv
+          echo "ohlcv_sha256=$(sha256sum data/ohlcv.csv | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+
+      - name: Refresh NSE listing master and listing-aware coverage audit
+        run: python -m src.historical_coverage_audit
+
+      - name: Build provenance report against the exact same on-disk snapshot
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from src.historical_listing_provenance import audit_historical_listing_provenance
+
+          root = Path(".")
+          result = audit_historical_listing_provenance(root)
+          if result.get("status") in {"FAIL", "BLOCKED"}:
+              raise SystemExit(f"Historical listing provenance audit failed: {result}")
+          Path("data/historical_listing_provenance_audit.json").write_text(
+              json.dumps(result, indent=2, default=str) + "\\n", encoding="utf-8"
+          )
+          coverage = json.loads(Path("data/historical_coverage_audit.json").read_text(encoding="utf-8"))
+          if coverage.get("listing_master_snapshot_sha256") != result.get("listing_master_snapshot_sha256"):
+              raise SystemExit("Coverage and provenance audits used different listing-master snapshots")
+          refresh = coverage.get("listing_master_refresh", {})
+          if refresh.get("status") == "SOURCE_UNAVAILABLE":
+              raise SystemExit(f"NSE listing master refresh unavailable: {refresh}")
+          print(json.dumps({
+              "snapshot_sha256": result.get("listing_master_snapshot_sha256"),
+              "snapshot_rows": result.get("listing_master_snapshot_rows"),
+              "coverage_status": coverage.get("status"),
+              "listing_refresh_status": refresh.get("status"),
+              "unresolved_symbols": refresh.get("symbols_unresolved", []),
+              "pre_listing_bars": result.get("pre_listing_bars"),
+              "affected_symbols": result.get("affected_symbols", []),
+          }, indent=2))
+          PY
+
+      - name: Verify OHLCV and unrelated production data were not modified
+        env:
+          EXPECTED_OHLCV_SHA256: ${{ steps.source.outputs.ohlcv_sha256 }}
+        run: |
+          actual="$(sha256sum data/ohlcv.csv | cut -d ' ' -f 1)"
+          test "$actual" = "$EXPECTED_OHLCV_SHA256"
+          allowed='data/nse_listing_master.csv
+          data/historical_coverage_audit.csv
+          data/historical_coverage_audit.json
+          data/historical_listing_provenance_audit.json'
+          while IFS= read -r file; do
+            [ -z "$file" ] && continue
+            printf '%s\\n' "$allowed" | grep -Fxq "$file" || {
+              echo "Unexpected modified path: $file"
+              exit 1
+            }
+          done < <(git status --porcelain | sed 's/^...//')
+          git diff --exit-code -- data/ohlcv.csv
+
+      - name: Upload frozen snapshot and audit evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: frozen-listing-master-audit
+          path: |
+            data/nse_listing_master.csv
+            data/historical_coverage_audit.csv
+            data/historical_coverage_audit.json
+            data/historical_listing_provenance_audit.json
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Commit only verified listing snapshot and audit reports
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/nse_listing_master.csv data/historical_coverage_audit.csv data/historical_coverage_audit.json data/historical_listing_provenance_audit.json
+          if git diff --cached --quiet; then
+            echo "No listing snapshot or audit report changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: refresh frozen NSE listing master audit"
+          git push origin main

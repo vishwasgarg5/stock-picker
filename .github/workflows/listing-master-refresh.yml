@@ -61,7 +61,7 @@ jobs:
           if result.get("status") in {"FAIL", "BLOCKED"}:
               raise SystemExit(f"Historical listing provenance audit failed: {result}")
           Path("data/historical_listing_provenance_audit.json").write_text(
-              json.dumps(result, indent=2, default=str) + "\\n", encoding="utf-8"
+              json.dumps(result, indent=2, default=str) + "\n", encoding="utf-8"
           )
           coverage = json.loads(Path("data/historical_coverage_audit.json").read_text(encoding="utf-8"))
           if coverage.get("listing_master_snapshot_sha256") != result.get("listing_master_snapshot_sha256"):
@@ -92,7 +92,7 @@ jobs:
           data/historical_listing_provenance_audit.json'
           while IFS= read -r file; do
             [ -z "$file" ] && continue
-            printf '%s\\n' "$allowed" | grep -Fxq "$file" || {
+            printf '%s\n' "$allowed" | grep -Fxq "$file" || {
               echo "Unexpected modified path: $file"
               exit 1
             }

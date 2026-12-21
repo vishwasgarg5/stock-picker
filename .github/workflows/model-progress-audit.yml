@@ -27,7 +27,7 @@ permissions:
 
 concurrency:
   group: model-progress-audit-v2-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   evidence-inventory:

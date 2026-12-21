@@ -1,6 +1,6 @@
 """Verified NSE listing-date cache sourced from NSE's official quote-equity API."""
 from __future__ import annotations
-import os, tempfile, time, gzip
+import os, tempfile, time, gzip, hashlib
 from io import BytesIO
 from datetime import timedelta
 from datetime import datetime
@@ -25,6 +25,49 @@ def parse_date(value):
     parsed=pd.to_datetime(raw,errors="coerce",dayfirst=True)
     if pd.isna(parsed): raise ValueError(f"Invalid NSE listing date: {raw}")
     return pd.Timestamp(parsed).normalize()
+
+
+def normalise_listing_master_frame(frame: pd.DataFrame) -> pd.DataFrame:
+    """Return one canonical symbol/date row per security; reject conflicting dates."""
+    if not {"symbol", "listing_date"}.issubset(frame.columns):
+        raise ValueError("NSE listing master lacks symbol/listing_date")
+    result = frame.copy().fillna("")
+    result["symbol"] = result["symbol"].astype(str).str.strip().str.upper()
+    result = result.loc[result["symbol"].ne("")].copy()
+    parsed = []
+    for raw in result["listing_date"]:
+        value = str(raw).strip()
+        parsed.append(pd.NaT if not value else parse_date(value))
+    result["listing_date"] = pd.to_datetime(parsed, errors="coerce")
+    for symbol, group in result.groupby("symbol", sort=False):
+        dates = group["listing_date"].dropna().drop_duplicates()
+        if len(dates) > 1:
+            values = sorted(day.date().isoformat() for day in dates)
+            raise ValueError(f"Conflicting listing dates for {symbol}: {values}")
+    return (result.sort_values("listing_date", na_position="first")
+            .drop_duplicates("symbol", keep="last").reset_index(drop=True))
+
+
+def load_listing_master_snapshot(path: Path | str | None = None,
+                                 frame: pd.DataFrame | None = None) -> tuple[pd.DataFrame, dict]:
+    """Load one immutable listing-master view and attach its SHA-256 identity."""
+    inherited = {}
+    if frame is not None:
+        inherited = frame.attrs.get("listing_master_snapshot", {})
+        raw = frame.to_csv(index=False).encode("utf-8")
+        source = inherited.get("source", "provided_dataframe")
+        snapshot = frame.copy()
+    else:
+        source_path = Path(path) if path is not None else FILE
+        raw = source_path.read_bytes()
+        source = str(source_path)
+        snapshot = pd.read_csv(BytesIO(raw), dtype=str).fillna("")
+    digest = inherited.get("snapshot_sha256") or hashlib.sha256(raw).hexdigest()
+    normalised = normalise_listing_master_frame(snapshot)
+    metadata = {"snapshot_sha256": digest, "source": source,
+                "row_count": int(len(normalised))}
+    normalised.attrs["listing_master_snapshot"] = metadata
+    return normalised, metadata
 
 def normalise_quote(symbol,payload):
     info=payload.get("info") if isinstance(payload,dict) else None

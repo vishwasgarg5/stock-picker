@@ -79,6 +79,7 @@ def audit_history(
     universe: pd.DataFrame,
     history: pd.DataFrame,
     listing_master: pd.DataFrame | None = None,
+    listing_snapshot_metadata: dict[str, Any] | None = None,
 ) -> tuple[dict[str, Any], pd.DataFrame]:
     if "symbol" not in universe.columns:
         raise ValueError("Universe file must contain a symbol column")
@@ -112,6 +113,22 @@ def audit_history(
             & valid["low"].le(valid[["open", "close"]].min(axis=1))
         ].copy()
 
+    from .listing_master import normalise_listing_master_frame
+    if listing_master is not None:
+        listing_master = normalise_listing_master_frame(listing_master)
+    listing_map = (dict(zip(listing_master["symbol"], listing_master["listing_date"]))
+                   if listing_master is not None else {})
+    pre_listing_rows = 0
+    if not valid.empty and listing_map:
+        listing_dates = valid["symbol"].map(listing_map)
+        pre_listing_mask = listing_dates.notna() & valid["date"].lt(listing_dates)
+        pre_listing_rows = int(pre_listing_mask.sum())
+        valid = valid.loc[~pre_listing_mask].copy()
+    snapshot_meta = listing_snapshot_metadata or (
+        getattr(listing_master, "attrs", {}).get("listing_master_snapshot", {})
+        if listing_master is not None else {}
+    )
+
     if valid.empty:
         rows = [{
             "symbol": symbol, "first_date": None, "last_date": None,
@@ -129,7 +146,9 @@ def audit_history(
             "minimum_training_sessions": MIN_TRAINING_SESSIONS,
             "depth_bands": {"1y": 0, "3y": 0, "5y": 0, "8y": 0},
             "missing_universe_symbols": symbols,
-            "invalid_or_excluded_rows": int(len(relevant)),
+            "invalid_or_excluded_rows": int(len(relevant) - pre_listing_rows),
+            "pre_listing_rows_excluded": pre_listing_rows,
+            "listing_master_snapshot_sha256": snapshot_meta.get("snapshot_sha256"),
             "calendar": "NSE exchange sessions",
             "note": "No OHLCV observations found; no history was inferred or imputed.",
         }
@@ -204,7 +223,9 @@ def audit_history(
         "symbols_with_verified_listing_date": int(detail["listing_date"].notna().sum()),
         "symbols_without_verified_listing_date": detail.loc[detail["listing_date"].isna(), "symbol"].tolist(),
         "listing_history_status_counts": {str(k): int(v) for k, v in detail["listing_history_status"].value_counts(dropna=False).items()},
-        "invalid_or_excluded_rows": int(len(relevant) - len(valid)),
+        "invalid_or_excluded_rows": int(len(relevant) - pre_listing_rows - len(valid)),
+        "pre_listing_rows_excluded": pre_listing_rows,
+        "listing_master_snapshot_sha256": snapshot_meta.get("snapshot_sha256"),
         "calendar": "NSE exchange sessions",
         "note": "History is measured from verified NSE listing dates where available. Pre-listing dates are excluded; calendar sessions without OHLCV are review indicators, not proof of missing trades because a security may not trade every session.",
     }
@@ -220,11 +241,14 @@ def run() -> dict[str, Any]:
     from .listing_master import refresh_listing_master
     symbols = universe["symbol"].dropna().astype(str).str.upper().str.strip().unique().tolist()
     listing_refresh = refresh_listing_master(symbols)
+    from .listing_master import load_listing_master_snapshot
     try:
-        listing_master = pd.read_csv(LISTING_MASTER_FILE, dtype=str)
+        listing_master, snapshot_metadata = load_listing_master_snapshot(LISTING_MASTER_FILE)
     except (FileNotFoundError, pd.errors.EmptyDataError):
         listing_master = pd.DataFrame(columns=["symbol", "listing_date"])
-    summary, detail = audit_history(universe, history, listing_master)
+        snapshot_metadata = {"snapshot_sha256": None, "source": str(LISTING_MASTER_FILE), "row_count": 0}
+    summary, detail = audit_history(universe, history, listing_master, snapshot_metadata)
+    summary["listing_master_snapshot"] = snapshot_metadata
     summary["listing_master_refresh"] = listing_refresh
     summary["listing_master_file"] = str(LISTING_MASTER_FILE.relative_to(ROOT))
     summary["detail_file"] = str(REPORT_CSV.relative_to(ROOT))

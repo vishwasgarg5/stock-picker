@@ -108,3 +108,30 @@ def test_provenance_audit_fails_when_affected_symbol_is_missing_from_registry(tm
     assert "missing_registry_symbols=['MISSING']" in result["detail"]
     # The audit is read-only: both symbols' original OHLCV rows remain present.
     assert len(pd.read_csv(history_path)) == 20
+
+
+
+def test_supplied_listing_snapshot_works_without_listing_master_file(tmp_path):
+    from src.listing_master import load_listing_master_snapshot
+    _inputs(tmp_path)
+    (tmp_path / "data" / "nse_listing_master.csv").unlink()
+    listing, metadata = load_listing_master_snapshot(
+        frame=pd.DataFrame([{"symbol": "CAMS", "listing_date": "2021-05-07"}]))
+    result = audit_historical_listing_provenance(tmp_path, listing_frame=listing)
+    assert result["status"] == "REVIEW"
+    assert result["listing_master_snapshot_sha256"] == metadata["snapshot_sha256"]
+    assert result["pre_listing_bars"] == 10
+
+
+def test_coverage_and_provenance_report_same_frozen_snapshot_hash(tmp_path):
+    from src.historical_coverage_audit import audit_history
+    from src.listing_master import load_listing_master_snapshot
+    _inputs(tmp_path)
+    listing, metadata = load_listing_master_snapshot(
+        path=tmp_path / "data" / "nse_listing_master.csv")
+    dates = pd.bdate_range("2020-09-28", periods=10)
+    history = pd.DataFrame([{"date": d, "symbol": "CAMS", "open": 10, "high": 11,
+        "low": 9, "close": 10, "volume": 100} for d in dates])
+    coverage, _ = audit_history(pd.DataFrame({"symbol": ["CAMS"]}), history, listing, metadata)
+    provenance = audit_historical_listing_provenance(tmp_path, history_frame=history, listing_frame=listing)
+    assert coverage["listing_master_snapshot_sha256"] == provenance["listing_master_snapshot_sha256"]

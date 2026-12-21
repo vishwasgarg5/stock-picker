@@ -397,7 +397,13 @@ def audit_live_data(rows):
     # exchange of an individual Yahoo Finance bar or modifies historical data.
     try:
         from .historical_listing_provenance import audit_historical_listing_provenance
+        from .listing_master import load_listing_master_snapshot
+        if listing is not None:
+            listing, listing_snapshot_metadata = load_listing_master_snapshot(
+                path=ROOT / "data/nse_listing_master.csv")
         provenance = audit_historical_listing_provenance(ROOT, history_frame=history, listing_frame=listing)
+        if listing is not None:
+            provenance["listing_master_snapshot_sha256"] = listing_snapshot_metadata["snapshot_sha256"]
         add(rows, "Live data quality and freshness", "Pre-listing historical exchange provenance",
             provenance["status"], provenance["detail"], provenance["evidence"])
     except Exception as exc:

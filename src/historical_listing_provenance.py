@@ -32,8 +32,9 @@ def audit_historical_listing_provenance(root: Path, history_frame: pd.DataFrame 
     if not registry_path.is_file():
         return {"status": "BLOCKED", "detail": "Historical listing provenance registry is missing",
                 "evidence": evidence}
-    if not history_path.is_file() or not listing_path.is_file():
-        missing = [str(p.relative_to(root)) for p in (history_path, listing_path) if not p.is_file()]
+    if not history_path.is_file() or (listing_frame is None and not listing_path.is_file()):
+        missing = [str(p.relative_to(root)) for p in (history_path, listing_path)
+                   if not p.is_file() and (p != listing_path or listing_frame is None)]
         return {"status": "BLOCKED", "detail": f"Required source artifacts missing: {missing}",
                 "evidence": evidence}
 
@@ -47,12 +48,14 @@ def audit_historical_listing_provenance(root: Path, history_frame: pd.DataFrame 
         return {"status": "FAIL", "detail": "Provenance registry has blank or duplicate symbols",
                 "evidence": evidence}
 
-    listings = (listing_frame.copy() if listing_frame is not None else pd.read_csv(listing_path, dtype=str)).fillna("")
-    if not {"symbol", "listing_date"}.issubset(listings.columns):
-        return {"status": "FAIL", "detail": "NSE listing master lacks symbol/listing_date",
+    from .listing_master import load_listing_master_snapshot
+    try:
+        listings, snapshot_metadata = load_listing_master_snapshot(
+            path=listing_path if listing_frame is None else None, frame=listing_frame)
+    except (ValueError, FileNotFoundError, pd.errors.EmptyDataError) as exc:
+        return {"status": "FAIL", "detail": f"Invalid NSE listing-master snapshot: {exc}",
                 "evidence": evidence}
-    listings["symbol"] = listings["symbol"].astype(str).str.upper().str.strip()
-    listings["listing_date"] = pd.to_datetime(listings["listing_date"], format="mixed", errors="coerce", dayfirst=True)
+    listings["listing_date"] = pd.to_datetime(listings["listing_date"], errors="coerce")
     listing_map = (listings.dropna(subset=["listing_date"])
                    .drop_duplicates("symbol", keep="last")
                    .set_index("symbol")["listing_date"].to_dict())
@@ -129,6 +132,8 @@ def audit_historical_listing_provenance(root: Path, history_frame: pd.DataFrame 
         f"per_symbol={details}; no OHLCV rows changed or deleted"
     )
     return {"status": status, "detail": detail, "evidence": evidence,
+            "listing_master_snapshot_sha256": snapshot_metadata["snapshot_sha256"],
+            "listing_master_snapshot_rows": snapshot_metadata["row_count"],
             "pre_listing_bars": total_pre_listing,
             "bars_inside_documented_event_windows": total_inside_event_windows,
             "unresolved_symbols": sorted(set(unresolved_symbols)),

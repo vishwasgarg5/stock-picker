@@ -184,3 +184,29 @@ def test_official_equity_listing_csv_rejects_unknown_schema():
     import pytest
     with pytest.raises(ValueError, match="Symbol/Date of Listing"):
         parse_equity_listing_csv("Ticker,Name\nAAA,AAA Limited\n", {"AAA"}, "official-source")
+
+
+
+def test_prelisting_bars_are_excluded_from_coverage_and_readiness():
+    dates = pd.bdate_range("2024-01-01", periods=65)
+    history = pd.DataFrame([{
+        "date": day, "symbol": "NEWCO", "open": 10.0, "high": 11.0,
+        "low": 9.0, "close": 10.5, "volume": 1000,
+    } for day in dates])
+    listing = pd.DataFrame({"symbol": ["NEWCO"], "listing_date": ["2024-02-01"]})
+    summary, detail = audit_history(pd.DataFrame({"symbol": ["NEWCO"]}), history, listing)
+    row = detail.iloc[0]
+    assert summary["pre_listing_rows_excluded"] > 0
+    assert row["observed_sessions"] == int((dates >= pd.Timestamp("2024-02-01")).sum())
+    assert not row["training_ready_50_sessions"]
+
+
+def test_coverage_records_frozen_snapshot_hash():
+    from src.listing_master import load_listing_master_snapshot
+    snapshot, metadata = load_listing_master_snapshot(
+        frame=pd.DataFrame({"symbol": ["AAA"], "listing_date": ["2024-01-01"]}))
+    dates = pd.bdate_range("2024-01-01", periods=60)
+    history = pd.DataFrame([{"date": d, "symbol": "AAA", "open": 10, "high": 11,
+        "low": 9, "close": 10.5, "volume": 100} for d in dates])
+    summary, _ = audit_history(pd.DataFrame({"symbol": ["AAA"]}), history, snapshot, metadata)
+    assert summary["listing_master_snapshot_sha256"] == metadata["snapshot_sha256"]

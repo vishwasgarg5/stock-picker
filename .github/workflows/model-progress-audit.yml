@@ -31,6 +31,9 @@ concurrency:
 
 jobs:
   evidence-inventory:
+    # Pushes from code/test work must stay read-only with respect to live data.
+    # Scheduled and explicitly manual runs may perform the source refreshes below.
+    if: github.event_name != 'push'
     name: Repository and evidence inventory
     runs-on: ubuntu-latest
     timeout-minutes: 20

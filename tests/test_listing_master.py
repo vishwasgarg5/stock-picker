@@ -35,7 +35,7 @@ def test_identical_duplicate_listing_rows_are_deduplicated():
 
 def test_snapshot_hash_is_stable_for_file_bytes(tmp_path):
     path = tmp_path / "listing.csv"
-    path.write_text("symbol,listing_date\\nABC,2021-10-11\\n", encoding="utf-8")
+    path.write_text("symbol,listing_date" + chr(10) + "ABC,2021-10-11" + chr(10), encoding="utf-8")
     frame, metadata = load_listing_master_snapshot(path)
     assert metadata["snapshot_sha256"]
     assert frame.attrs["listing_master_snapshot"] == metadata

@@ -118,7 +118,7 @@
   ],
   "missing_candidate_session_count": 35,
   "duplicate_candidate_vintage_keys": 0,
-  "history_rows": 969477,
+  "history_rows": 969480,
   "matched_candidate_rows": 340,
   "candidate_rows_without_actual_close": 20,
   "minimum_sessions_required": 12,

@@ -4,7 +4,7 @@
   "phase32_selection_funnel": {
     "status": "OBSERVED",
     "stages": 13,
-    "final_selected_rows": 3
+    "final_selected_rows": 2
   },
   "phase33_chronological_prediction_replay": {
     "status": "SCORED",
@@ -64,32 +64,32 @@
     },
     {
       "model": "V2",
-      "executed_trades": 3,
-      "gross_pnl": 751.8499755859375,
-      "net_pnl": 694.4951802062988,
-      "recorded_costs": 57.354795379638674,
+      "executed_trades": 2,
+      "gross_pnl": 976.99951171875,
+      "net_pnl": 936.7033915710449,
+      "recorded_costs": 40.29612014770508,
       "pnl_reconciliation_delta": 0.0,
-      "pnl_reconciliation_rows": 3,
+      "pnl_reconciliation_rows": 2,
       "pnl_reconciliation_incomplete_rows": 0,
       "pnl_reconciliation_status": "RECONCILED",
-      "net_pnl_with_50pct_extra_cost_stress": 665.8177825164794,
-      "net_pnl_with_100pct_extra_cost_stress": 637.1403848266601,
-      "max_trade_sequence_drawdown_pct": -0.2604738901158976,
-      "win_rate_pct": 33.33333333333333,
-      "expectancy_per_trade": 231.4983934020996,
+      "net_pnl_with_50pct_extra_cost_stress": 916.5553314971924,
+      "net_pnl_with_100pct_extra_cost_stress": 896.4072714233398,
+      "max_trade_sequence_drawdown_pct": -0.020562739280804987,
+      "win_rate_pct": 50.0,
+      "expectancy_per_trade": 468.35169578552245,
       "status": "SMALL_SAMPLE",
       "costs_note": "Uses recorded costs and net profit_loss; stress cases subtract only additional assumed costs",
-      "mean_trade_return_pct": 1.1720117106693904
+      "mean_trade_return_pct": 2.46329007489175
     }
   ],
   "phase36_promotion_gate": {
     "matched_sessions": 48,
     "minimum_matched_sessions": 20,
-    "v2_executed_trades": 3,
+    "v2_executed_trades": 2,
     "minimum_v2_executed_trades": 50,
     "holdout_comparison_available": true,
     "holdout_v1_net_pnl": 611.9945231018064,
-    "holdout_v2_net_pnl": -242.2082113647461,
+    "holdout_v2_net_pnl": 0.0,
     "status": "NOT_ELIGIBLE_INSUFFICIENT_OR_UNFAVORABLE_EVIDENCE",
     "production_champion": "V1",
     "v2_promoted": false,
@@ -100,7 +100,7 @@
       "check": "ohlcv_available",
       "status": "PASS",
       "affected_rows": 0,
-      "detail": "969477 OHLCV rows read"
+      "detail": "969480 OHLCV rows read"
     },
     {
       "check": "ohlcv_valid_dates",
@@ -130,7 +130,7 @@
       "check": "ohlcv_freshness",
       "status": "PASS",
       "affected_rows": 0,
-      "detail": "latest date=2026-12-18 00:00:00; calendar age days=0; weekends/holidays not adjusted"
+      "detail": "latest date=2026-12-21 00:00:00; calendar age days=0; weekends/holidays not adjusted"
     }
   ],
   "phase38_news_checks": [

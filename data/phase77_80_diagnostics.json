@@ -1,5 +1,5 @@
 {
-  "as_of_utc": "2026-12-18T17:24:58.128061+00:00",
+  "as_of_utc": "2026-12-21T20:52:16.557469+00:00",
   "phases": [
     77,
     78,
@@ -8,40 +8,40 @@
   ],
   "phase77_delivery": {
     "status": "RECEIPT_AUDIT_INCOMPLETE",
-    "rows": 244,
-    "confirmed": 171,
+    "rows": 248,
+    "confirmed": 175,
     "legacy_unverified": 73,
     "missing_status": 0,
     "duplicates": 6,
-    "confirmed_receipt_pct": 70.08,
+    "confirmed_receipt_pct": 70.56,
     "per_file": {
       "telegram_sent.csv": {
-        "rows": 92,
-        "confirmed": 65,
+        "rows": 93,
+        "confirmed": 66,
         "legacy_unverified": 27,
         "missing_status": 0,
         "duplicate_keys": 6,
         "rows_missing_message_key": 0
       },
       "telegram_evening_sent.csv": {
-        "rows": 53,
-        "confirmed": 35,
+        "rows": 54,
+        "confirmed": 36,
         "legacy_unverified": 18,
         "missing_status": 0,
         "duplicate_keys": 0,
         "rows_missing_message_key": 0
       },
       "telegram_paper_sent.csv": {
-        "rows": 54,
-        "confirmed": 35,
+        "rows": 55,
+        "confirmed": 36,
         "legacy_unverified": 19,
         "missing_status": 0,
         "duplicate_keys": 0,
         "rows_missing_message_key": 0
       },
       "telegram_paper_v2_sent.csv": {
-        "rows": 45,
-        "confirmed": 36,
+        "rows": 46,
+        "confirmed": 37,
         "legacy_unverified": 9,
         "missing_status": 0,
         "duplicate_keys": 0,
@@ -54,12 +54,12 @@
   "phase78_v2_funnel": {
     "status": "BUY_ACTIVITY_PRESENT",
     "rows": 480,
-    "buy_rows": 3,
-    "skip_rows": 477,
+    "buy_rows": 2,
+    "skip_rows": 478,
     "skip_reason_counts": {
-      "phase4_ineligible": 281,
+      "phase4_ineligible": 283,
       "confidence_percentile": 192,
-      "phase2_not_selected": 4
+      "phase2_not_selected": 3
     },
     "missing_skip_reason_rows": 0,
     "funnel_rows": 13,
@@ -67,7 +67,7 @@
     "largest_recorded_drop_stage": "phase4_eligibility_gate",
     "production_filters_changed": false,
     "thresholds_deployed": false,
-    "largest_recorded_drop_rows": 281
+    "largest_recorded_drop_rows": 283
   },
   "phase79_forecast_evidence": {
     "status": "MODEL_BEATS_BASELINE",
@@ -89,7 +89,7 @@
   "phase80_storage_migration_plan": {
     "status": "PLAN_REQUIRED",
     "source_path": "data/ohlcv.csv",
-    "source_bytes": 90512796,
+    "source_bytes": 90513113,
     "source_mib": 86.32,
     "steps": [
       "Create a checksum and row/date/symbol baseline before any change.",

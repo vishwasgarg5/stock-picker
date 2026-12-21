@@ -2,7 +2,7 @@
   "phase93_receipt_forensics": {
     "groups_with_multiple_message_ids": 4,
     "groups_with_timestamp_intervals": 4,
-    "hashed_rows": 244,
+    "hashed_rows": 248,
     "note": "Receipt logs lack full message bodies; same hash with multiple API message IDs warrants manual review but does not prove an unintended resend.",
     "repeated_hash_groups": 4,
     "resends_performed": false,
@@ -80,14 +80,14 @@
     "signals_changed": false,
     "stages_with_rejections": 7,
     "status": "DIAGNOSTIC_ONLY",
-    "total_rejected_rows_stage_sum": 808
+    "total_rejected_rows_stage_sum": 811
   },
   "phase96_storage_preflight": {
     "backup_restore_tested": false,
     "error_type": null,
     "estimated_size_reduction_pct": 78.79,
     "first_100_rows_parity": true,
-    "gzip_size_bytes": 19199071,
+    "gzip_size_bytes": 19199121,
     "migration_executed": false,
     "next_required_steps": [
       "full-file parity validation",
@@ -98,9 +98,9 @@
     ],
     "production_reader_switched": false,
     "rollback_tested": false,
-    "source_sha256_after": "c971f49dd6a4d412574fc12a69c5acd96fd18fa92565680dcd9043c224e61adf",
-    "source_sha256_before": "c971f49dd6a4d412574fc12a69c5acd96fd18fa92565680dcd9043c224e61adf",
-    "source_size_bytes": 90512796,
+    "source_sha256_after": "177bfda4bf9a304e53554499a7d72e54fd28708ef5afb327753f9be12e7e7e02",
+    "source_sha256_before": "177bfda4bf9a304e53554499a7d72e54fd28708ef5afb327753f9be12e7e7e02",
+    "source_size_bytes": 90513113,
     "source_unchanged": true,
     "status": "PREFLIGHT_PASSED_NO_MIGRATION"
   },

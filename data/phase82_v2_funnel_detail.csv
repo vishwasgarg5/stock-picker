@@ -4,11 +4,11 @@ phase2_join,530,530,,"Rows with a matching Phase-2 record; unmatched rows are mi
 actual_data_join_and_validation,530,480,50.0,Matched OHLC actuals; valid dates/prices/confidence; target date not beyond available history,50,9.433962264150944
 confidence_percentile_gate,480,288,192.0,Required percentile >= 0.50,192,40.0
 phase2_metadata_coverage,288,288,0.0,Only matched Phase-2 records can be classified as selected or explicitly rejected,0,0.0
-phase2_selected_gate,288,284,4.0,Phase 2 selected flag equals 1 among matched records,4,1.3888888888888888
-phase4_reject:minimum_expected_return,227,0,227.0,227 candidates rejected for minimum_expected_return; diagnostic only,227,100.0
+phase2_selected_gate,288,285,3.0,Phase 2 selected flag equals 1 among matched records,3,1.0416666666666665
+phase4_reject:minimum_expected_return,229,0,229.0,229 candidates rejected for minimum_expected_return; diagnostic only,229,100.0
 phase4_reject:phase4_confidence_floor,46,0,46.0,46 candidates rejected for phase4_confidence_floor; diagnostic only,46,100.0
 phase4_reject:symbol_cooldown,8,0,8.0,8 candidates rejected for symbol_cooldown; diagnostic only,8,100.0
-phase4_eligibility_gate,284,3,281.0,phase4_eligible flag true,281,98.94366197183099
-atr_sanity_gate,3,3,0.0,ATR percent <= 8.00; missing ATR is currently allowed,0,0.0
-daily_trade_cap,3,3,0.0,Maximum 5 selected rows per target date,0,0.0
-whole_share_sizing_gate,3,3,0.0,BUY rows must afford at least one whole share at the recorded reference price,0,0.0
+phase4_eligibility_gate,285,2,283.0,phase4_eligible flag true,283,99.29824561403508
+atr_sanity_gate,2,2,0.0,ATR percent <= 8.00; missing ATR is currently allowed,0,0.0
+daily_trade_cap,2,2,0.0,Maximum 5 selected rows per target date,0,0.0
+whole_share_sizing_gate,2,2,0.0,BUY rows must afford at least one whole share at the recorded reference price,0,0.0

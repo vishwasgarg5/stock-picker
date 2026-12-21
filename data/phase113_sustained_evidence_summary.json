@@ -19,12 +19,12 @@
     "minimum_session_count_met": true
   },
   "v2": {
-    "executed_rows": 3,
+    "executed_rows": 2,
     "invalid_session_date_rows": 0,
     "valid": true,
-    "distinct_sessions": 3,
+    "distinct_sessions": 2,
     "first_session": "2026-10-05",
-    "last_session": "2026-12-09",
+    "last_session": "2026-10-06",
     "minimum_trade_count_met": false,
     "minimum_session_count_met": false
   },

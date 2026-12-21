@@ -1,5 +1,5 @@
 {
-  "as_of_utc": "2026-12-18T17:24:57.810544+00:00",
+  "as_of_utc": "2026-12-21T20:52:16.229638+00:00",
   "phases": [
     73,
     74,
@@ -9,12 +9,12 @@
   "phase73_v2_zero_buy": {
     "status": "BUY_ACTIVITY_PRESENT",
     "rows": 480,
-    "buy_rows": 3,
-    "skip_rows": 477,
+    "buy_rows": 2,
+    "skip_rows": 478,
     "skip_reason_counts": {
-      "phase4_ineligible": 281,
+      "phase4_ineligible": 283,
       "confidence_percentile": 192,
-      "phase2_not_selected": 4
+      "phase2_not_selected": 3
     },
     "missing_skip_reasons": 0,
     "production_filters_changed": false,
@@ -37,13 +37,13 @@
   "phase76_storage_audit": {
     "status": "ABOVE_GITHUB_RECOMMENDED_SIZE",
     "path": "data/ohlcv.csv",
-    "bytes": 90512796,
+    "bytes": 90513113,
     "size_mb": 86.32,
-    "rows": 969477,
+    "rows": 969480,
     "duplicate_symbol_date_keys": 0,
     "date_span": {
       "first": "2018-01-01",
-      "last": "2026-12-18"
+      "last": "2026-12-21"
     },
     "recommended_action": "Plan and test a staged compressed/partitioned storage migration with rollback; do not replace the source file in this diagnostic.",
     "storage_changed": false,

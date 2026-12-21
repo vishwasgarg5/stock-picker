@@ -2,5 +2,5 @@ section,status,target_date,rows_for_target_date,top10_rows,top10_complete,invali
 prediction_report,PASS,2026-12-21,10.0,10.0,True,0.0,0.0,0.0,True,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 forecast_baseline,PASS,,,,,,,,,340.0,17.0,2.3123814742904183,2.316950256273917,-0.004568781983498749,True,55.294117647058826,5.0,100.0,3.0249298243533684,3.040369008500205,-0.015439184146836649,True,59.0,True,False,,,,,,,,,,,,,,,,,,,,
 paper_ledger,PASS,,,,,,,,,,,,,,,,,,,,,,,,,520.0,139.0,0.0,0.0,False,True,,,,,,,,,,,,,,
-telegram_receipts,REVIEW,,,,,,,,,,,,,,,,,,,,,,,,,244.0,,,,,,244.0,171.0,6.0,False,"Repeated non-empty (target_date, message_hash) keys within the same log file; blank legacy keys are excluded.",,,,,,,,,
-v2_evidence,PASS,,,,,,,,,,,,,,,,,,,,,,,,,480.0,,,,,,,,,,,48.0,3.0,477.0,0.0,False,False,V1,SHADOW_ONLY,False
+telegram_receipts,REVIEW,,,,,,,,,,,,,,,,,,,,,,,,,248.0,,,,,,248.0,175.0,6.0,False,"Repeated non-empty (target_date, message_hash) keys within the same log file; blank legacy keys are excluded.",,,,,,,,,
+v2_evidence,PASS,,,,,,,,,,,,,,,,,,,,,,,,,480.0,,,,,,,,,,,48.0,2.0,478.0,0.0,False,False,V1,SHADOW_ONLY,False

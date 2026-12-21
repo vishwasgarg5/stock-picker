@@ -1,5 +1,5 @@
 {
-  "as_of_utc": "2026-12-18T17:24:56.863884+00:00",
+  "as_of_utc": "2026-12-21T20:52:15.074675+00:00",
   "status": "DIAGNOSTICS_RECORDED",
   "blocking_or_review_sections": [],
   "sections": {
@@ -177,38 +177,38 @@
     },
     "telegram_receipts": {
       "status": "REVIEW",
-      "rows": 244,
-      "rows_with_usable_message_keys": 244,
-      "api_confirmed_rows": 171,
+      "rows": 248,
+      "rows_with_usable_message_keys": 248,
+      "api_confirmed_rows": 175,
       "duplicate_message_keys": 6,
       "by_file": {
         "telegram_sent.csv": {
-          "rows": 92,
-          "confirmed": 65,
+          "rows": 93,
+          "confirmed": 66,
           "legacy_unverified": 27,
           "duplicate_message_keys": 6,
           "rows_missing_message_key": 0,
           "rows_in_duplicate_key_groups": 10
         },
         "telegram_evening_sent.csv": {
-          "rows": 53,
-          "confirmed": 35,
+          "rows": 54,
+          "confirmed": 36,
           "legacy_unverified": 18,
           "duplicate_message_keys": 0,
           "rows_missing_message_key": 0,
           "rows_in_duplicate_key_groups": 0
         },
         "telegram_paper_sent.csv": {
-          "rows": 54,
-          "confirmed": 35,
+          "rows": 55,
+          "confirmed": 36,
           "legacy_unverified": 19,
           "duplicate_message_keys": 0,
           "rows_missing_message_key": 0,
           "rows_in_duplicate_key_groups": 0
         },
         "telegram_paper_v2_sent.csv": {
-          "rows": 45,
-          "confirmed": 36,
+          "rows": 46,
+          "confirmed": 37,
           "legacy_unverified": 9,
           "duplicate_message_keys": 0,
           "rows_missing_message_key": 0,
@@ -222,8 +222,8 @@
       "status": "PASS",
       "rows": 480,
       "unique_sessions": 48,
-      "buy_rows": 3,
-      "skip_rows": 477,
+      "buy_rows": 2,
+      "skip_rows": 478,
       "skip_rows_without_reason": 0,
       "existing_promotion_safe": false,
       "promotion_ready": false,

@@ -2,15 +2,15 @@
   "phase": 50,
   "candidate_rows": 480,
   "signal_counts": {
-    "SKIP": 477,
-    "BUY": 3
+    "SKIP": 478,
+    "BUY": 2
   },
   "reason_counts": [
     {
       "source": "no_trade_reason",
       "reason": "phase4_ineligible",
-      "rows": 281,
-      "pct_of_candidate_rows": 58.54166666666667
+      "rows": 283,
+      "pct_of_candidate_rows": 58.958333333333336
     },
     {
       "source": "no_trade_reason",
@@ -21,14 +21,14 @@
     {
       "source": "no_trade_reason",
       "reason": "phase2_not_selected",
-      "rows": 4,
-      "pct_of_candidate_rows": 0.8333333333333334
+      "rows": 3,
+      "pct_of_candidate_rows": 0.625
     },
     {
       "source": "phase4_reject_reason",
       "reason": "minimum_expected_return",
-      "rows": 227,
-      "pct_of_candidate_rows": 47.291666666666664
+      "rows": 229,
+      "pct_of_candidate_rows": 47.708333333333336
     },
     {
       "source": "phase4_reject_reason",

@@ -4,22 +4,22 @@
     29,
     30
   ],
-  "evaluation_rows": 520,
-  "candidate_rows": 360,
+  "evaluation_rows": 530,
+  "candidate_rows": 380,
   "quality_checks": 16,
   "quality_warnings_or_blocks": 0,
   "datasets_needing_review": 0,
-  "accuracy_metric_rows": 212,
+  "accuracy_metric_rows": 216,
   "inputs": {
     "evaluations.csv": {
       "exists": true,
-      "sha256": "d8ae7a6a1346c9a239c80d03ac8160629a178e3fe435b3c4e298a9f242b01b1d",
-      "bytes": 253682
+      "sha256": "0f88a1dc74f70eb4228153332542c62ac0b3d7d111bb697b5bd5100b6661cdf2",
+      "bytes": 258659
     },
     "prediction_candidates_history.csv": {
       "exists": true,
-      "sha256": "5a3928b6c5ad008366a32eebf85a5f2cd082d08b612874063c4b024576929147",
-      "bytes": 295134
+      "sha256": "e6c1b20399e92e25fa739d4848be6af3c965a5496af76ef667caf1e546818101",
+      "bytes": 312249
     }
   },
   "production_model_changed": false,

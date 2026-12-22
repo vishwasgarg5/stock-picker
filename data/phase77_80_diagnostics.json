@@ -1,5 +1,5 @@
 {
-  "as_of_utc": "2026-12-21T20:52:16.557469+00:00",
+  "as_of_utc": "2026-12-22T18:27:45.895074+00:00",
   "phases": [
     77,
     78,
@@ -8,16 +8,16 @@
   ],
   "phase77_delivery": {
     "status": "RECEIPT_AUDIT_INCOMPLETE",
-    "rows": 248,
-    "confirmed": 175,
+    "rows": 250,
+    "confirmed": 177,
     "legacy_unverified": 73,
     "missing_status": 0,
     "duplicates": 6,
-    "confirmed_receipt_pct": 70.56,
+    "confirmed_receipt_pct": 70.8,
     "per_file": {
       "telegram_sent.csv": {
-        "rows": 93,
-        "confirmed": 66,
+        "rows": 94,
+        "confirmed": 67,
         "legacy_unverified": 27,
         "missing_status": 0,
         "duplicate_keys": 6,
@@ -40,8 +40,8 @@
         "rows_missing_message_key": 0
       },
       "telegram_paper_v2_sent.csv": {
-        "rows": 46,
-        "confirmed": 37,
+        "rows": 47,
+        "confirmed": 38,
         "legacy_unverified": 9,
         "missing_status": 0,
         "duplicate_keys": 0,
@@ -53,13 +53,13 @@
   },
   "phase78_v2_funnel": {
     "status": "BUY_ACTIVITY_PRESENT",
-    "rows": 480,
-    "buy_rows": 2,
-    "skip_rows": 478,
+    "rows": 490,
+    "buy_rows": 3,
+    "skip_rows": 487,
     "skip_reason_counts": {
-      "phase4_ineligible": 283,
-      "confidence_percentile": 192,
-      "phase2_not_selected": 3
+      "phase4_ineligible": 289,
+      "confidence_percentile": 196,
+      "phase2_not_selected": 2
     },
     "missing_skip_reason_rows": 0,
     "funnel_rows": 13,
@@ -67,20 +67,20 @@
     "largest_recorded_drop_stage": "phase4_eligibility_gate",
     "production_filters_changed": false,
     "thresholds_deployed": false,
-    "largest_recorded_drop_rows": 283
+    "largest_recorded_drop_rows": 289
   },
   "phase79_forecast_evidence": {
     "status": "MODEL_BEATS_BASELINE",
-    "scored_rows": 340,
-    "target_dates": 17,
-    "model_mape_pct": 2.312381474290418,
-    "baseline_mape_pct": 2.316950256273917,
-    "delta_pct_points": -0.004568781983499193,
+    "scored_rows": 360,
+    "target_dates": 18,
+    "model_mape_pct": 2.339044046435474,
+    "baseline_mape_pct": 2.341290900141016,
+    "delta_pct_points": -0.0022468537055417848,
     "beats_baseline": true,
     "recent_sessions": 5,
-    "recent_model_mape_pct": 3.0249298243533684,
-    "recent_baseline_mape_pct": 3.0403690085002046,
-    "recent_delta_pct_points": -0.015439184146836205,
+    "recent_model_mape_pct": 3.279238885169691,
+    "recent_baseline_mape_pct": 3.2864356715205596,
+    "recent_delta_pct_points": -0.0071967863508684005,
     "recent_beats_baseline": true,
     "same_scored_rows": true,
     "model_changed": false,
@@ -89,8 +89,8 @@
   "phase80_storage_migration_plan": {
     "status": "PLAN_REQUIRED",
     "source_path": "data/ohlcv.csv",
-    "source_bytes": 90513113,
-    "source_mib": 86.32,
+    "source_bytes": 90604080,
+    "source_mib": 86.41,
     "steps": [
       "Create a checksum and row/date/symbol baseline before any change.",
       "Prototype compressed or partitioned output beside the original file.",

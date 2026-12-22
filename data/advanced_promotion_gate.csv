@@ -1,2 +1,2 @@
 as_of,promotion_eligible,decision,checks
-2026-12-21T20:52:00.532744+00:00,False,KEEP_V1,"{""ci_low"": false, ""confidence_evidence"": false, ""governance_safe"": true, ""minimum_sessions"": true, ""minimum_trades"": false, ""no_drawdown_breach"": true, ""return_lift"": false, ""session_win_rate"": false}"
+2026-12-22T18:27:28.398247+00:00,False,KEEP_V1,"{""ci_low"": false, ""confidence_evidence"": false, ""governance_safe"": true, ""minimum_sessions"": true, ""minimum_trades"": false, ""no_drawdown_breach"": true, ""return_lift"": false, ""session_win_rate"": false}"

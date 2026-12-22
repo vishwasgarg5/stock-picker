@@ -1,11 +1,11 @@
 {
-  "as_of_utc": "2026-12-21T20:52:15.074675+00:00",
+  "as_of_utc": "2026-12-22T18:27:44.256531+00:00",
   "status": "DIAGNOSTICS_RECORDED",
   "blocking_or_review_sections": [],
   "sections": {
     "prediction_report": {
       "status": "PASS",
-      "target_date": "2026-12-21",
+      "target_date": "2026-12-23",
       "rows_for_target_date": 10,
       "top10_rows": 10,
       "top10_complete": true,
@@ -14,34 +14,34 @@
       "duplicate_symbol_rows": 0,
       "top10_symbols": [
         "BLS",
-        "RUBICON",
-        "INOXINDIA",
-        "GROWW",
-        "BOSCHLTD",
-        "BSE",
-        "LUPIN",
-        "ASTERDM",
-        "ACE",
-        "SUNPHARMA"
+        "ACUTAAS",
+        "ENGINERSIN",
+        "STARHEALTH",
+        "POLYMED",
+        "LTTS",
+        "LAURUSLABS",
+        "PRIVISCL",
+        "FORCEMOT",
+        "BELRISE"
       ],
       "ranked_candidates_are_not_buy_approval": true
     },
     "forecast_baseline": {
       "status": "PASS",
-      "scored_rows": 340,
-      "unique_dates": 17,
-      "model_close_mape_pct": 2.3123814742904183,
-      "baseline_close_mape_pct": 2.316950256273917,
-      "error_delta_pct_points": -0.004568781983498749,
+      "scored_rows": 360,
+      "unique_dates": 18,
+      "model_close_mape_pct": 2.339044046435474,
+      "baseline_close_mape_pct": 2.3412909001410163,
+      "error_delta_pct_points": -0.002246853705542229,
       "beats_baseline": true,
-      "directional_accuracy_pct": 55.294117647058826,
+      "directional_accuracy_pct": 53.888888888888886,
       "recent_5_sessions": 5,
       "recent_5_sessions_scored_rows": 100,
-      "recent_5_sessions_model_close_mape_pct": 3.0249298243533684,
-      "recent_5_sessions_baseline_close_mape_pct": 3.040369008500205,
-      "recent_5_sessions_error_delta_pct_points": -0.015439184146836649,
+      "recent_5_sessions_model_close_mape_pct": 3.279238885169692,
+      "recent_5_sessions_baseline_close_mape_pct": 3.286435671520559,
+      "recent_5_sessions_error_delta_pct_points": -0.007196786350867068,
       "recent_5_sessions_beats_baseline": true,
-      "recent_5_sessions_directional_accuracy_pct": 59.0,
+      "recent_5_sessions_directional_accuracy_pct": 54.0,
       "per_date_comparison": [
         {
           "target_date": "2026-09-24",
@@ -161,6 +161,13 @@
           "model_close_mape_pct": 1.5717323280019058,
           "baseline_close_mape_pct": 1.5637775287069895,
           "error_delta_pct_points": 0.00795479929491627
+        },
+        {
+          "target_date": "2026-12-21",
+          "scored_rows": 20,
+          "model_close_mape_pct": 2.792307772901422,
+          "baseline_close_mape_pct": 2.7550818458817026,
+          "error_delta_pct_points": 0.037225927019719496
         }
       ],
       "same_scored_rows_for_comparison": true,
@@ -168,8 +175,8 @@
     },
     "paper_ledger": {
       "status": "PASS",
-      "rows": 520,
-      "executed_rows": 139,
+      "rows": 530,
+      "executed_rows": 143,
       "incomplete_executed_rows": 0,
       "net_pnl_reconciliation_mismatch_rows": 0,
       "unknown_values_imputed": false,
@@ -177,14 +184,14 @@
     },
     "telegram_receipts": {
       "status": "REVIEW",
-      "rows": 248,
-      "rows_with_usable_message_keys": 248,
-      "api_confirmed_rows": 175,
+      "rows": 250,
+      "rows_with_usable_message_keys": 250,
+      "api_confirmed_rows": 177,
       "duplicate_message_keys": 6,
       "by_file": {
         "telegram_sent.csv": {
-          "rows": 93,
-          "confirmed": 66,
+          "rows": 94,
+          "confirmed": 67,
           "legacy_unverified": 27,
           "duplicate_message_keys": 6,
           "rows_missing_message_key": 0,
@@ -207,8 +214,8 @@
           "rows_in_duplicate_key_groups": 0
         },
         "telegram_paper_v2_sent.csv": {
-          "rows": 46,
-          "confirmed": 37,
+          "rows": 47,
+          "confirmed": 38,
           "legacy_unverified": 9,
           "duplicate_message_keys": 0,
           "rows_missing_message_key": 0,
@@ -220,10 +227,10 @@
     },
     "v2_evidence": {
       "status": "PASS",
-      "rows": 480,
-      "unique_sessions": 48,
-      "buy_rows": 2,
-      "skip_rows": 478,
+      "rows": 490,
+      "unique_sessions": 49,
+      "buy_rows": 3,
+      "skip_rows": 487,
       "skip_rows_without_reason": 0,
       "existing_promotion_safe": false,
       "promotion_ready": false,

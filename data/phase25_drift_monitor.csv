@@ -1,3 +1,3 @@
 window,sessions,direction_accuracy_pct,close_mape_pct,baseline_mape_pct,mape_lift_pct,drift_status,recommended_action
-recent_5,5,56.00000000000001,1.8624971753843051,1.8730706663735504,0.5645003778590226,DEGRADATION_ALERT,Freeze challenger changes; inspect data/regime and review rollback; V1 stays champion
-prior_5,5,70.0,2.089852597266053,2.097305704837483,0.35536581787953736,MONITOR,Review and consider rollback if sustained degradation; no automatic model change
+recent_5,5,52.0,2.120560590287556,2.108424305877073,-0.5756092062045631,MONITOR,Review and consider rollback if sustained degradation; no automatic model change
+prior_5,5,62.0,1.8193364233305986,1.8133043770232953,-0.3326549245530151,MONITOR,Review and consider rollback if sustained degradation; no automatic model change

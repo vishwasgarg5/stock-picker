@@ -18,7 +18,24 @@ HEADERS={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome
 COLS=["symbol","company_name","isin","listing_date","listing_date_source","verified_at_utc"]
 
 def parse_date(value):
-    raw=str(value or "").strip()
+    """Parse NSE dates without reinterpreting already-normalised ISO values."""
+    if value is None or value is pd.NaT:
+        raise ValueError("Invalid NSE listing date: empty")
+    if isinstance(value, (pd.Timestamp, datetime)):
+        if pd.isna(value):
+            raise ValueError("Invalid NSE listing date: empty")
+        return pd.Timestamp(value).normalize()
+    raw=str(value).strip()
+    if not raw or raw.lower() in {"nat", "nan", "none"}:
+        raise ValueError(f"Invalid NSE listing date: {raw}")
+    # Timestamp strings can be produced when a normalised DataFrame is passed
+    # through this function again. Parse ISO year-first values explicitly;
+    # never send them through the day-first fallback.
+    try:
+        if len(raw) >= 10 and raw[4:5] == "-" and raw[7:8] == "-":
+            return pd.Timestamp(datetime.fromisoformat(raw).date())
+    except ValueError:
+        pass
     for fmt in ("%d-%b-%Y","%d-%b-%y","%Y-%m-%d","%d/%m/%Y","%d-%m-%Y","%Y%m%d","%d%m%Y"):
         try: return pd.Timestamp(datetime.strptime(raw,fmt).date())
         except ValueError: pass

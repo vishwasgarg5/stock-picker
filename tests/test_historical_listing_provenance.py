@@ -135,3 +135,5 @@ def test_coverage_and_provenance_report_same_frozen_snapshot_hash(tmp_path):
     coverage, _ = audit_history(pd.DataFrame({"symbol": ["CAMS"]}), history, listing, metadata)
     provenance = audit_historical_listing_provenance(tmp_path, history_frame=history, listing_frame=listing)
     assert coverage["listing_master_snapshot_sha256"] == provenance["listing_master_snapshot_sha256"]
+    assert coverage["ohlcv_input_sha256"] == provenance["ohlcv_input_sha256"]
+    assert len(coverage["ohlcv_input_sha256"]) == 64

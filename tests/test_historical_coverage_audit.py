@@ -210,3 +210,25 @@ def test_coverage_records_frozen_snapshot_hash():
         "low": 9, "close": 10.5, "volume": 100} for d in dates])
     summary, _ = audit_history(pd.DataFrame({"symbol": ["AAA"]}), history, snapshot, metadata)
     assert summary["listing_master_snapshot_sha256"] == metadata["snapshot_sha256"]
+
+def test_coverage_keeps_frozen_listing_date_after_snapshot_is_normalised_twice():
+    from src.listing_master import normalise_listing_master_frame
+
+    universe = pd.DataFrame({"symbol": ["ABSLAMC"]})
+    history = pd.DataFrame([
+        {"date": "2021-10-08", "symbol": "ABSLAMC", "open": 10, "high": 11,
+         "low": 9, "close": 10.5, "volume": 100},
+        {"date": "2021-10-11", "symbol": "ABSLAMC", "open": 10, "high": 11,
+         "low": 9, "close": 10.5, "volume": 100},
+        {"date": "2021-10-12", "symbol": "ABSLAMC", "open": 10, "high": 11,
+         "low": 9, "close": 10.5, "volume": 100},
+    ])
+    frozen_snapshot = normalise_listing_master_frame(pd.DataFrame({
+        "symbol": ["ABSLAMC"], "listing_date": ["2021-10-11"],
+    }))
+
+    summary, detail = audit_history(universe, history, frozen_snapshot)
+
+    assert summary["pre_listing_rows_excluded"] == 1
+    assert detail.iloc[0]["first_date"] == "2021-10-11"
+    assert detail.iloc[0]["listing_date"] == "2021-10-11"

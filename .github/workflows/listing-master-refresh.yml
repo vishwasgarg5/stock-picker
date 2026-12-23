@@ -6,6 +6,12 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/listing-master-refresh.yml"
+      - "src/listing_master.py"
+      - "src/historical_coverage_audit.py"
+      - "src/historical_listing_provenance.py"
+      - "tests/test_listing_master.py"
+      - "tests/test_historical_coverage_audit.py"
+      - "tests/test_historical_listing_provenance.py"
 
 permissions:
   contents: write

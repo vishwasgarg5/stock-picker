@@ -1,11 +1,11 @@
 {
   "status": "SCORED",
-  "skipped_rows_with_actuals": 487,
+  "skipped_rows_with_actuals": 497,
   "rejection_reasons": 3,
   "confidence_field_used": "confidence_v3",
-  "high_confidence_skips": 98,
-  "high_confidence_mean_close_return_pct": 0.11489723762139831,
-  "high_confidence_positive_rate_pct": 50.0,
+  "high_confidence_skips": 100,
+  "high_confidence_mean_close_return_pct": -0.8248717740455325,
+  "high_confidence_positive_rate_pct": 49.0,
   "counterfactuals_are_not_executable_pnl": true,
   "selection_gates_changed": false,
   "production_model_changed": false

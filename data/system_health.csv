@@ -1,2 +1,2 @@
 status,universe_symbols,fresh_symbols,coverage_pct,prediction_count,latest_prediction_date,prediction_integrity,latest_data_date,model_performance,warnings,failures
-PASS,500,498,99.6,10,2026-12-23,PASS,2026-12-22,recent close MAPE 2.12% vs baseline 2.11%,,
+PASS,500,498,99.6,10,2026-12-24,PASS,2026-12-23,recent close MAPE 1.96% vs baseline 1.93%,,

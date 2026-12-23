@@ -3,57 +3,60 @@
   "market_regime": "NEUTRAL",
   "risk_multiplier": 0.8,
   "news_sentiment": "BEARISH",
-  "news_score": -0.5599999999999999,
-  "market_reason": "US / global markets: Why Stock Market is Down Today? Factors Behind the Fall of Equity Benchmarks in Today\u2019s Trade - Kotak Neo",
-  "market_reason_url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFByWE04WVJrYm56SnV5ZjhHRjU5ZnE1SmNmVXpnenQ4V0FPODFLR3ZyNEJOVXdFdVVPVUs0V3pVT3ROdVhkRFNlRUVNeFVvYjEzZVhkbVBnTm1XNGRpRDhUNFhJejRoQWllQmVDWTFtQjA2WlMzLS1xTDA5ZHg5UQ?oc=5",
-  "news_headline": "US / global markets: Why Stock Market is Down Today? Factors Behind the Fall of Equity Benchmarks in Today\u2019s Trade - Kotak Neo",
+  "news_score": -0.205,
+  "market_reason": "General market: Stock Market Update 23 December 2026: Sensex Fell Over 150 Points; Nifty 50 Drops Close to 25,400 in Early Trading - Kotak Neo",
+  "market_reason_url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxONU42bXhQU0ZvYVZwQXFjYWZRcUxkYXVEM2F4Z2tyT0FhcG5SSXdGcFotcU9nQkhEM0RyOXRRejZhT1Y3WEpJS2VMYWJLelZCVkJLR05CZm42ZWxxT3BXajEtaGpsMnFYaDREYWNGZlhROXhKenEySk9XblZmYmZFNHpXd19kNUYwQmVUeHVYRktpSUptbGdWWGNFQlhMQzJkOWJ2SjJRR01RaW5veFhMUW5fNEZWa2JjSHJzck1Ockw1NDA3dUpCV2FvbHRxRG45T0lOZHZHSTdoczNKc0ZHS3cxbFNiQk9V?oc=5",
+  "news_headline": "General market: Stock Market Update 23 December 2026: Sensex Fell Over 150 Points; Nifty 50 Drops Close to 25,400 in Early Trading - Kotak Neo",
   "news_reasons": [
     {
-      "event": "US / global markets",
-      "impact": -0.7,
-      "headline": "Why Stock Market is Down Today? Factors Behind the Fall of Equity Benchmarks in Today\u2019s Trade - Kotak Neo",
-      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFByWE04WVJrYm56SnV5ZjhHRjU5ZnE1SmNmVXpnenQ4V0FPODFLR3ZyNEJOVXdFdVVPVUs0V3pVT3ROdVhkRFNlRUVNeFVvYjEzZVhkbVBnTm1XNGRpRDhUNFhJejRoQWllQmVDWTFtQjA2WlMzLS1xTDA5ZHg5UQ?oc=5"
+      "event": "General market",
+      "impact": -1.0,
+      "headline": "Stock Market Update 23 December 2026: Sensex Fell Over 150 Points; Nifty 50 Drops Close to 25,400 in Early Trading - Kotak Neo",
+      "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxONU42bXhQU0ZvYVZwQXFjYWZRcUxkYXVEM2F4Z2tyT0FhcG5SSXdGcFotcU9nQkhEM0RyOXRRejZhT1Y3WEpJS2VMYWJLelZCVkJLR05CZm42ZWxxT3BXajEtaGpsMnFYaDREYWNGZlhROXhKenEySk9XblZmYmZFNHpXd19kNUYwQmVUeHVYRktpSUptbGdWWGNFQlhMQzJkOWJ2SjJRR01RaW5veFhMUW5fNEZWa2JjSHJzck1Ockw1NDA3dUpCV2FvbHRxRG45T0lOZHZHSTdoczNKc0ZHS3cxbFNiQk9V?oc=5"
     },
     {
-      "event": "US / global markets",
-      "impact": -0.7,
-      "headline": "Why is market down today? Sensex crashes 1100 points, Nifty 50 nears 25,300 | 3 reasons for big fall in share bazaar - Livemint",
-      "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxQN1c2TE52eUdpMU10eXRRVTZpeXdIWUwyeHVvZHc5bEFJSjA4U1ZsQWt3Um9lUmdCakNrc2pTOHdkOG85Y0p3NXJmUWkyOVZDU3hLcmRKbFM5eFNEd2VNSDlLQWl0SjZMV29JTXRjdzNYQVVGTS1RSEZ6MkRiUU1WejFRNlpJQXdNTkxLN254dExxd29reHRiVktwY1RkU1ZUTllTZzBZOHh2Tk9KSjdHZTBYcGJlcG1laFlFZmQ3cTI4QTcxR2ZNR3cxUGVKTDBidkRWOUEtZ3N6MzhzcGE2bW9Dc3QwSnBTc0pETkFsaVFjY2M4VWl2dnp1Yy0tVXN3OThoby1KWjEyd1nSAZACQVVfeXFMTWw5ZUtCVVFuaGpoN0pxNEszS1VTQmVjVnJRZEQ0OFU1b2xlMUljblFPSFFDSFB3MTZhTGZYUTZjbm1ZdlRKYTBkUm4xdlVmTDRhVEJHWkxCNjZyZXh3ZEd0NUpaRkRYRWR4ejVjOWRpQzlFOFQwTGpOTllFX2p0OGNCMWR3Q1FTVzl0Z01MZEYwd2hKTWEwLWdqWWtIWFUtaDRKUHFLdmp1czNVd1BLcEtmRXFPTklqVEFYYTBUc2E2V0pGUkJWN1E4QVNSb2x0YUZwTjRES29HeWppWXY5ZzBxdWt5R01zMEstSW90ME5KMGdSaVRUUFQ2U3JSVnBOc0VJMWVlX0NMeXU4ckpqbFQ?oc=5"
+      "event": "General market",
+      "impact": -1.0,
+      "headline": "Indian Stock Market Today: Sensex Drops 308 Points - Equitypandit",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNbEVGQ1JUaU5qeWU2OWFINllZRmE0R2p5Y2FlVnIyeW02YzZya2dNX3ZsREpZSDJsZEpJeG9HblYtYllYdmRMMUxtOXowdlo4Wk1ZS3Raa0xOSUFPcXZDN1JvWDJ2RzBucFI2cVh6YTJsdl84TWlQeTVqWmhoRjFXZVJvT1NDQQ?oc=5"
     },
     {
-      "event": "US / global markets",
-      "impact": -0.7,
-      "headline": "Sensex tumbles 1,000 points: Why is stock market down today? - India Today",
-      "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPRnBQZ3dOXzk4RjFiU2EwUEFfblRfcFlabEZObnRVWlktelplX3Ffd3I5YzZyalc1bkdLbk45VHBOeDlJX2owZmc1bktLb05rM1ZHOEd6djFucS1GcFdqM2x0U1pYMFVlZGZRYXFzSDhuQXBObU9Hd3BRM1J2ZWpOZ1Q4YV9ZQ3h0cXdoQlUxaV83Zkx2TU1QUW04a3g4M2RWWWpFQ1NpcW1Odm5MRW1waThqaEN4bVBlZ2JtUmxDOEhPNXAyU1FtQloydV9rZ0V2emFfc0gyeVROVzlEdjVpbnEzYWJYYWpSSGdPRlNFSdIB9AFBVV95cUxOU3VQV19ISFRSRmJjWnAycUdnVDN4bTJMUk96cGNhaDVKQVVSTlRobU8tZkllWFgtWFlvSUswa0R2LTlDbnZvWWcyTE15Wm9rU3JXRWtiTWdfMGZLcUx5Y0VTSkFCZFhUYTN6RjNxdXZ3WjM4TmNHX1F5a29oS3Iwb0hodFl6R2g3TW5HTmpJVWNXdUc3WGpYLWhvQi1kU3V4NVp1R2tYVF9IZVc0ZndhSldxb29LckczcHB6OGJ1eHJsUWhpUDEyWDZLWllqS0hoNHE0RTdOVUJBY09OcWZldDFMS3FTa1MxbzVjd2lOV2VDMFRN?oc=5"
+      "event": "General market",
+      "impact": 1.0,
+      "headline": "Sensex Today Ends 134 Points Higher | Nifty Above 25,550 | Bosch Up 20% - Equitymaster",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPakhwUlZFMUJ5UzJJNjhyQU5TM2ktc0swM2dLZnJvTnJqTERyY0p4S2gzTWNmdExmR3hGMGV2V0lDekdqOE8xdHNvaWJrdjEtTGNSenhTZ0dLdXU4RnZpRlhFOS14ekRBYXJGNUVTb0JRVklYNWdwaEVXckpKVlNRRTlPQ21tWUJEQlZFMzNZcDJaS0VyYUxJc1VWYXZhTUphdWJMY2pXc3RuVlU5ZlpkZWJUejd2RTBuWkNwQ3RFZ2pLU0MzVjU0?oc=5"
     },
     {
-      "event": "RBI / rates",
-      "impact": -0.35,
-      "headline": "Google Trends: Market Crash, $90 oil & 6% repo rate lead India searches - Financial Express",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxORUNweFZKeXFxaFBaV3h4MDhfblNaNXNMT1Y4a0RwQ1g1MXlyNVhZRGNjbUlJV2FSUllQMWsxenQxZXpBR2t5TDVPQTl1RHFzdXpmUTluZmJlZzQ0bXZrRUZFLU5FTDFtN1dGM0dkUnBoVEN0eElmNjR6RXZkMXZOTXRYOEFVMmQxeXcxVW9Bb3NRcnZRbHh3YldyX3E2bENrbDZFY09zVjh6YWIxX0pKdHZYZW92RklIN3c?oc=5"
+      "event": "Currency",
+      "impact": -0.02,
+      "headline": "Rupee hits record low of 92.95 against US dollar on December 23; what is driving the Indian currency's fall? - IBTimes India",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxORzFhUjh1b29WbDhjV0RhbXdacnhhNkhkRU01eTlSLXlJaDFMTVRnbFJSWHpKejUtdnB6V015dHc4RnZ0dlpVdE9VaEpiSUlBTjFEckhNQ3ZzWU04U0VQeHVJSGxuVzFnRlRCb2t2ZWFLSGJ0b3VfUjlncGZJdjlnZXdpTl9GaFNyRjEwX3BKYWVzTE1FbkFVS1pfMjZvaTh3YW01V0Rsamc2ZnZNOFpBVnhBRDBONnYzV0psNldRX2JNeEU?oc=5"
     },
     {
-      "event": "Crude oil",
-      "impact": -0.35,
-      "headline": "Stock market cues to watch today: GIFT Nifty, FII, crude, and other data - ET Now",
-      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQcWl6ZUxXMnhWV1lJWFdWY3RETGNYV2pUdlhvZnE5V1YxdHNtOGNhSEZxNkZBZFN0TmtienhISVVQd0s3Vk1XbTQ1NHd5UmdIOHRIZjVmTVRGTGxNWkI0dW1SSmNFRmdteDZLbVIzdUQwMk8wQUNCWGEyYkJkU1pQQzRRTkpJMzVoUFNiOFVmN3ZMQ184YzFQalQxMm5EcEFDU1ozQU1BUi1tc21XSTIzUFJWUkFDSmlFSG04WlRqajlLcDA3VmRCUnUya21mWkNnTVlJaV9nSzRyNGZmaW54MEw0T3rSAeoBQVVfeXFMTlpkUHN5VGRYNDlFM3JZWEwyTm1JRkp0NlhOdDRVWG00eEY0LXdOSjJxRTI3MnlqRW9YN05yZ2dnVExuMnJ6c0lEYTlOcEFhczNCaHVaRWt2NUNMR0tYZ2g2ZFJkRWNjVl96RkxYbW1pY1ZGejdsSUoyVDR6dVJOWkNyYnRNV2ZjU3EwMUp0UlVoZE5wRnJWMmdZQWNfTVFpclFSZU9zTzJackgyLUdUeXV2V3hiUmRxclNtZk9WMGRDU0dYMS1oOVlacmJvQ3E0UW9fczVON1oxc1RZSEI4Mnp4Tk8taUZhcmZB?oc=5"
+      "event": "General market",
+      "impact": 0.0,
+      "headline": "SENSEX, NIFTY50 trade flat in noon deals; Network18, Lloyds Metals, Maruti Suzuki among buzzing stocks - Upstox",
+      "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQRHc1S0RGaF9xTk9GWk1NM2lLMlBWdnV3dDBBMjN3QjV2bXdxYWlnNUh1d1lMVTdxSGlWdXdUcU51QzRPaUdkZ0VRYWItZHlaQVlENDBCUEppVXc2NDFyZ3ZyRnIyVW9reXptVEd2MUxJVDVMdGtsMm9RTlpkbjUwakYwQUREUmcxUURTb3FlamttZW5iQWVuSVVWSUFLRzlwZXdIa1VYNy1HLU1TN1J6THFUQnFBcTZRb0YtRk9PdW92clRmbFQyX1lSRHUxMGVWUWxaUTJPTS04XzYweWdJVkVadC1WLWRwVFM1SDJ3?oc=5"
     }
   ],
-  "market_intelligence_score": 43.15202832303057,
+  "market_intelligence_score": 44.394083879903874,
   "risk_level": "NEUTRAL",
-  "market_confidence": 0.6116317450927249,
+  "market_confidence": 0.6004532450808652,
   "data_quality": "HIGH",
   "index_data_available": true,
-  "breadth_pct_above_sma20": 28.78787878787879,
+  "breadth_pct_above_sma20": 30.87121212121212,
   "sector_news_impacts": {
+    "information technology": 0.6,
+    "it": 0.6,
+    "pharma": 0.3,
     "bank": 0.8,
     "financial": 0.8,
     "real estate": 0.7,
     "auto": 0.4,
-    "airlines": 3.0,
-    "paints": 2.4000000000000004,
-    "chemicals": 1.7999999999999998,
-    "tyres": 1.7999999999999998,
-    "oil & gas": -2.4000000000000004
+    "airlines": 1.0,
+    "paints": 0.8,
+    "chemicals": 0.6,
+    "tyres": 0.6,
+    "oil & gas": -0.8
   }
 }

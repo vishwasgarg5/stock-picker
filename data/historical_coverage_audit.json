@@ -5,8 +5,8 @@
   "symbols_without_history": 0,
   "symbols_training_ready_50_sessions": 499,
   "history_start": "2018-01-01",
-  "history_end": "2026-12-22",
-  "total_valid_rows": 924122,
+  "history_end": "2026-12-23",
+  "total_valid_rows": 924622,
   "minimum_training_sessions": 50,
   "depth_bands": {
     "1y": 491,
@@ -14,7 +14,7 @@
     "5y": 405,
     "8y": 356
   },
-  "median_observed_sessions": 2222,
+  "median_observed_sessions": 2223,
   "median_history_years": 8.82,
   "missing_universe_symbols": [],
   "symbols_with_verified_listing_date": 497,
@@ -31,7 +31,7 @@
   "invalid_or_excluded_rows": 0,
   "pre_listing_rows_excluded": 3352,
   "listing_master_snapshot_sha256": "7144083a28d5300018f1d2015e8333e467f9f076f164c132f0889c3c437b1e48",
-  "ohlcv_input_sha256": "1908440af74433b01b1d967399b9c11731baf3a1869d983e21d9a2665abe50da",
+  "ohlcv_input_sha256": "d72b1b10bc80f1d69521737974a6956a110f46c0511f772477ef3e42586c3481",
   "calendar": "NSE exchange sessions",
   "note": "History is measured from verified NSE listing dates where available. Pre-listing dates are excluded; calendar sessions without OHLCV are review indicators, not proof of missing trades because a security may not trade every session.",
   "listing_master_snapshot": {

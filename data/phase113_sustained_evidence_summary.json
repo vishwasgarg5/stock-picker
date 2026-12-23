@@ -9,12 +9,12 @@
   "missing_facts_inferred": false,
   "status": "INSUFFICIENT_EVIDENCE",
   "v1": {
-    "executed_rows": 292,
+    "executed_rows": 297,
     "invalid_session_date_rows": 0,
     "valid": true,
-    "distinct_sessions": 53,
+    "distinct_sessions": 54,
     "first_session": "2026-09-18",
-    "last_session": "2026-12-21",
+    "last_session": "2026-12-23",
     "minimum_trade_count_met": true,
     "minimum_session_count_met": true
   },

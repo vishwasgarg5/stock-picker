@@ -66,12 +66,15 @@ jobs:
           coverage = json.loads(Path("data/historical_coverage_audit.json").read_text(encoding="utf-8"))
           if coverage.get("listing_master_snapshot_sha256") != result.get("listing_master_snapshot_sha256"):
               raise SystemExit("Coverage and provenance audits used different listing-master snapshots")
+          if coverage.get("ohlcv_input_sha256") != result.get("ohlcv_input_sha256"):
+              raise SystemExit("Coverage and provenance audits used different OHLCV inputs")
           refresh = coverage.get("listing_master_refresh", {})
           if refresh.get("status") == "SOURCE_UNAVAILABLE":
               raise SystemExit(f"NSE listing master refresh unavailable: {refresh}")
           print(json.dumps({
               "snapshot_sha256": result.get("listing_master_snapshot_sha256"),
               "snapshot_rows": result.get("listing_master_snapshot_rows"),
+              "ohlcv_sha256": result.get("ohlcv_input_sha256"),
               "coverage_status": coverage.get("status"),
               "listing_refresh_status": refresh.get("status"),
               "unresolved_symbols": refresh.get("symbols_unresolved", []),

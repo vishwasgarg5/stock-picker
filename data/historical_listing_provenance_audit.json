@@ -4,6 +4,7 @@
   "evidence": "data/historical_listing_provenance.csv + data/ohlcv.csv + data/nse_listing_master.csv",
   "listing_master_snapshot_sha256": "7144083a28d5300018f1d2015e8333e467f9f076f164c132f0889c3c437b1e48",
   "listing_master_snapshot_rows": 498,
+  "ohlcv_input_sha256": "1908440af74433b01b1d967399b9c11731baf3a1869d983e21d9a2665abe50da",
   "pre_listing_bars": 3352,
   "bars_inside_documented_event_windows": 394,
   "unresolved_symbols": [

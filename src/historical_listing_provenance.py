@@ -9,6 +9,7 @@ that distinction and never edits or deletes OHLCV rows.
 from __future__ import annotations
 
 from pathlib import Path
+import hashlib
 import pandas as pd
 
 REGISTRY = "data/historical_listing_provenance.csv"
@@ -61,6 +62,9 @@ def audit_historical_listing_provenance(root: Path, history_frame: pd.DataFrame 
                    .set_index("symbol")["listing_date"].to_dict())
 
     history_columns = set(history_frame.columns) if history_frame is not None else set(pd.read_csv(history_path, nrows=0).columns)
+    ohlcv_input_sha256 = (hashlib.sha256(history_path.read_bytes()).hexdigest()
+                          if history_frame is None else
+                          hashlib.sha256(history_frame.to_csv(index=False).encode("utf-8")).hexdigest())
     bars = history_frame[["date", "symbol"]].copy() if history_frame is not None else pd.read_csv(history_path, usecols=["date", "symbol"])
     bars["date"] = pd.to_datetime(bars["date"], errors="coerce")
     bars["symbol"] = bars["symbol"].astype(str).str.upper().str.strip()
@@ -134,6 +138,7 @@ def audit_historical_listing_provenance(root: Path, history_frame: pd.DataFrame 
     return {"status": status, "detail": detail, "evidence": evidence,
             "listing_master_snapshot_sha256": snapshot_metadata["snapshot_sha256"],
             "listing_master_snapshot_rows": snapshot_metadata["row_count"],
+            "ohlcv_input_sha256": ohlcv_input_sha256,
             "pre_listing_bars": total_pre_listing,
             "bars_inside_documented_event_windows": total_inside_event_windows,
             "unresolved_symbols": sorted(set(unresolved_symbols)),

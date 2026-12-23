@@ -6,6 +6,7 @@ minimum feature readiness. It never fills or fabricates historical observations.
 from __future__ import annotations
 
 import json
+import hashlib
 from pathlib import Path
 from typing import Any
 
@@ -80,6 +81,7 @@ def audit_history(
     history: pd.DataFrame,
     listing_master: pd.DataFrame | None = None,
     listing_snapshot_metadata: dict[str, Any] | None = None,
+    ohlcv_input_sha256: str | None = None,
 ) -> tuple[dict[str, Any], pd.DataFrame]:
     if "symbol" not in universe.columns:
         raise ValueError("Universe file must contain a symbol column")
@@ -149,6 +151,7 @@ def audit_history(
             "invalid_or_excluded_rows": int(len(relevant) - pre_listing_rows),
             "pre_listing_rows_excluded": pre_listing_rows,
             "listing_master_snapshot_sha256": snapshot_meta.get("snapshot_sha256"),
+            "ohlcv_input_sha256": ohlcv_input_sha256,
             "calendar": "NSE exchange sessions",
             "note": "No OHLCV observations found; no history was inferred or imputed.",
         }
@@ -226,6 +229,7 @@ def audit_history(
         "invalid_or_excluded_rows": int(len(relevant) - pre_listing_rows - len(valid)),
         "pre_listing_rows_excluded": pre_listing_rows,
         "listing_master_snapshot_sha256": snapshot_meta.get("snapshot_sha256"),
+        "ohlcv_input_sha256": ohlcv_input_sha256,
         "calendar": "NSE exchange sessions",
         "note": "History is measured from verified NSE listing dates where available. Pre-listing dates are excluded; calendar sessions without OHLCV are review indicators, not proof of missing trades because a security may not trade every session.",
     }
@@ -235,9 +239,11 @@ def audit_history(
 def run() -> dict[str, Any]:
     universe = pd.read_csv(UNIVERSE_FILE)
     try:
+        ohlcv_input_sha256 = hashlib.sha256(HISTORY_FILE.read_bytes()).hexdigest()
         history = pd.read_csv(HISTORY_FILE, parse_dates=["date"])
     except (FileNotFoundError, pd.errors.EmptyDataError):
         history = pd.DataFrame()
+        ohlcv_input_sha256 = None
     from .listing_master import refresh_listing_master
     symbols = universe["symbol"].dropna().astype(str).str.upper().str.strip().unique().tolist()
     listing_refresh = refresh_listing_master(symbols)
@@ -247,7 +253,7 @@ def run() -> dict[str, Any]:
     except (FileNotFoundError, pd.errors.EmptyDataError):
         listing_master = pd.DataFrame(columns=["symbol", "listing_date"])
         snapshot_metadata = {"snapshot_sha256": None, "source": str(LISTING_MASTER_FILE), "row_count": 0}
-    summary, detail = audit_history(universe, history, listing_master, snapshot_metadata)
+    summary, detail = audit_history(universe, history, listing_master, snapshot_metadata, ohlcv_input_sha256)
     summary["listing_master_snapshot"] = snapshot_metadata
     summary["listing_master_refresh"] = listing_refresh
     summary["listing_master_file"] = str(LISTING_MASTER_FILE.relative_to(ROOT))

@@ -39,3 +39,27 @@ def test_snapshot_hash_is_stable_for_file_bytes(tmp_path):
     frame, metadata = load_listing_master_snapshot(path)
     assert metadata["snapshot_sha256"]
     assert frame.attrs["listing_master_snapshot"] == metadata
+
+@pytest.mark.parametrize("raw_date", [
+    "2021-10-11",
+    "2021-10-11 00:00:00",
+    pd.Timestamp("2021-10-11"),
+])
+def test_listing_date_normalization_is_idempotent(raw_date):
+    frame = pd.DataFrame({"symbol": ["ABSLAMC"], "listing_date": [raw_date]})
+    first = normalise_listing_master_frame(frame)
+    second = normalise_listing_master_frame(first)
+
+    assert first.loc[0, "listing_date"] == pd.Timestamp("2021-10-11")
+    assert second.loc[0, "listing_date"] == pd.Timestamp("2021-10-11")
+
+
+def test_loading_an_already_normalised_snapshot_preserves_iso_calendar_date():
+    original = pd.DataFrame({
+        "symbol": ["ABSLAMC"],
+        "listing_date": ["2021-10-11"],
+    })
+    normalised = normalise_listing_master_frame(original)
+    snapshot, _ = load_listing_master_snapshot(frame=normalised)
+
+    assert snapshot.loc[0, "listing_date"] == pd.Timestamp("2021-10-11")

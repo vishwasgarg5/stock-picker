@@ -1,30 +1,30 @@
 {
   "status": "SCORED",
-  "scored_rows": 380,
-  "symbols": 147,
-  "target_dates": 19,
+  "scored_rows": 400,
+  "symbols": 149,
+  "target_dates": 20,
   "rejected_temporal_rows": 0,
   "model": {
-    "scored_rows": 380,
-    "close_mape_pct": 27.31996178329953,
-    "close_mae": 782.214864035962,
-    "directional_accuracy_pct": 51.84210526315789
+    "scored_rows": 400,
+    "close_mape_pct": 26.023884272333525,
+    "close_mae": 745.243349751551,
+    "directional_accuracy_pct": 52.0
   },
   "previous_close_baseline": {
-    "scored_rows": 380,
-    "close_mape_pct": 27.313716749583772,
-    "close_mae": 782.1371707313939,
+    "scored_rows": 400,
+    "close_mape_pct": 26.01878835292958,
+    "close_mae": 745.2694136810303,
     "directional_accuracy_pct": null
   },
   "five_session_momentum_baseline": {
-    "scored_rows": 380,
-    "close_mape_pct": 13.56910557289363,
-    "close_mae": 399.418045370615,
-    "directional_accuracy_pct": 42.368421052631575
+    "scored_rows": 400,
+    "close_mape_pct": 13.306280700523828,
+    "close_mae": 393.67390307224764,
+    "directional_accuracy_pct": 42.5
   },
   "model_beats_previous_close_baseline": false,
   "model_beats_five_session_momentum_baseline": false,
-  "momentum_baseline_scored_rows": 380,
+  "momentum_baseline_scored_rows": 400,
   "method": "Saved chronological predictions; historical momentum uses only closes dated on or before prediction_date. This is an evaluation baseline, not a deployed strategy.",
   "production_champion": "V1",
   "v2_mode": "SHADOW_ONLY",

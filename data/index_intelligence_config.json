@@ -1,62 +1,54 @@
 {
   "version": "index_intelligence_v3",
   "market_regime": "NEUTRAL",
-  "risk_multiplier": 0.8,
+  "risk_multiplier": 0.55,
   "news_sentiment": "BEARISH",
-  "news_score": -0.205,
-  "market_reason": "General market: Stock Market Update 23 December 2026: Sensex Fell Over 150 Points; Nifty 50 Drops Close to 25,400 in Early Trading - Kotak Neo",
-  "market_reason_url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxONU42bXhQU0ZvYVZwQXFjYWZRcUxkYXVEM2F4Z2tyT0FhcG5SSXdGcFotcU9nQkhEM0RyOXRRejZhT1Y3WEpJS2VMYWJLelZCVkJLR05CZm42ZWxxT3BXajEtaGpsMnFYaDREYWNGZlhROXhKenEySk9XblZmYmZFNHpXd19kNUYwQmVUeHVYRktpSUptbGdWWGNFQlhMQzJkOWJ2SjJRR01RaW5veFhMUW5fNEZWa2JjSHJzck1Ockw1NDA3dUpCV2FvbHRxRG45T0lOZHZHSTdoczNKc0ZHS3cxbFNiQk9V?oc=5",
-  "news_headline": "General market: Stock Market Update 23 December 2026: Sensex Fell Over 150 Points; Nifty 50 Drops Close to 25,400 in Early Trading - Kotak Neo",
+  "news_score": -0.48,
+  "market_reason": "General market: Stock Market Update 24 December 2026: Sensex Fell Over 100 Pts; Nifty 50 Close to 25,450 in Early Trading - Kotak Neo",
+  "market_reason_url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNN19VS2hXMnhtTDNDeXBqemk3MjE4VXRuRUNOaVdZSjNyYzFqamR1U21xaFZtaUhLRnI1ZWMzSUZoeHFVRFhfaWNtZUtGQVlKVWMzbUNtSGNHa1V5aGF2eWM5T0MwY3R1Y1dsUjdWRHAtd0traTFWTl9qOWlvV2tCTmhxQWNaOTdKLXZGVGlEMUVEQVo0LW10M3VTS0doUlFFX0RyR19yR0x4S1J3ZXlNSVIzbXhMN2M5RXlmMzlpTDhfQ1dUdGlRdEl3T3lyUng1UVNBMEtLaDFjdzZH?oc=5",
+  "news_headline": "General market: Stock Market Update 24 December 2026: Sensex Fell Over 100 Pts; Nifty 50 Close to 25,450 in Early Trading - Kotak Neo",
   "news_reasons": [
     {
       "event": "General market",
       "impact": -1.0,
-      "headline": "Stock Market Update 23 December 2026: Sensex Fell Over 150 Points; Nifty 50 Drops Close to 25,400 in Early Trading - Kotak Neo",
-      "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxONU42bXhQU0ZvYVZwQXFjYWZRcUxkYXVEM2F4Z2tyT0FhcG5SSXdGcFotcU9nQkhEM0RyOXRRejZhT1Y3WEpJS2VMYWJLelZCVkJLR05CZm42ZWxxT3BXajEtaGpsMnFYaDREYWNGZlhROXhKenEySk9XblZmYmZFNHpXd19kNUYwQmVUeHVYRktpSUptbGdWWGNFQlhMQzJkOWJ2SjJRR01RaW5veFhMUW5fNEZWa2JjSHJzck1Ockw1NDA3dUpCV2FvbHRxRG45T0lOZHZHSTdoczNKc0ZHS3cxbFNiQk9V?oc=5"
+      "headline": "Stock Market Update 24 December 2026: Sensex Fell Over 100 Pts; Nifty 50 Close to 25,450 in Early Trading - Kotak Neo",
+      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNN19VS2hXMnhtTDNDeXBqemk3MjE4VXRuRUNOaVdZSjNyYzFqamR1U21xaFZtaUhLRnI1ZWMzSUZoeHFVRFhfaWNtZUtGQVlKVWMzbUNtSGNHa1V5aGF2eWM5T0MwY3R1Y1dsUjdWRHAtd0traTFWTl9qOWlvV2tCTmhxQWNaOTdKLXZGVGlEMUVEQVo0LW10M3VTS0doUlFFX0RyR19yR0x4S1J3ZXlNSVIzbXhMN2M5RXlmMzlpTDhfQ1dUdGlRdEl3T3lyUng1UVNBMEtLaDFjdzZH?oc=5"
+    },
+    {
+      "event": "US / global markets",
+      "impact": -0.7,
+      "headline": "Why Stock Market is Down Today? Factors Behind the Fall of Equity Benchmarks in Today\u2019s Trade - Kotak Neo",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFByWE04WVJrYm56SnV5ZjhHRjU5ZnE1SmNmVXpnenQ4V0FPODFLR3ZyNEJOVXdFdVVPVUs0V3pVT3ROdVhkRFNlRUVNeFVvYjEzZVhkbVBnTm1XNGRpRDhUNFhJejRoQWllQmVDWTFtQjA2WlMzLS1xTDA5ZHg5UQ?oc=5"
+    },
+    {
+      "event": "US / global markets",
+      "impact": -0.7,
+      "headline": "Weak open for Indian stocks today? GIFT NIFTY futures signal gap-down opening on Dec 24; key things to track - Upstox",
+      "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPbnA0VUpqQlRzVnhlRkE2cmRNNU1vT0FTM1Z0Y3VWVEtwaTM2MjROLVRIVzBBdTA5Vm5KOU1mNkRXRkU3dENvdExpY2E1SHhBVEVmVFpnUjJSWFhWVjN0NXphSGJiU0hsWUItWWpMSEhrVllfN0ZoMmhGc1BKaDJCdWlHQzFibEMtZlVMaFNaUzhOOUs3RlU0S211NGsyM0dXd2h5S2NoM0I0c0VuOUViQW5vUWhZNkkteTVNdVdhOTF4cmpEbVdNcTlxWml2alVXa1JjaHRzZWJfUkNzZ2wyYkhCVmxLM0pPcHNMX0l3cDFucTRDeHczMg?oc=5"
+    },
+    {
+      "event": "US / global markets",
+      "impact": 0.35,
+      "headline": "Sensex down 800 points: Why no Santa rally on Dalal Street this Christmas - India Today",
+      "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNVngwZ0c2M1pVb0VGQ3NodkFYUzcteDlxLXU5NU05aVl4YnZVTXY3OTk5R21HcFVvRzBQWmRmWmNkeE1OYl95WDNVOFB5ZlZPYTBFczVWbVdDdThMOEprei1XeEN5czlYWWtzYmFzWm9OR0ZvY05MNzBQMnh6eVNwT3BGWVRDcTY2N085SklRR1lNX2M1cnJlVDN6ZGUtakdIcmQwMDQtQjNVZFZmMTRxWUtzYkdYQ28tUy1fdWZqS1FZZzNXU2xEamQ1U3lURU9wNFFQVVUyOWl6TWdxRXMyR0F6WElZazNkd0d2RWhrWHNjajQ0SXc?oc=5"
     },
     {
       "event": "General market",
-      "impact": -1.0,
-      "headline": "Indian Stock Market Today: Sensex Drops 308 Points - Equitypandit",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNbEVGQ1JUaU5qeWU2OWFINllZRmE0R2p5Y2FlVnIyeW02YzZya2dNX3ZsREpZSDJsZEpJeG9HblYtYllYdmRMMUxtOXowdlo4Wk1ZS3Raa0xOSUFPcXZDN1JvWDJ2RzBucFI2cVh6YTJsdl84TWlQeTVqWmhoRjFXZVJvT1NDQQ?oc=5"
-    },
-    {
-      "event": "General market",
-      "impact": 1.0,
-      "headline": "Sensex Today Ends 134 Points Higher | Nifty Above 25,550 | Bosch Up 20% - Equitymaster",
-      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPakhwUlZFMUJ5UzJJNjhyQU5TM2ktc0swM2dLZnJvTnJqTERyY0p4S2gzTWNmdExmR3hGMGV2V0lDekdqOE8xdHNvaWJrdjEtTGNSenhTZ0dLdXU4RnZpRlhFOS14ekRBYXJGNUVTb0JRVklYNWdwaEVXckpKVlNRRTlPQ21tWUJEQlZFMzNZcDJaS0VyYUxJc1VWYXZhTUphdWJMY2pXc3RuVlU5ZlpkZWJUejd2RTBuWkNwQ3RFZ2pLU0MzVjU0?oc=5"
-    },
-    {
-      "event": "Currency",
-      "impact": -0.02,
-      "headline": "Rupee hits record low of 92.95 against US dollar on December 23; what is driving the Indian currency's fall? - IBTimes India",
-      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxORzFhUjh1b29WbDhjV0RhbXdacnhhNkhkRU01eTlSLXlJaDFMTVRnbFJSWHpKejUtdnB6V015dHc4RnZ0dlpVdE9VaEpiSUlBTjFEckhNQ3ZzWU04U0VQeHVJSGxuVzFnRlRCb2t2ZWFLSGJ0b3VfUjlncGZJdjlnZXdpTl9GaFNyRjEwX3BKYWVzTE1FbkFVS1pfMjZvaTh3YW01V0Rsamc2ZnZNOFpBVnhBRDBONnYzV0psNldRX2JNeEU?oc=5"
-    },
-    {
-      "event": "General market",
-      "impact": 0.0,
-      "headline": "SENSEX, NIFTY50 trade flat in noon deals; Network18, Lloyds Metals, Maruti Suzuki among buzzing stocks - Upstox",
-      "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQRHc1S0RGaF9xTk9GWk1NM2lLMlBWdnV3dDBBMjN3QjV2bXdxYWlnNUh1d1lMVTdxSGlWdXdUcU51QzRPaUdkZ0VRYWItZHlaQVlENDBCUEppVXc2NDFyZ3ZyRnIyVW9reXptVEd2MUxJVDVMdGtsMm9RTlpkbjUwakYwQUREUmcxUURTb3FlamttZW5iQWVuSVVWSUFLRzlwZXdIa1VYNy1HLU1TN1J6THFUQnFBcTZRb0YtRk9PdW92clRmbFQyX1lSRHUxMGVWUWxaUTJPTS04XzYweWdJVkVadC1WLWRwVFM1SDJ3?oc=5"
+      "impact": -0.35,
+      "headline": "Why did market fall today? Sensex tumbles 786 pts, Nifty closes below 25,300. 5 factors that weighed on D- - The Economic Times",
+      "url": "https://news.google.com/rss/articles/CBMinAJBVV95cUxPUXl6d084LUp6dUdYMjJzN2xiZXFZM2VWUWRhelg1cGRWdGdJZVNUeW45T0FjOXV2QlA0WFJCS0l2UFRFempMMFZjSXUtSy1TMjUzZk9lcnpRenRoclYwc0lOUXNBZ2h5NWR4WDdZNFhzbmhZbmw0Q1E1M0RwQUdPVFFtRmZSS1pxUm0xOFBQSFg5SDhFdnRfbnA5Uk8wNVQ4YW5HQkd4NjdjU0dJbEU2bC05Q0YzazU0bnpiaTRuMVRWTmd4R3czVlc4Y0c0c2FOaVRYdzVzRHdrWDNWWVZmRTRCZzM2VmNrczkzNUxwcEhhdEdpdktRYUtkQkhMZ2JqOExtMUpNTzdOUVZvOGFtREdaaFhaLUF2TEpZOdIBogJBVV95cUxOQVIyYVNhNHFzZHBjc0x4TXltTWxzVlZrQXFrbmd2bkE4TENvUUZrcUttOEVoNmZNd09lZlNDQ2V4UDNjSm1adU9RNEJVZFh0ZU9aYVNkdVB0cVBGNG80Ymc5RE9wdGpIb24yUUVUamhySmY2ek1kMVZ2bE5obUNfNHFYWUdQWGlHUi1YVXp6YUUwMGl1UVcwOVB1X1FhUVVSUk43MTJ3aEJPclVYWnNTMmJ1UmR4M183U3o1TmNpTlZYUDdhSUt4TmlteFBqS19SeHlPODgzcmVLSGphdk9acTVOM2JqSWtyRTduM2ljZ3A4bU0wSENPa2tON1FFYXppeGhPNXJpV3Fvd001bHA5NkdQSWVOZGJGQXE1dE8xWWJuUQ?oc=5"
     }
   ],
-  "market_intelligence_score": 44.394083879903874,
-  "risk_level": "NEUTRAL",
-  "market_confidence": 0.6004532450808652,
+  "market_intelligence_score": 25.80415827937543,
+  "risk_level": "RISK_OFF",
+  "market_confidence": 0.7677625754856212,
   "data_quality": "HIGH",
   "index_data_available": true,
-  "breadth_pct_above_sma20": 30.87121212121212,
+  "breadth_pct_above_sma20": 25.757575757575758,
   "sector_news_impacts": {
-    "information technology": 0.6,
-    "it": 0.6,
-    "pharma": 0.3,
     "bank": 0.8,
     "financial": 0.8,
     "real estate": 0.7,
-    "auto": 0.4,
-    "airlines": 1.0,
-    "paints": 0.8,
-    "chemicals": 0.6,
-    "tyres": 0.6,
-    "oil & gas": -0.8
+    "auto": 0.4
   }
 }

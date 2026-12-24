@@ -10,7 +10,7 @@
   "status": "SCORED",
   "source_record_type": "simulated_outcome_ledger",
   "source_path": "data/paper_trades.csv",
-  "rows": 540,
+  "rows": 550,
   "field_presence": {
     "symbol": true,
     "entry_price": true,
@@ -23,25 +23,25 @@
     "status": true
   },
   "field_non_null_counts": {
-    "symbol": 540,
-    "entry_price": 304,
-    "exit_price": 304,
-    "entry_date": 540,
-    "exit_date": 78,
-    "quantity": 460,
-    "pnl": 540,
-    "exit_reason": 148,
-    "status": 540
+    "symbol": 550,
+    "entry_price": 309,
+    "exit_price": 309,
+    "entry_date": 550,
+    "exit_date": 83,
+    "quantity": 470,
+    "pnl": 550,
+    "exit_reason": 153,
+    "status": 550
   },
   "field_completeness_pct": {
     "symbol": 100.0,
-    "entry_price": 56.2963,
-    "exit_price": 56.2963,
+    "entry_price": 56.1818,
+    "exit_price": 56.1818,
     "entry_date": 100.0,
-    "exit_date": 14.4444,
-    "quantity": 85.1852,
+    "exit_date": 15.0909,
+    "quantity": 85.4545,
     "pnl": 100.0,
-    "exit_reason": 27.4074,
+    "exit_reason": 27.8182,
     "status": 100.0
   },
   "missing_core_fields": [],
@@ -52,10 +52,10 @@
   "entry_after_exit_rows": 0,
   "duplicate_symbol_entry_date_rows": 0,
   "status_counts": {
-    "BUY": 297,
-    "SKIP": 243
+    "BUY": 302,
+    "SKIP": 248
   },
-  "closed_trade_rows_detected": 297,
+  "closed_trade_rows_detected": 302,
   "closed_rows_missing_exit_price": 0,
   "exit_date_recorded": true,
   "exit_date_semantics": "Not stored in this simulated same-session outcome ledger; target_date is the outcome session, not an inferred broker exit timestamp.",

@@ -9,14 +9,14 @@
   "phase48_ledger": {
     "v1": {
       "model": "V1",
-      "rows": 540,
-      "executed_trades": 288,
+      "rows": 550,
+      "executed_trades": 293,
       "incomplete_rows": 140,
       "reconciliation_mismatch_rows": 0,
       "invalid_non_finite_rows": 0,
       "gross_rows_reconstructed_from_prices": 140,
       "ledger_status": "INCOMPLETE_OR_MISMATCH",
-      "gross_pnl": -1139.666971170922,
+      "gross_pnl": -1530.9662265420156,
       "net_pnl": null,
       "recorded_costs": null,
       "missing_values_imputed": false,
@@ -24,80 +24,80 @@
     },
     "v2": {
       "model": "V2",
-      "rows": 500,
-      "executed_trades": 3,
+      "rows": 510,
+      "executed_trades": 2,
       "incomplete_rows": 0,
       "reconciliation_mismatch_rows": 0,
       "invalid_non_finite_rows": 0,
       "gross_rows_reconstructed_from_prices": 0,
       "ledger_status": "RECONCILED",
-      "gross_pnl": 751.8499755859375,
-      "net_pnl": 694.4951802062988,
-      "recorded_costs": 57.354795379638674,
+      "gross_pnl": 976.99951171875,
+      "net_pnl": 936.7033915710449,
+      "recorded_costs": 40.29612014770508,
       "missing_values_imputed": false,
       "derived_gross_values_are_flagged": true
     }
   },
   "phase49_forecast": {
     "status": "SCORED",
-    "scored_rows": 380,
-    "target_dates": 19,
-    "close_mape_pct": 27.31996178329953,
-    "baseline_close_mape_pct": 27.313716749583772,
+    "scored_rows": 400,
+    "target_dates": 20,
+    "close_mape_pct": 26.023884272333525,
+    "baseline_close_mape_pct": 26.01878835292958,
     "forecast_beats_baseline": false,
     "ohlc_mape_pct": {
-      "open": 25.756072708966478,
-      "high": 26.55536774886244,
-      "low": 26.876191523795974,
-      "close": 27.31996178329953
+      "open": 24.48761999756227,
+      "high": 25.294424155915674,
+      "low": 25.5736020260543,
+      "close": 26.023884272333525
     },
-    "directional_accuracy_pct": 51.84210526315789,
+    "directional_accuracy_pct": 52.0,
     "method": "saved chronological predictions versus saved base-close baseline; no refit or production model changes"
   },
   "phase50_rejection_reason_rows": 6,
   "phase50_rejection_summary": {
     "phase": 50,
-    "candidate_rows": 500,
+    "candidate_rows": 510,
     "signal_counts": {
-      "SKIP": 497,
-      "BUY": 3
+      "SKIP": 508,
+      "BUY": 2
     },
     "reason_counts": [
       {
         "source": "no_trade_reason",
         "reason": "phase4_ineligible",
-        "rows": 295,
-        "pct_of_candidate_rows": 59.0
+        "rows": 301,
+        "pct_of_candidate_rows": 59.01960784313726
       },
       {
         "source": "no_trade_reason",
         "reason": "confidence_percentile",
-        "rows": 200,
+        "rows": 204,
         "pct_of_candidate_rows": 40.0
       },
       {
         "source": "no_trade_reason",
         "reason": "phase2_not_selected",
-        "rows": 2,
-        "pct_of_candidate_rows": 0.4
+        "rows": 3,
+        "pct_of_candidate_rows": 0.5882352941176471
       },
       {
         "source": "phase4_reject_reason",
         "reason": "minimum_expected_return",
-        "rows": 236,
-        "pct_of_candidate_rows": 47.199999999999996
+        "rows": 242,
+        "pct_of_candidate_rows": 47.45098039215686
       },
       {
         "source": "phase4_reject_reason",
         "reason": "phase4_confidence_floor",
-        "rows": 48,
-        "pct_of_candidate_rows": 9.6
+        "rows": 49,
+        "pct_of_candidate_rows": 9.607843137254903
       },
       {
         "source": "phase4_reject_reason",
         "reason": "symbol_cooldown",
-        "rows": 11,
-        "pct_of_candidate_rows": 2.1999999999999997
+        "rows": 10,
+        "pct_of_candidate_rows": 1.9607843137254901
       }
     ],
     "interpretation": "Reasons are observed telemetry only. Do not weaken selection or risk gates based on counts alone.",
@@ -114,9 +114,9 @@
       "v2_net_pnl_exceeds_v1": false,
       "forecast_beats_baseline": false
     },
-    "matched_sessions": 50,
+    "matched_sessions": 51,
     "minimum_matched_sessions": 20,
-    "v2_executed_trades": 3,
+    "v2_executed_trades": 2,
     "minimum_v2_executed_trades": 50,
     "v1_ledger_status": "INCOMPLETE_OR_MISMATCH",
     "v2_ledger_status": "RECONCILED",

@@ -8,9 +8,9 @@
     "v2_net_pnl_exceeds_v1": false,
     "forecast_beats_baseline": false
   },
-  "matched_sessions": 50,
+  "matched_sessions": 51,
   "minimum_matched_sessions": 20,
-  "v2_executed_trades": 3,
+  "v2_executed_trades": 2,
   "minimum_v2_executed_trades": 50,
   "v1_ledger_status": "INCOMPLETE_OR_MISMATCH",
   "v2_ledger_status": "RECONCILED",

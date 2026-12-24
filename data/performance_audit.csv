@@ -1,52 +1,52 @@
 area,metric,value,as_of
-OHLC/model,evaluation_rows,540,2026-12-23
-OHLC/model,close_abs_pct_error,1.8713550924890798,2026-12-23
-OHLC/model,open_abs_pct_error,0.7205167433289317,2026-12-23
-OHLC/model,high_abs_pct_error,1.4423584048925095,2026-12-23
-OHLC/model,low_abs_pct_error,1.3838796167799017,2026-12-23
-OHLC/model,baseline_close_abs_pct_error,1.864718395202591,2026-12-23
-OHLC/model,direction_accuracy_pct,50.55555555555556,2026-12-23
-OHLC/model,recent_5_close_mape_pct,1.9571555124868547,2026-12-23
-OHLC/model,recent_5_baseline_close_mape_pct,1.9264927622153045,2026-12-23
-OHLC/model,recent_5_vs_baseline_improvement_pct,-1.591635892589105,2026-12-23
-OHLC/model,recent_10_close_mape_pct,1.9644242162607275,2026-12-23
-OHLC/model,recent_10_baseline_close_mape_pct,1.9410839187188624,2026-12-23
-OHLC/model,recent_10_vs_baseline_improvement_pct,-1.2024362943189981,2026-12-23
-OHLC/model,recent_20_close_mape_pct,1.8028563670267124,2026-12-23
-OHLC/model,recent_20_baseline_close_mape_pct,1.7995020471429455,2026-12-23
-OHLC/model,recent_20_vs_baseline_improvement_pct,-0.18640267117742138,2026-12-23
-V1,sessions,54,2026-12-23
-V1,net_pnl,-5532.017397718486,2026-12-23
-V1,max_drawdown_pct,,2026-12-23
-V2,sessions,50,2026-12-23
-V2,net_pnl,694.4951802062988,2026-12-23
-V2,max_drawdown_pct,-0.2604738901158976,2026-12-23
-V2,trades,3.0,2026-12-23
-Confidence,rows,490,2026-12-23
-Confidence,sessions,49,2026-12-23
-Confidence,top_confidence_mape_pct,1.6830504312987735,2026-12-23
-Confidence,bottom_confidence_mape_pct,2.2534127839595564,2026-12-23
-Confidence,top_bottom_mape_improvement_pct,25.311046281479673,2026-12-23
-Confidence,top_confidence_direction_pct,48.29931972789115,2026-12-23
-Confidence,bottom_confidence_direction_pct,54.08163265306123,2026-12-23
-Confidence,confidence_promotion_evidence,False,2026-12-23
-Ranking challenger,sessions,652,2026-12-23
-Ranking challenger,rows,323496,2026-12-23
-Ranking challenger,mean_top10_return_lift_pct,0.187885797467307,2026-12-23
-Ranking challenger,positive_rate_lift_pct,1.365030674846622,2026-12-23
-Ranking challenger,promotion_evidence,True,2026-12-23
-Ranking challenger,production_ready,False,2026-12-23
-Ranking challenger,status,diagnostic_hold,2026-12-23
-Ranking challenger,recent_5_lift_pct,-0.6849678236111247,2026-12-23
-Ranking challenger,recent_10_lift_pct,-0.5103555822465917,2026-12-23
-Ranking challenger,recent_20_lift_pct,0.012256397827388776,2026-12-23
-Ranking challenger,recent_5_positive_lift_pct,-8.0,2026-12-23
-Ranking challenger,recent_10_positive_lift_pct,-7.0,2026-12-23
-Ranking challenger,recent_20_positive_lift_pct,-3.5,2026-12-23
-Strategy A/B,common_sessions,50,2026-12-23
-Strategy A/B,v2_trades,3,2026-12-23
-Strategy A/B,pnl_lift,0.0,2026-12-23
-Strategy A/B,return_lift_pct,0.0,2026-12-23
-Strategy A/B,session_win_rate_pct,0.0,2026-12-23
-Strategy A/B,production_strategy,V1,2026-12-23
-Strategy A/B,status,collecting,2026-12-23
+OHLC/model,evaluation_rows,550,2026-12-24
+OHLC/model,close_abs_pct_error,1.8603023747414924,2026-12-24
+OHLC/model,open_abs_pct_error,0.7153528091959703,2026-12-24
+OHLC/model,high_abs_pct_error,1.4362661018068026,2026-12-24
+OHLC/model,low_abs_pct_error,1.3745405633946626,2026-12-24
+OHLC/model,baseline_close_abs_pct_error,1.8545908679409755,2026-12-24
+OHLC/model,direction_accuracy_pct,50.90909090909091,2026-12-24
+OHLC/model,recent_5_close_mape_pct,1.8505488724723331,2026-12-24
+OHLC/model,recent_5_baseline_close_mape_pct,1.8190283713351982,2026-12-24
+OHLC/model,recent_5_vs_baseline_improvement_pct,-1.73282075386203,2026-12-24
+OHLC/model,recent_10_close_mape_pct,1.9462623736497449,2026-12-24
+OHLC/model,recent_10_baseline_close_mape_pct,1.9266864716955414,2026-12-24
+OHLC/model,recent_10_vs_baseline_improvement_pct,-1.016039830132609,2026-12-24
+OHLC/model,recent_20_close_mape_pct,1.8021301165375698,2026-12-24
+OHLC/model,recent_20_baseline_close_mape_pct,1.8025807228272204,2026-12-24
+OHLC/model,recent_20_vs_baseline_improvement_pct,0.024997842479079768,2026-12-24
+V1,sessions,55,2026-12-24
+V1,net_pnl,-6015.368752576885,2026-12-24
+V1,max_drawdown_pct,,2026-12-24
+V2,sessions,51,2026-12-24
+V2,net_pnl,936.7033915710449,2026-12-24
+V2,max_drawdown_pct,-0.020562739280804987,2026-12-24
+V2,trades,2.0,2026-12-24
+Confidence,rows,500,2026-12-24
+Confidence,sessions,50,2026-12-24
+Confidence,top_confidence_mape_pct,65.08295243929832,2026-12-24
+Confidence,bottom_confidence_mape_pct,2.2406473858807265,2026-12-24
+Confidence,top_bottom_mape_improvement_pct,-2804.649470925846,2026-12-24
+Confidence,top_confidence_direction_pct,46.0,2026-12-24
+Confidence,bottom_confidence_direction_pct,54.0,2026-12-24
+Confidence,confidence_promotion_evidence,False,2026-12-24
+Ranking challenger,sessions,653,2026-12-24
+Ranking challenger,rows,323995,2026-12-24
+Ranking challenger,mean_top10_return_lift_pct,0.22744237824115227,2026-12-24
+Ranking challenger,positive_rate_lift_pct,2.0061255742725876,2026-12-24
+Ranking challenger,promotion_evidence,True,2026-12-24
+Ranking challenger,production_ready,False,2026-12-24
+Ranking challenger,status,diagnostic_hold,2026-12-24
+Ranking challenger,recent_5_lift_pct,-0.3640785550638822,2026-12-24
+Ranking challenger,recent_10_lift_pct,0.013742231264531179,2026-12-24
+Ranking challenger,recent_20_lift_pct,0.11217965849738584,2026-12-24
+Ranking challenger,recent_5_positive_lift_pct,-6.0,2026-12-24
+Ranking challenger,recent_10_positive_lift_pct,0.0,2026-12-24
+Ranking challenger,recent_20_positive_lift_pct,-2.5,2026-12-24
+Strategy A/B,common_sessions,51,2026-12-24
+Strategy A/B,v2_trades,2,2026-12-24
+Strategy A/B,pnl_lift,0.0,2026-12-24
+Strategy A/B,return_lift_pct,0.0,2026-12-24
+Strategy A/B,session_win_rate_pct,0.0,2026-12-24
+Strategy A/B,production_strategy,V1,2026-12-24
+Strategy A/B,status,collecting,2026-12-24

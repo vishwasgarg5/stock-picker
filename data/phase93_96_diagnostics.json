@@ -2,7 +2,7 @@
   "phase93_receipt_forensics": {
     "groups_with_multiple_message_ids": 4,
     "groups_with_timestamp_intervals": 4,
-    "hashed_rows": 254,
+    "hashed_rows": 258,
     "note": "Receipt logs lack full message bodies; same hash with multiple API message IDs warrants manual review but does not prove an unintended resend.",
     "repeated_hash_groups": 4,
     "resends_performed": false,
@@ -12,15 +12,15 @@
     "chronological_source": "phase33_chronological_prediction_scores.csv",
     "periods_scored": 2,
     "ranking_or_threshold_changed": false,
-    "rows_scored": 380,
+    "rows_scored": 400,
     "status": "SEGMENTED_DIAGNOSTIC_ONLY",
-    "symbols_better_than_baseline": 82,
-    "symbols_scored": 147,
+    "symbols_better_than_baseline": 84,
+    "symbols_scored": 149,
     "symbols_worse_than_baseline": 65,
     "worst_symbols": [
       {
-        "delta_pct_points": 0.5059,
-        "rows": 1,
+        "delta_pct_points": 0.3609,
+        "rows": 2,
         "symbol": "BELRISE"
       },
       {
@@ -34,19 +34,9 @@
         "symbol": "TATACONSUM"
       },
       {
-        "delta_pct_points": 0.2372,
-        "rows": 4,
-        "symbol": "BLS"
-      },
-      {
         "delta_pct_points": 0.1784,
         "rows": 2,
         "symbol": "BEML"
-      },
-      {
-        "delta_pct_points": 0.1683,
-        "rows": 1,
-        "symbol": "BSE"
       },
       {
         "delta_pct_points": 0.1557,
@@ -59,20 +49,30 @@
         "symbol": "CENTRALBK"
       },
       {
+        "delta_pct_points": 0.147,
+        "rows": 5,
+        "symbol": "BLS"
+      },
+      {
         "delta_pct_points": 0.1458,
         "rows": 1,
         "symbol": "AIIL"
       },
       {
-        "delta_pct_points": 0.1378,
-        "rows": 2,
-        "symbol": "POLYMED"
+        "delta_pct_points": 0.1324,
+        "rows": 4,
+        "symbol": "BBOX"
+      },
+      {
+        "delta_pct_points": 0.1018,
+        "rows": 1,
+        "symbol": "POLICYBZR"
       }
     ]
   },
   "phase95_v2_earliest_rejection": {
     "earliest_blocking_stage": "actual_data_join_and_validation",
-    "earliest_stage_input_rows": 550,
+    "earliest_stage_input_rows": 560,
     "earliest_stage_rejected_rows": 50,
     "funnel_stages": 13,
     "note": "The earliest stage with rejections is a funnel bottleneck candidate; later-stage counts are not additive unique candidates.",
@@ -80,14 +80,14 @@
     "signals_changed": false,
     "stages_with_rejections": 7,
     "status": "DIAGNOSTIC_ONLY",
-    "total_rejected_rows_stage_sum": 842
+    "total_rejected_rows_stage_sum": 859
   },
   "phase96_storage_preflight": {
     "backup_restore_tested": false,
     "error_type": null,
     "estimated_size_reduction_pct": 78.79,
     "first_100_rows_parity": true,
-    "gzip_size_bytes": 19230580,
+    "gzip_size_bytes": 19239545,
     "migration_executed": false,
     "next_required_steps": [
       "full-file parity validation",
@@ -98,9 +98,9 @@
     ],
     "production_reader_switched": false,
     "rollback_tested": false,
-    "source_sha256_after": "d72b1b10bc80f1d69521737974a6956a110f46c0511f772477ef3e42586c3481",
-    "source_sha256_before": "d72b1b10bc80f1d69521737974a6956a110f46c0511f772477ef3e42586c3481",
-    "source_size_bytes": 90650102,
+    "source_sha256_after": "5748b74eba1776393fddf5baa64f33c7a01d3cb3598a584924d180959295b33d",
+    "source_sha256_before": "5748b74eba1776393fddf5baa64f33c7a01d3cb3598a584924d180959295b33d",
+    "source_size_bytes": 90695818,
     "source_unchanged": true,
     "status": "PREFLIGHT_PASSED_NO_MIGRATION"
   },

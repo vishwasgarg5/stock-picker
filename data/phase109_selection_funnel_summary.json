@@ -8,36 +8,36 @@
   "automatic_promotion": false,
   "missing_facts_inferred": false,
   "status": "SCORED",
-  "v2_rows": 500,
-  "buy_rows": 3,
-  "skip_rows": 497,
+  "v2_rows": 510,
+  "buy_rows": 2,
+  "skip_rows": 508,
   "skip_rows_without_reason": 0,
   "skip_reason_counts": {
-    "phase4_ineligible": 295,
-    "confidence_percentile": 200,
-    "phase2_not_selected": 2
+    "phase4_ineligible": 301,
+    "confidence_percentile": 204,
+    "phase2_not_selected": 3
   },
   "phase4_reject_reason_counts": {
-    "minimum_expected_return": 236,
-    "phase4_confidence_floor": 48,
-    "symbol_cooldown": 11
+    "minimum_expected_return": 242,
+    "phase4_confidence_floor": 49,
+    "symbol_cooldown": 10
   },
   "zero_buy_bottleneck": "BUY_ROWS_PRESENT",
   "confidence_column_diagnostics": {
     "confidence_pct": {
-      "non_null_rows": 500,
+      "non_null_rows": 510,
       "min": 0.1,
       "median": 0.55,
       "max": 1.0
     },
     "confidence_v3": {
-      "non_null_rows": 500,
-      "min": 16.76056338028169,
-      "median": 49.56548339812632,
-      "max": 87.11549295774648
+      "non_null_rows": 510,
+      "min": 16.73972602739726,
+      "median": 49.33026454439577,
+      "max": 87.11780821917807
     },
     "confidence_score": {
-      "non_null_rows": 500,
+      "non_null_rows": 510,
       "min": 0.0,
       "median": 35.0,
       "max": 95.0
@@ -46,16 +46,16 @@
   "gate_overlap_diagnostics": {
     "source": "persisted_selection_funnel",
     "shadow_confidence_percentile_threshold": 0.5,
-    "confidence_gate_input_rows": 500,
-    "confidence_gate_output_rows": 300,
-    "confidence_gate_rejected_rows": 200,
-    "phase2_gate_input_rows": 300,
-    "phase2_gate_output_rows": 298,
-    "phase2_gate_rejected_rows": 2,
-    "phase4_eligibility_input_rows": 298,
-    "phase4_eligibility_output_rows": 3,
-    "phase4_eligibility_rejected_rows": 295,
-    "confidence_pct_non_null_rows": 500,
+    "confidence_gate_input_rows": 510,
+    "confidence_gate_output_rows": 306,
+    "confidence_gate_rejected_rows": 204,
+    "phase2_gate_input_rows": 306,
+    "phase2_gate_output_rows": 303,
+    "phase2_gate_rejected_rows": 3,
+    "phase4_eligibility_input_rows": 303,
+    "phase4_eligibility_output_rows": 2,
+    "phase4_eligibility_rejected_rows": 301,
+    "confidence_pct_non_null_rows": 510,
     "confidence_pct_missing_rows": 0,
     "phase2_flag_persisted_in_decision_ledger": false,
     "phase2_flag_missing_or_invalid_rows": null,
@@ -72,104 +72,104 @@
   "funnel_stages": [
     {
       "stage": "predictions_loaded",
-      "input_rows": 550,
-      "output_rows": 550,
+      "input_rows": 560,
+      "output_rows": 560,
       "rejected_rows": 0,
       "detail": "Raw prediction rows loaded",
       "unclassified_rows": 0
     },
     {
       "stage": "phase2_join",
-      "input_rows": 550,
-      "output_rows": 550,
+      "input_rows": 560,
+      "output_rows": 560,
       "rejected_rows": 0,
       "detail": "Rows with a matching Phase-2 record; unmatched rows are missing metadata, not explicit rejections",
       "unclassified_rows": 0
     },
     {
       "stage": "actual_data_join_and_validation",
-      "input_rows": 550,
-      "output_rows": 500,
+      "input_rows": 560,
+      "output_rows": 510,
       "rejected_rows": 50,
       "detail": "Matched OHLC actuals; valid dates/prices/confidence; target date not beyond available history",
       "unclassified_rows": 0
     },
     {
       "stage": "confidence_percentile_gate",
-      "input_rows": 500,
-      "output_rows": 300,
-      "rejected_rows": 200,
+      "input_rows": 510,
+      "output_rows": 306,
+      "rejected_rows": 204,
       "detail": "Required percentile >= 0.50",
       "unclassified_rows": 0
     },
     {
       "stage": "phase2_metadata_coverage",
-      "input_rows": 300,
-      "output_rows": 300,
+      "input_rows": 306,
+      "output_rows": 306,
       "rejected_rows": 0,
       "detail": "Only matched Phase-2 records can be classified as selected or explicitly rejected",
       "unclassified_rows": 0
     },
     {
       "stage": "phase2_selected_gate",
-      "input_rows": 300,
-      "output_rows": 298,
-      "rejected_rows": 2,
+      "input_rows": 306,
+      "output_rows": 303,
+      "rejected_rows": 3,
       "detail": "Phase 2 selected flag equals 1 among matched records",
       "unclassified_rows": 0
     },
     {
       "stage": "phase4_reject:minimum_expected_return",
-      "input_rows": 236,
+      "input_rows": 242,
       "output_rows": 0,
-      "rejected_rows": 236,
-      "detail": "236 candidates rejected for minimum_expected_return; diagnostic only",
+      "rejected_rows": 242,
+      "detail": "242 candidates rejected for minimum_expected_return; diagnostic only",
       "unclassified_rows": 0
     },
     {
       "stage": "phase4_reject:phase4_confidence_floor",
-      "input_rows": 48,
+      "input_rows": 49,
       "output_rows": 0,
-      "rejected_rows": 48,
-      "detail": "48 candidates rejected for phase4_confidence_floor; diagnostic only",
+      "rejected_rows": 49,
+      "detail": "49 candidates rejected for phase4_confidence_floor; diagnostic only",
       "unclassified_rows": 0
     },
     {
       "stage": "phase4_reject:symbol_cooldown",
-      "input_rows": 11,
+      "input_rows": 10,
       "output_rows": 0,
-      "rejected_rows": 11,
-      "detail": "11 candidates rejected for symbol_cooldown; diagnostic only",
+      "rejected_rows": 10,
+      "detail": "10 candidates rejected for symbol_cooldown; diagnostic only",
       "unclassified_rows": 0
     },
     {
       "stage": "phase4_eligibility_gate",
-      "input_rows": 298,
-      "output_rows": 3,
-      "rejected_rows": 295,
+      "input_rows": 303,
+      "output_rows": 2,
+      "rejected_rows": 301,
       "detail": "phase4_eligible flag true",
       "unclassified_rows": 0
     },
     {
       "stage": "atr_sanity_gate",
-      "input_rows": 3,
-      "output_rows": 3,
+      "input_rows": 2,
+      "output_rows": 2,
       "rejected_rows": 0,
       "detail": "ATR percent <= 8.00; missing ATR is currently allowed",
       "unclassified_rows": 0
     },
     {
       "stage": "daily_trade_cap",
-      "input_rows": 3,
-      "output_rows": 3,
+      "input_rows": 2,
+      "output_rows": 2,
       "rejected_rows": 0,
       "detail": "Maximum 5 selected rows per target date",
       "unclassified_rows": 0
     },
     {
       "stage": "whole_share_sizing_gate",
-      "input_rows": 3,
-      "output_rows": 3,
+      "input_rows": 2,
+      "output_rows": 2,
       "rejected_rows": 0,
       "detail": "BUY rows must afford at least one whole share at the recorded reference price",
       "unclassified_rows": 0

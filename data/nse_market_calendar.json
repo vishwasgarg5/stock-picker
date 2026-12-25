@@ -3,7 +3,7 @@
   "exchange": "NSE",
   "segment": "CM",
   "timezone": "Asia/Kolkata",
-  "updated_at_utc": "2026-12-24T17:24:54.603032+00:00",
+  "updated_at_utc": "2026-12-25T17:19:13.875707+00:00",
   "source": "https://www.nseindia.com/api/holiday-master?type=trading",
   "source_page": "https://www.nseindia.com/resources/exchange-communication-holidays",
   "holidays": [

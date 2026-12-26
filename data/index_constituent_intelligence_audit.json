@@ -1,5 +1,5 @@
 {
-  "updated_at_ist": "2026-12-24T23:39:02.297341+05:30",
+  "updated_at_ist": "2026-12-26T16:01:18.145928+05:30",
   "index_ohlcv": {
     "NIFTY50": {
       "status": "PASS",
@@ -192,7 +192,7 @@
   "index_history_file": "data/index_ohlcv.csv",
   "constituents_file": "data/index_constituents_history.csv",
   "features_file": "data/index_constituent_features.csv",
-  "feature_rows": 26838,
+  "feature_rows": 26840,
   "weight_disclaimer": "Only exchange-provided weights are official. Free-float-market-cap proxies are estimates and must not be represented as exact index weights.",
   "history_disclaimer": "Constituent snapshots are point-in-time from the first observed date. Current members/weights are never projected backwards to create historical membership."
 }

@@ -1,2 +1,2 @@
 sessions,trades,validation_trades,auc,top_half_win_rate_pct,baseline_top_half_win_rate_pct,win_rate_lift_pct,production_ready,status
-50,230,62,0.5370950888192267,48.38709677419355,51.61290322580645,-3.225806451612897,False,validated_hold
+51,235,67,0.5206093189964158,47.05882352941176,50.0,-2.941176470588239,False,validated_hold

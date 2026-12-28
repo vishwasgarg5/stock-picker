@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "src/historical_gap_evidence.py"
+      - "src/historical_coverage_audit.py"
+      - "tests/test_historical_coverage_audit.py"
       - "tests/test_historical_gap_evidence.py"
       - ".github/workflows/historical-gap-evidence.yml"
       - "data/ohlcv.csv"

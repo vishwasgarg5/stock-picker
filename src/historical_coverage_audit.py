@@ -23,7 +23,9 @@ REPORT_JSON = DATA / "historical_coverage_audit.json"
 REPORT_CSV = DATA / "historical_coverage_audit.csv"
 SESSIONS_PER_YEAR = 252
 MIN_TRAINING_SESSIONS = 50
-# Historical OHLCV is intentionally bounded to this research window. Listing\n# history before it must not be reported as missing observations.\nRESEARCH_START_DATE = pd.Timestamp("2018-01-01")
+# Historical OHLCV is intentionally bounded to this research window. Listing
+# history before it must not be reported as missing observations.
+RESEARCH_START_DATE = pd.Timestamp("2018-01-01")
 
 
 def _expected_sessions(start: pd.Timestamp, end: pd.Timestamp) -> pd.DatetimeIndex:

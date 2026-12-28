@@ -25,12 +25,12 @@
   },
   "invalid_or_excluded_rows": 0,
   "pre_listing_rows_excluded": 3352,
-  "listing_master_snapshot_sha256": "21b30f9e9f6fd595ac2fe5dc0624081a08c9e84dd3b7554293eef756b0c57c92",
+  "listing_master_snapshot_sha256": "43ee93fe68f84b24bce18b6259348192293b8d8a68e3dcc9842ebe2a33cdc53e",
   "ohlcv_input_sha256": "0169192df70c9425c159d9d54fe7216ae251519a100072e967fa5a271ca4e2d9",
   "calendar": "NSE exchange sessions",
   "note": "History is measured from verified NSE listing dates where available. Pre-listing dates are excluded; calendar sessions without OHLCV are review indicators, not proof of missing trades because a security may not trade every session.",
   "listing_master_snapshot": {
-    "snapshot_sha256": "21b30f9e9f6fd595ac2fe5dc0624081a08c9e84dd3b7554293eef756b0c57c92",
+    "snapshot_sha256": "43ee93fe68f84b24bce18b6259348192293b8d8a68e3dcc9842ebe2a33cdc53e",
     "source": "/home/runner/work/stock-picker/stock-picker/data/nse_listing_master.csv",
     "row_count": 501
   },

@@ -85,7 +85,8 @@ def build_accepted_panel(
     sessions = pd.DatetimeIndex(_expected_sessions(min(listing_floor.values()), end)).normalize()
     session_set = set(sessions)
     if not set(x.date).issubset(session_set):
-        raise ValueError("OHLCV contains dates outside the configured NSE session calendar")
+        outside = sorted(day.date().isoformat() for day in set(x.date) - session_set)
+        raise ValueError(f"OHLCV contains dates outside the configured NSE session calendar: {outside[:30]} (total={len(outside)})")
 
     observed_by_symbol = {symbol: set(group.date) for symbol, group in x.groupby("symbol", sort=False)}
     expected_gap_keys = set()

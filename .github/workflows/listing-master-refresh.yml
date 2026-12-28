@@ -76,8 +76,13 @@ jobs:
           if coverage.get("ohlcv_input_sha256") != result.get("ohlcv_input_sha256"):
               raise SystemExit("Coverage and provenance audits used different OHLCV inputs")
           refresh = coverage.get("listing_master_refresh", {})
-          if refresh.get("status") == "SOURCE_UNAVAILABLE":
-              raise SystemExit(f"NSE listing master refresh unavailable: {refresh}")
+          if refresh.get("status") != "PASS" or refresh.get("symbols_unresolved"):
+              raise SystemExit(f"NSE listing master snapshot is incomplete: {refresh}")
+          if coverage.get("symbols_without_verified_listing_date"):
+              raise SystemExit(
+                  "Coverage report still has securities without verified listing dates: "
+                  f"{coverage['symbols_without_verified_listing_date']}"
+              )
           print(json.dumps({
               "snapshot_sha256": result.get("listing_master_snapshot_sha256"),
               "snapshot_rows": result.get("listing_master_snapshot_rows"),

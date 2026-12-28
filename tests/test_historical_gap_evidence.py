@@ -106,3 +106,17 @@ def test_derive_missing_pairs_rejects_duplicate_ohlcv_keys(monkeypatch):
     row = {"date": "2024-01-01", "symbol": "AAA", "open": 10, "high": 11, "low": 9, "close": 10, "volume": 100}
     with pytest.raises(ValueError, match="Duplicate OHLCV"):
         evidence.derive_missing_pairs(universe, pd.DataFrame([row, row]), listing)
+
+
+def test_summary_writer_produces_strict_json_without_literal_escape_suffix(tmp_path):
+    import json
+    from src.historical_gap_evidence import write_summary
+
+    summary = {"status": "PASS", "missing_symbol_session_pairs": 0}
+    output = tmp_path / "summary.json"
+
+    write_summary(output, summary)
+
+    assert json.loads(output.read_text(encoding="utf-8")) == summary
+    assert output.read_bytes().endswith(b"\\n")
+    assert not output.read_bytes().endswith(b"\\\\n")

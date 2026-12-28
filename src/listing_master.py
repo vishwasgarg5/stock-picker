@@ -44,6 +44,44 @@ def parse_date(value):
     return pd.Timestamp(parsed).normalize()
 
 
+VERIFIED_LISTING_DATE_OVERRIDES = (
+    {"symbol":"BAGMANE","company_name":"Bagmane Prime Office REIT","isin":"INE2OVN25015",
+     "listing_date":"2026-05-14","listing_date_source":"https://nsearchives.nseindia.com/content/circulars/CML74204.pdf",
+     "verified_at_utc":"2026-12-28T00:00:00+00:00"},
+    {"symbol":"BIRET","company_name":"Brookfield India Real Estate Trust","isin":"INE0FDU25010",
+     "listing_date":"2021-02-16","listing_date_source":"https://nsearchives.nseindia.com/corporate/BIRET_27062025104434_SubmissionofAnnualReport.pdf",
+     "verified_at_utc":"2026-12-28T00:00:00+00:00"},
+    {"symbol":"EMBASSY","company_name":"Embassy Office Parks REIT","isin":"INE041025011",
+     "listing_date":"2019-04-01","listing_date_source":"https://www.embassyofficeparks.com/governance/",
+     "verified_at_utc":"2026-12-28T00:00:00+00:00"},
+)
+
+
+def verified_listing_date_overrides() -> list[dict]:
+    """Return individually source-backed listing dates absent from the NSE cache."""
+    return [dict(row) for row in VERIFIED_LISTING_DATE_OVERRIDES]
+
+
+def merge_verified_listing_date_overrides(frame: pd.DataFrame) -> pd.DataFrame:
+    """Merge source-backed dates; reject any disagreement with the existing cache."""
+    existing = frame.copy()
+    for column in COLS:
+        if column not in existing.columns:
+            existing[column] = ""
+    existing = existing.reindex(columns=COLS).fillna("")
+    current = normalise_listing_master_frame(existing)
+    current_dates = dict(zip(current["symbol"], current["listing_date"]))
+    for row in VERIFIED_LISTING_DATE_OVERRIDES:
+        prior = current_dates.get(row["symbol"])
+        if prior is not None and not pd.isna(prior):
+            if pd.Timestamp(prior).normalize() != pd.Timestamp(row["listing_date"]):
+                raise ValueError(
+                    f"Verified listing-date override conflicts with cached {row['symbol']} date"
+                )
+    combined = pd.concat([existing, pd.DataFrame(VERIFIED_LISTING_DATE_OVERRIDES)], ignore_index=True)
+    return normalise_listing_master_frame(combined).reindex(columns=COLS)
+
+
 def normalise_listing_master_frame(frame: pd.DataFrame) -> pd.DataFrame:
     """Return one canonical symbol/date row per security; reject conflicting dates."""
     if not {"symbol", "listing_date"}.issubset(frame.columns):
@@ -332,6 +370,8 @@ def refresh_listing_master(symbols,session=None,delay_seconds=0.15,max_attempts=
     equity_found,equity_audit=refresh_from_equity_listing(client,unresolved_set)
     if equity_found:
         merged=pd.concat([merged,pd.DataFrame(equity_found)],ignore_index=True).drop_duplicates("symbol",keep="last").reindex(columns=COLS)
+    cached=set(merged.loc[merged.listing_date.astype(str).str.strip().ne(""),"symbol"])
+    merged=merge_verified_listing_date_overrides(merged)
     cached=set(merged.loc[merged.listing_date.astype(str).str.strip().ne(""),"symbol"])
     unresolved=sorted(set(requested)-cached)
     # Persist a schema-bearing file even when NSE is unavailable. An empty file

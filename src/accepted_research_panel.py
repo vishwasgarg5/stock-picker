@@ -9,7 +9,6 @@ import pandas as pd
 from .historical_coverage_audit import RESEARCH_START_DATE, _expected_sessions
 from .listing_master import normalise_listing_master_frame
 from .pipeline import FEATURE_COLUMNS, features
-from .historical_gap_evidence import derive_missing_pairs
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -88,8 +87,14 @@ def build_accepted_panel(
     if not set(x.date).issubset(session_set):
         raise ValueError("OHLCV contains dates outside the configured NSE session calendar")
 
-    expected_gaps = derive_missing_pairs(universe, history, listing_master)
-    expected_gap_keys = set(zip(expected_gaps.date.astype(str), expected_gaps.symbol.astype(str)))
+    observed_by_symbol = {symbol: set(group.date) for symbol, group in x.groupby("symbol", sort=False)}
+    expected_gap_keys = set()
+    for symbol in symbols:
+        symbol_sessions = sessions[(sessions >= listing_floor[symbol]) & (sessions <= end)]
+        observed = observed_by_symbol.get(symbol, set())
+        expected_gap_keys.update(
+            (day.date().isoformat(), symbol) for day in symbol_sessions if day not in observed
+        )
     evidence = gap_evidence.copy()
     if not {"date", "symbol", "evidence_status"}.issubset(evidence.columns):
         raise ValueError("Official gap evidence requires date, symbol and evidence_status")

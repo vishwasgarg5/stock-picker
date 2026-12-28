@@ -95,8 +95,9 @@ def test_panel_byte_hash_mismatch_fails_closed(tmp_path):
     panel_path, manifest_path = tmp_path / "panel.csv", tmp_path / "manifest.json"
     frame.to_csv(panel_path, index=False, date_format="%Y-%m-%d")
     manifest_path.write_text(json.dumps(manifest))
-    with panel_path.open("a") as handle:
-        handle.write("\n")
+    mutated = frame.copy()
+    mutated.loc[0, "target_close_return"] += 0.01
+    mutated.to_csv(panel_path, index=False, date_format="%Y-%m-%d")
     with pytest.raises(ValueError, match="CSV hash"):
         phase.load_accepted_panel(
             panel_path, manifest_path, expected_ohlcv_sha256="a" * 64,

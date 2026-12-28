@@ -32,7 +32,25 @@ def _expected_sessions(start: pd.Timestamp, end: pd.Timestamp) -> pd.DatetimeInd
     """Return NSE sessions in the observed interval; fail explicitly if calendar unavailable."""
     calendar = mcal.get_calendar("NSE")
     schedule = calendar.schedule(start_date=start.date(), end_date=end.date())
-    return pd.DatetimeIndex(schedule.index).tz_localize(None).normalize()
+    sessions = pd.DatetimeIndex(schedule.index).tz_localize(None).normalize()
+    calendar_path = DATA / "nse_market_calendar.json"
+    if calendar_path.exists():
+        payload = json.loads(calendar_path.read_text(encoding="utf-8"))
+        if payload.get("exchange") != "NSE" or payload.get("segment") != "CM":
+            raise ValueError("Special-session calendar must explicitly target NSE Capital Market")
+        special = []
+        for entry in payload.get("special_sessions", []):
+            if str(entry.get("status", "CONFIRMED")).upper() != "CONFIRMED":
+                continue
+            day = pd.to_datetime(entry.get("date"), errors="coerce")
+            if pd.isna(day):
+                raise ValueError(f"Invalid date in NSE special-session calendar: {entry!r}")
+            day = pd.Timestamp(day).normalize()
+            if start.normalize() <= day <= end.normalize():
+                special.append(day)
+        if special:
+            sessions = sessions.union(pd.DatetimeIndex(special)).sort_values()
+    return sessions
 
 
 

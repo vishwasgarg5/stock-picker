@@ -132,4 +132,16 @@ jobs:
             exit 0
           fi
           git commit -m "chore: refresh frozen NSE listing master audit"
-          git push origin main
+          # Keep bot-generated data commits fast-forward only when code commits
+          # land while the source audit is running.
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push raced with another main commit; retrying after rebase (attempt $attempt/3)."
+            sleep 2
+          done
+          echo "Unable to publish the frozen listing snapshot after three safe attempts."
+          exit 1

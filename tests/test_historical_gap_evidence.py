@@ -63,3 +63,46 @@ def test_missing_pair_classification_rejects_duplicate_symbol_date_keys():
     pairs = pd.DataFrame({"date": ["2024-07-08", "2024-07-08"], "symbol": ["AAA", "AAA"]})
     with pytest.raises(ValueError, match="duplicate"):
         classify_missing_pairs(pairs, {"2024-07-08": {"AAA"}})
+
+
+def test_derive_missing_pairs_uses_listing_date_and_exact_nse_sessions(monkeypatch):
+    from src import historical_gap_evidence as evidence
+
+    monkeypatch.setattr(
+        evidence,
+        "_expected_sessions",
+        lambda start, end: pd.DatetimeIndex(pd.to_datetime(["2024-01-01", "2024-01-02", "2024-01-03"])),
+    )
+    universe = pd.DataFrame({"symbol": ["AAA"]})
+    listing = pd.DataFrame({"symbol": ["AAA"], "listing_date": ["2024-01-01"]})
+    history = pd.DataFrame([
+        {"date": "2024-01-01", "symbol": "AAA", "open": 10, "high": 11, "low": 9, "close": 10, "volume": 100},
+        {"date": "2024-01-03", "symbol": "AAA", "open": 10, "high": 11, "low": 9, "close": 10, "volume": 100},
+    ])
+
+    missing = evidence.derive_missing_pairs(universe, history, listing)
+
+    assert missing.to_dict("records") == [{"date": "2024-01-02", "symbol": "AAA"}]
+
+
+def test_derive_missing_pairs_fails_closed_for_unknown_listing_date():
+    from src.historical_gap_evidence import derive_missing_pairs
+
+    universe = pd.DataFrame({"symbol": ["AAA"]})
+    listing = pd.DataFrame({"symbol": ["AAA"], "listing_date": [""]})
+    history = pd.DataFrame([
+        {"date": "2024-01-01", "symbol": "AAA", "open": 10, "high": 11, "low": 9, "close": 10, "volume": 100},
+    ])
+    with pytest.raises(ValueError, match="Verified listing date missing"):
+        derive_missing_pairs(universe, history, listing)
+
+
+def test_derive_missing_pairs_rejects_duplicate_ohlcv_keys(monkeypatch):
+    from src import historical_gap_evidence as evidence
+
+    monkeypatch.setattr(evidence, "_expected_sessions", lambda start, end: pd.DatetimeIndex([pd.Timestamp("2024-01-01")]))
+    universe = pd.DataFrame({"symbol": ["AAA"]})
+    listing = pd.DataFrame({"symbol": ["AAA"], "listing_date": ["2024-01-01"]})
+    row = {"date": "2024-01-01", "symbol": "AAA", "open": 10, "high": 11, "low": 9, "close": 10, "volume": 100}
+    with pytest.raises(ValueError, match="Duplicate OHLCV"):
+        evidence.derive_missing_pairs(universe, pd.DataFrame([row, row]), listing)

@@ -299,7 +299,10 @@ def refresh_listing_master(symbols,session=None,delay_seconds=0.15,max_attempts=
         if col not in old: old[col]=""
     old["symbol"]=old["symbol"].astype(str).str.upper().str.strip()
     old=old[old.symbol.ne("")].drop_duplicates("symbol",keep="last")
-    # Apply independently verified dates before network lookups so known symbols\n    # are not retried against unavailable NSE quote endpoints.\n    old=merge_verified_listing_date_overrides(old)\n    requested=sorted({str(s).strip().upper() for s in symbols if str(s).strip() and not str(s).strip().upper().startswith("DUMMY")})
+    # Apply independently verified dates before network lookups so known symbols
+    # are not retried against unavailable NSE quote endpoints.
+    old=merge_verified_listing_date_overrides(old)
+    requested=sorted({str(s).strip().upper() for s in symbols if str(s).strip() and not str(s).strip().upper().startswith("DUMMY")})
     known=set(old.loc[old.listing_date.astype(str).str.strip().ne(""),"symbol"])
     todo=[s for s in requested if s not in known]
     client=session or requests.Session()

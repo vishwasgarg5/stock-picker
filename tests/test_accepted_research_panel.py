@@ -40,6 +40,7 @@ def test_panel_excludes_prelisting_rows_and_requires_exact_next_session(monkeypa
     sessions, history, universe, listing, evidence = _inputs()
     listing.loc[listing.symbol == "AAA", "listing_date"] = sessions[2].date().isoformat()
     history = history.loc[~((history.symbol == "AAA") & (history.date == sessions[45]))]
+    evidence = pd.DataFrame([{"date": sessions[45].date().isoformat(), "symbol": "AAA", "evidence_status": "ABSENT_FROM_OFFICIAL_BHAVCOPY"}])
     monkeypatch.setattr(panel, "_expected_sessions", lambda start, end: sessions)
     monkeypatch.setattr(panel, "features", _feature_stub)
     result, manifest = build_accepted_panel(history, universe, listing, evidence)
@@ -90,7 +91,7 @@ def test_missing_official_evidence_pair_fails_closed(monkeypatch):
     monkeypatch.setattr(panel, "_expected_sessions", lambda start, end: sessions)
     monkeypatch.setattr(panel, "features", _feature_stub)
     result, manifest = build_accepted_panel(history, universe, listing, evidence)
-    assert manifest["evidence_missing_pairs"] == 1
+    assert manifest["official_gap_pairs"] == 1
     assert not ((result.symbol == "AAA") & (result.date == sessions[51])).any()
 
 

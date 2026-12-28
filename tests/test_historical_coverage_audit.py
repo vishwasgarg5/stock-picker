@@ -261,3 +261,26 @@ def test_pre_research_listing_history_is_aligned_to_research_start(monkeypatch):
     assert row["listing_expected_start"] == "2018-01-01"
     assert row["history_starts_at_first_possible_session"]
     assert row["listing_history_status"] == "STARTS_AT_FIRST_POSSIBLE_SESSION"
+
+
+def test_expected_sessions_includes_confirmed_official_special_session(tmp_path, monkeypatch):
+    import json
+    from src import historical_coverage_audit as audit
+
+    class Calendar:
+        def schedule(self, start_date, end_date):
+            return pd.DataFrame(index=pd.DatetimeIndex(["2026-11-06", "2026-11-09"]))
+
+    monkeypatch.setattr(audit.mcal, "get_calendar", lambda name: Calendar())
+    monkeypatch.setattr(audit, "DATA", tmp_path)
+    (tmp_path / "nse_market_calendar.json").write_text(json.dumps({
+        "exchange": "NSE",
+        "segment": "CM",
+        "special_sessions": [{
+            "date": "2026-11-08",
+            "status": "CONFIRMED",
+            "source": "NSE circular",
+        }],
+    }))
+    sessions = audit._expected_sessions(pd.Timestamp("2026-11-06"), pd.Timestamp("2026-11-09"))
+    assert pd.Timestamp("2026-11-08") in sessions

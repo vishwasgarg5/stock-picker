@@ -17,98 +17,38 @@
   "median_observed_sessions": 2224,
   "median_history_years": 8.83,
   "missing_universe_symbols": [],
-  "symbols_with_verified_listing_date": 497,
-  "symbols_without_verified_listing_date": [
-    "BAGMANE",
-    "BIRET",
-    "EMBASSY"
-  ],
+  "symbols_with_verified_listing_date": 500,
+  "symbols_without_verified_listing_date": [],
   "listing_history_status_counts": {
-    "STARTS_AFTER_LISTING_DATE_REVIEW": 350,
-    "STARTS_AT_FIRST_POSSIBLE_SESSION": 147,
-    "LISTING_DATE_UNKNOWN": 3
+    "STARTS_AT_FIRST_POSSIBLE_SESSION": 492,
+    "STARTS_AFTER_LISTING_DATE_REVIEW": 8
   },
   "invalid_or_excluded_rows": 0,
   "pre_listing_rows_excluded": 3352,
-  "listing_master_snapshot_sha256": "7144083a28d5300018f1d2015e8333e467f9f076f164c132f0889c3c437b1e48",
+  "listing_master_snapshot_sha256": "21b30f9e9f6fd595ac2fe5dc0624081a08c9e84dd3b7554293eef756b0c57c92",
   "ohlcv_input_sha256": "0169192df70c9425c159d9d54fe7216ae251519a100072e967fa5a271ca4e2d9",
   "calendar": "NSE exchange sessions",
   "note": "History is measured from verified NSE listing dates where available. Pre-listing dates are excluded; calendar sessions without OHLCV are review indicators, not proof of missing trades because a security may not trade every session.",
   "listing_master_snapshot": {
-    "snapshot_sha256": "7144083a28d5300018f1d2015e8333e467f9f076f164c132f0889c3c437b1e48",
+    "snapshot_sha256": "21b30f9e9f6fd595ac2fe5dc0624081a08c9e84dd3b7554293eef756b0c57c92",
     "source": "/home/runner/work/stock-picker/stock-picker/data/nse_listing_master.csv",
-    "row_count": 498
+    "row_count": 501
   },
   "listing_master_refresh": {
-    "status": "PARTIAL",
+    "status": "PASS",
     "symbols_requested": 500,
-    "symbols_cached": 497,
+    "symbols_cached": 500,
     "symbols_fetched": 0,
     "symbols_from_security_master": 0,
-    "symbols_unresolved": [
-      "BAGMANE",
-      "BIRET",
-      "EMBASSY"
-    ],
-    "lookup_failures": {
-      "BAGMANE": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/quote-equity?symbol=BAGMANE",
-      "BIRET": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/quote-equity?symbol=BIRET",
-      "EMBASSY": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/quote-equity?symbol=EMBASSY"
-    },
+    "symbols_unresolved": [],
+    "lookup_failures": {},
     "security_master_fallback": {
-      "status": "SOURCE_UNAVAILABLE",
-      "attempted_dates": [
-        "2026-12-26",
-        "2026-12-25",
-        "2026-12-24",
-        "2026-12-23",
-        "2026-12-22",
-        "2026-12-21",
-        "2026-12-20",
-        "2026-12-19",
-        "2026-12-18",
-        "2026-12-17"
-      ],
-      "errors": [
-        {
-          "date": "2026-12-21",
-          "error": "NSE MII master has no parseable requested symbols/listing dates; expected named CSV columns or documented NEATCM pipe layout"
-        },
-        {
-          "date": "2026-12-20",
-          "error": "404 Client Error: Not Found for url: https://nsearchives.nseindia.com/content/cm/NSE_CM_security_20122026.csv.gz"
-        },
-        {
-          "date": "2026-12-19",
-          "error": "404 Client Error: Not Found for url: https://nsearchives.nseindia.com/content/cm/NSE_CM_security_19122026.csv.gz"
-        },
-        {
-          "date": "2026-12-18",
-          "error": "NSE MII master has no parseable requested symbols/listing dates; expected named CSV columns or documented NEATCM pipe layout"
-        },
-        {
-          "date": "2026-12-17",
-          "error": "NSE MII master has no parseable requested symbols/listing dates; expected named CSV columns or documented NEATCM pipe layout"
-        }
-      ]
+      "status": "SKIPPED",
+      "reason": "No unresolved symbols"
     },
     "equity_listing_fallback": {
-      "status": "SOURCE_UNAVAILABLE",
-      "attempted_sources": [
-        "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-        "https://archives.nseindia.com/content/equities/EQUITY_L.csv"
-      ],
-      "symbols_requested": 3,
-      "errors": [
-        {
-          "source": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
-          "error": "CSV parsed but no requested symbols matched"
-        },
-        {
-          "source": "https://archives.nseindia.com/content/equities/EQUITY_L.csv",
-          "error": "403 Client Error: Forbidden for url: https://archives.nseindia.com/content/equities/EQUITY_L.csv"
-        }
-      ]
+      "status": "SKIPPED",
+      "reason": "No unresolved symbols"
     },
     "source": "NSE official quote-equity API, daily MII CM security master, and Securities available for Equity segment CSV",
     "cache_file": "data/nse_listing_master.csv"

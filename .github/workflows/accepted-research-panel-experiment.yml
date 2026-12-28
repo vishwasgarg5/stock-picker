@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "src/accepted_research_panel.py"
+      - "src/historical_coverage_audit.py"
+      - "tests/test_historical_coverage_audit.py"
       - "tests/test_accepted_research_panel.py"
       - "src/phase127_volatility_target.py"
       - "tests/test_phase127_volatility_target.py"
@@ -42,7 +44,7 @@ jobs:
         with:
           name: independent-nse-historical-gap-evidence
           repository: ${{ github.repository }}
-          run-id: 52240661604
+          run-id: 52244506082
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/historical-gap-evidence
       - name: Run accepted panel and gap evidence regression tests

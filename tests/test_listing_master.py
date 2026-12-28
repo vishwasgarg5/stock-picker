@@ -92,5 +92,5 @@ def test_verified_reit_listing_date_overrides_do_not_conflict_with_cache(tmp_pat
     existing.to_csv(listing_master.FILE, index=False)
     # Reconciliation validates that a repeated official source row is idempotent.
     merged = listing_master.merge_verified_listing_date_overrides(existing)
-    assert merged.loc[merged.symbol.eq("BAGMANE"), "listing_date"].iloc[0] == "2026-05-14"
+    assert merged.loc[merged.symbol.eq("BAGMANE"), "listing_date"].iloc[0] == pd.Timestamp("2026-05-14")
     assert set(merged.symbol) >= {"BAGMANE", "BIRET", "EMBASSY"}

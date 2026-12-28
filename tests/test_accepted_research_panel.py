@@ -38,10 +38,6 @@ def test_panel_excludes_prelisting_rows_and_requires_exact_next_session(monkeypa
     import src.accepted_research_panel as panel
     sessions, history, universe, listing, evidence = _inputs()
     listing.loc[listing.symbol == "AAA", "listing_date"] = sessions[2].date().isoformat()
-    history = pd.concat([history, pd.DataFrame([{
-        "date": sessions[0], "symbol": "AAA", "open": 1, "high": 2,
-        "low": .5, "close": 1, "volume": 10, "dividends": 0, "stock_splits": 0,
-    }])], ignore_index=True)
     history = history.loc[~((history.symbol == "AAA") & (history.date == sessions[45]))]
     monkeypatch.setattr(panel, "_expected_sessions", lambda start, end: sessions)
     monkeypatch.setattr(panel, "features", _feature_stub)

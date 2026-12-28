@@ -153,6 +153,10 @@ def fetch_bhavcopy_symbols(session: requests.Session, session_date: str, retries
                 time.sleep(delay * (attempt + 1))
     return None, url, last_error
 
+def write_summary(path: Path, summary: dict) -> None:
+    """Write a standards-compliant JSON summary with a real trailing newline."""
+    Path(path).write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
 def run_audit(root: Path = ROOT, output_dir: Path | None = None) -> dict:
     """Verify frozen audit hashes, compare every gap with NSE bhavcopy, and write evidence."""
     root = Path(root)
@@ -210,7 +214,7 @@ def run_audit(root: Path = ROOT, output_dir: Path | None = None) -> dict:
     }
     target = Path(output_dir) if output_dir else root / "outputs" / "historical_gap_evidence"
     target.mkdir(parents=True, exist_ok=True)
-    (target / "summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+    write_summary(target / "summary.json", summary)
     result.to_csv(target / "missing_session_evidence.csv", index=False)
     return summary
 

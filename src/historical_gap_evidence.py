@@ -37,8 +37,9 @@ def expected_bhavcopy_url(session_date: str | date | pd.Timestamp) -> str:
     if day >= NSE_UDIFF_CUTOVER:
         return ("https://nsearchives.nseindia.com/content/cm/"
                 f"BhavCopy_NSE_CM_0_0_0_{day:%Y%m%d}_F_0000.csv.zip")
-    return (f"https://nsearchives.nseindia.com/content/historical/EQUITIES/{day:%Y}/"
-            f"{day:%b}".upper() + f"/cm{day:%d}{day:%b}{day:%Y}bhav.csv.zip")
+    month = day.strftime("%b").upper()
+    return (f"https://nsearchives.nseindia.com/content/historical/EQUITIES/{day:%Y}/{month}/"
+            f"cm{day:%d}{month}{day:%Y}bhav.csv.zip")
 
 def parse_bhavcopy_symbols(payload: bytes) -> set[str]:
     """Extract traded symbols from either legacy or UDiFF NSE zipped CSV."""
@@ -77,8 +78,9 @@ def derive_missing_pairs(universe: pd.DataFrame, history: pd.DataFrame, listing_
     if unknown:
         raise ValueError(f"Verified listing date missing for universe symbols: {unknown}")
     x = history.copy()
-    x["date"] = pd.to_datetime(x.date, errors="coerce").dt.tz_localize(None).dt.normalize()
     x["symbol"] = x.symbol.astype(str).str.upper().str.strip()
+    x = x.loc[x.symbol.isin(symbols)].copy()
+    x["date"] = pd.to_datetime(x.date, errors="coerce").dt.tz_localize(None).dt.normalize()
     if x.duplicated(["symbol", "date"]).any():
         raise ValueError("Duplicate OHLCV (symbol, date) keys")
     for column in ("open", "high", "low", "close", "volume"):
@@ -175,6 +177,10 @@ def run_audit(root: Path = ROOT, output_dir: Path | None = None) -> dict:
     pairs = derive_missing_pairs(universe, history, listing)
     session = requests.Session()
     session.headers.update(NSE_REPORT_HEADERS)
+    try:
+        session.get("https://www.nseindia.com/", timeout=20)
+    except Exception:
+        pass
     symbols_by_date, source_urls, errors = {}, {}, {}
     for day in sorted(pairs.date.unique().tolist()):
         symbols, url, error = fetch_bhavcopy_symbols(session, day)

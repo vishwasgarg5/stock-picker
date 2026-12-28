@@ -126,3 +126,16 @@ def test_official_full_day_holiday_bars_are_excluded_not_treated_as_sessions(mon
     result, manifest = build_accepted_panel(history, universe, listing, evidence)
     assert not result.date.eq(holiday).any()
     assert manifest["excluded_official_holiday_rows"] == 2
+
+
+def test_gap_evidence_summary_must_match_frozen_input_hashes():
+    from src.accepted_research_panel import validate_gap_evidence_summary
+    summary = {
+        "status": "REVIEW_REQUIRED",
+        "ohlcv_sha256": "a" * 64,
+        "listing_master_sha256": "b" * 64,
+        "official_source_unavailable": 0,
+    }
+    validate_gap_evidence_summary(summary, "a" * 64, "b" * 64)
+    with pytest.raises(ValueError, match="listing-master hash"):
+        validate_gap_evidence_summary(summary, "a" * 64, "c" * 64)

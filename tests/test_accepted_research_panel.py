@@ -27,6 +27,7 @@ def _inputs():
 
 def _feature_stub(frame, index_history=None):
     x = frame.copy()
+    x["split_adjusted_close"] = x["close"].astype(float)
     for col in FEATURE_COLUMNS:
         if col not in x:
             x[col] = 0.1
@@ -66,7 +67,7 @@ def test_duplicate_ohlcv_keys_fail_closed(monkeypatch):
     history = pd.concat([history, history.iloc[[0]]], ignore_index=True)
     monkeypatch.setattr(panel, "_expected_sessions", lambda start, end: sessions)
     monkeypatch.setattr(panel, "features", _feature_stub)
-    with pytest.raises(ValueError, match="duplicate"):
+    with pytest.raises(ValueError, match="[Dd]uplicate"):
         build_accepted_panel(history, universe, listing, evidence)
 
 
@@ -76,7 +77,7 @@ def test_invalid_ohlcv_fails_closed(monkeypatch):
     history.loc[0, "high"] = 0
     monkeypatch.setattr(panel, "_expected_sessions", lambda start, end: sessions)
     monkeypatch.setattr(panel, "features", _feature_stub)
-    with pytest.raises(ValueError, match="invalid OHLCV"):
+    with pytest.raises(ValueError, match="[Ii]nvalid OHLCV"):
         build_accepted_panel(history, universe, listing, evidence)
 
 

@@ -94,3 +94,34 @@ def test_verified_reit_listing_date_overrides_do_not_conflict_with_cache(tmp_pat
     merged = listing_master.merge_verified_listing_date_overrides(existing)
     assert merged.loc[merged.symbol.eq("BAGMANE"), "listing_date"].iloc[0] == pd.Timestamp("2026-05-14")
     assert set(merged.symbol) >= {"BAGMANE", "BIRET", "EMBASSY"}
+
+
+def test_verified_listing_overrides_prevent_unnecessary_nse_retries(tmp_path, monkeypatch):
+    from src import listing_master
+
+    monkeypatch.setattr(listing_master, "DATA", tmp_path)
+    monkeypatch.setattr(listing_master, "FILE", tmp_path / "nse_listing_master.csv")
+
+    class Session:
+        def __init__(self):
+            self.headers = {}
+            self.quote_calls = 0
+
+        def get(self, url, timeout, **kwargs):
+            if url == listing_master.HOME:
+                return object()
+            self.quote_calls += 1
+            raise AssertionError("verified override symbols must not be re-fetched")
+
+    session = Session()
+    result = listing_master.refresh_listing_master(
+        ["BAGMANE", "BIRET", "EMBASSY"], session=session, delay_seconds=0
+    )
+    saved = pd.read_csv(listing_master.FILE).set_index("symbol")
+
+    assert session.quote_calls == 0
+    assert result["status"] == "PASS"
+    assert result["symbols_cached"] == 3
+    assert saved.loc["BAGMANE", "listing_date"] == "2026-05-14"
+    assert saved.loc["BIRET", "listing_date"] == "2021-02-16"
+    assert saved.loc["EMBASSY", "listing_date"] == "2019-04-01"

@@ -1,0 +1,48 @@
+name: Independent NSE Historical Gap Evidence
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/historical_gap_evidence.py"
+      - "tests/test_historical_gap_evidence.py"
+      - ".github/workflows/historical-gap-evidence.yml"
+      - "data/ohlcv.csv"
+      - "data/universe.csv"
+      - "data/nse_listing_master.csv"
+      - "data/historical_coverage_audit.json"
+      - "data/historical_listing_provenance_audit.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: historical-gap-evidence-main
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Install project dependencies
+        run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt pytest
+      - name: Run historical gap evidence regression tests
+        run: python -m pytest -q tests/test_historical_gap_evidence.py
+      - name: Compare every missing symbol-session with official NSE bhavcopy
+        run: python -m src.historical_gap_evidence --output-dir "$RUNNER_TEMP/historical-gap-evidence"
+      - name: Upload independent gap evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: independent-nse-historical-gap-evidence
+          path: \${{ runner.temp }}/historical-gap-evidence/
+          if-no-files-found: warn
+          retention-days: 30

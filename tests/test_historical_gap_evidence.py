@@ -118,5 +118,5 @@ def test_summary_writer_produces_strict_json_without_literal_escape_suffix(tmp_p
     write_summary(output, summary)
 
     assert json.loads(output.read_text(encoding="utf-8")) == summary
-    assert output.read_bytes().endswith(b"\\n")
-    assert not output.read_bytes().endswith(b"\\\\n")
+    assert output.read_bytes().endswith(b"\n")
+    assert not output.read_bytes().endswith(b"\\n")

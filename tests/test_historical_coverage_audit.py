@@ -284,3 +284,21 @@ def test_expected_sessions_includes_confirmed_official_special_session(tmp_path,
     }))
     sessions = audit._expected_sessions(pd.Timestamp("2026-11-06"), pd.Timestamp("2026-11-09"))
     assert pd.Timestamp("2026-11-08") in sessions
+
+
+def test_expected_sessions_includes_historic_nse_special_sessions(tmp_path, monkeypatch):
+    import json
+    from src import historical_coverage_audit as audit
+
+    class Calendar:
+        def schedule(self, start_date, end_date):
+            return pd.DataFrame(index=pd.DatetimeIndex(["2019-10-25", "2020-11-16", "2025-02-03"]))
+
+    monkeypatch.setattr(audit.mcal, "get_calendar", lambda name: Calendar())
+    monkeypatch.setattr(audit, "DATA", tmp_path)
+    (tmp_path / "nse_market_calendar.json").write_text(json.dumps({
+        "exchange": "NSE", "segment": "CM", "holidays": [], "special_sessions": [],
+    }))
+    sessions = audit._expected_sessions(pd.Timestamp("2019-10-25"), pd.Timestamp("2025-02-03"))
+    for day in ("2019-10-27", "2020-11-14", "2025-02-01"):
+        assert pd.Timestamp(day) in sessions

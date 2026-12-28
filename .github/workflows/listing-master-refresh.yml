@@ -22,7 +22,8 @@ concurrency:
 
 jobs:
   refresh:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[listing-snapshot-refresh]')
+    # Run for every relevant main push; hash-bound reports must never drift
+    # merely because a commit message omitted an operational marker.
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:

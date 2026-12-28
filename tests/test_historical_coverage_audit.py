@@ -211,6 +211,7 @@ def test_coverage_records_frozen_snapshot_hash():
     summary, _ = audit_history(pd.DataFrame({"symbol": ["AAA"]}), history, snapshot, metadata)
     assert summary["listing_master_snapshot_sha256"] == metadata["snapshot_sha256"]
 
+
 def test_coverage_keeps_frozen_listing_date_after_snapshot_is_normalised_twice():
     from src.listing_master import normalise_listing_master_frame
 
@@ -232,3 +233,31 @@ def test_coverage_keeps_frozen_listing_date_after_snapshot_is_normalised_twice()
     assert summary["pre_listing_rows_excluded"] == 1
     assert detail.iloc[0]["first_date"] == "2021-10-11"
     assert detail.iloc[0]["listing_date"] == "2021-10-11"
+
+
+def test_pre_research_listing_history_is_aligned_to_research_start(monkeypatch):
+    from src import historical_coverage_audit as coverage
+
+    requested_starts = []
+
+    def expected_sessions(start, end):
+        requested_starts.append(pd.Timestamp(start).normalize())
+        return pd.bdate_range(start=start, end=end)
+
+    monkeypatch.setattr(coverage, "_expected_sessions", expected_sessions)
+    universe = pd.DataFrame({"symbol": ["LONG_LISTED"]})
+    dates = pd.bdate_range("2018-01-01", periods=65)
+    history = pd.DataFrame([{
+        "date": day, "symbol": "LONG_LISTED", "open": 10, "high": 11,
+        "low": 9, "close": 10.5, "volume": 100,
+    } for day in dates])
+    listing = pd.DataFrame({"symbol": ["LONG_LISTED"], "listing_date": ["2005-06-01"]})
+
+    _, detail = audit_history(universe, history, listing)
+
+    row = detail.iloc[0]
+    assert requested_starts
+    assert requested_starts[0] == pd.Timestamp("2018-01-01")
+    assert row["listing_expected_start"] == "2018-01-01"
+    assert row["history_starts_at_first_possible_session"]
+    assert row["listing_history_status"] == "STARTS_AT_FIRST_POSSIBLE_SESSION"

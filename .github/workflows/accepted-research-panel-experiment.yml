@@ -1,0 +1,61 @@
+name: Accepted Research Panel and Phase 127
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/accepted_research_panel.py"
+      - "tests/test_accepted_research_panel.py"
+      - "src/phase127_volatility_target.py"
+      - "tests/test_phase127_volatility_target.py"
+      - ".github/workflows/accepted-research-panel-experiment.yml"
+      - "data/ohlcv.csv"
+      - "data/universe.csv"
+      - "data/nse_listing_master.csv"
+      - "data/historical_coverage_audit.json"
+      - "data/historical_listing_provenance_audit.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: accepted-research-panel-main
+  cancel-in-progress: false
+
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Install project dependencies
+        run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt pytest
+      - name: Download independently verified NSE gap evidence
+        uses: actions/download-artifact@v4
+        with:
+          name: independent-nse-historical-gap-evidence
+          repository: ${{ github.repository }}
+          run-id: 52240661604
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/historical-gap-evidence
+      - name: Run accepted panel and gap evidence regression tests
+        run: python -m pytest -q tests/test_accepted_research_panel.py tests/test_historical_gap_evidence.py
+      - name: Build accepted research panel and validate frozen hashes
+        run: |
+          python -m src.accepted_research_panel \
+            --evidence-csv "$RUNNER_TEMP/historical-gap-evidence/missing_session_evidence.csv" \
+            --code-commit-sha "$GITHUB_SHA"
+      - name: Upload accepted research panel and manifest
+        uses: actions/upload-artifact@v6
+        with:
+          name: accepted-research-panel
+          path: outputs/accepted_research_panel/
+          if-no-files-found: error
+          retention-days: 90

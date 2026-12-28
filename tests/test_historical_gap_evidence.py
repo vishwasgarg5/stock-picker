@@ -61,7 +61,7 @@ def test_missing_pair_classification_preserves_unavailable_source_as_unresolved(
 
 def test_missing_pair_classification_rejects_duplicate_symbol_date_keys():
     pairs = pd.DataFrame({"date": ["2024-07-08", "2024-07-08"], "symbol": ["AAA", "AAA"]})
-    with pytest.raises(ValueError, match="duplicate"):
+    with pytest.raises(ValueError, match="[Dd]uplicate"):
         classify_missing_pairs(pairs, {"2024-07-08": {"AAA"}})
 
 

@@ -23,6 +23,7 @@ REPORT_JSON = DATA / "historical_coverage_audit.json"
 REPORT_CSV = DATA / "historical_coverage_audit.csv"
 SESSIONS_PER_YEAR = 252
 MIN_TRAINING_SESSIONS = 50
+# Historical OHLCV is intentionally bounded to this research window. Listing\n# history before it must not be reported as missing observations.\nRESEARCH_START_DATE = pd.Timestamp("2018-01-01")
 
 
 def _expected_sessions(start: pd.Timestamp, end: pd.Timestamp) -> pd.DatetimeIndex:
@@ -60,7 +61,8 @@ def _add_listing_coverage(detail: pd.DataFrame, valid: pd.DataFrame, listing_mas
             elif last < listing:
                 item["listing_history_status"] = "NO_POST_LISTING_HISTORY"
             else:
-                expected = _expected_sessions(listing, last)
+                expected_start = max(listing, RESEARCH_START_DATE)
+                expected = _expected_sessions(expected_start, last)
                 dates = pd.to_datetime(valid.loc[valid["symbol"].astype(str).str.upper().eq(symbol), "date"], errors="coerce").dropna()
                 observed = pd.DatetimeIndex(dates.dt.tz_localize(None).dt.normalize().unique()).intersection(expected)
                 leading = expected[expected < first]

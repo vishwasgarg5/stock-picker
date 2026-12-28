@@ -28,28 +28,47 @@ MIN_TRAINING_SESSIONS = 50
 RESEARCH_START_DATE = pd.Timestamp("2018-01-01")
 
 
-def _expected_sessions(start: pd.Timestamp, end: pd.Timestamp) -> pd.DatetimeIndex:
-    """Return NSE sessions in the observed interval; fail explicitly if calendar unavailable."""
-    calendar = mcal.get_calendar("NSE")
-    schedule = calendar.schedule(start_date=start.date(), end_date=end.date())
-    sessions = pd.DatetimeIndex(schedule.index).tz_localize(None).normalize()
-    calendar_path = DATA / "nse_market_calendar.json"
-    if calendar_path.exists():
-        payload = json.loads(calendar_path.read_text(encoding="utf-8"))
+HISTORICAL_NSE_SPECIAL_SESSIONS = {
+    "2019-10-27": "https://nsearchives.nseindia.com/content/circulars/CMTR42403.pdf",
+    "2020-11-14": "https://nsearchives.nseindia.com/content/circulars/FAOP46231.pdf",
+    "2025-02-01": "https://nsearchives.nseindia.com/content/circulars/CMTR65729.pdf",
+}
+
+
+def calendar_exception_dates(data_dir: Path | None = None) -> tuple[set[pd.Timestamp], set[pd.Timestamp]]:
+    """Return confirmed special sessions and official full-day holidays."""
+    directory = Path(data_dir) if data_dir is not None else DATA
+    path = directory / "nse_market_calendar.json"
+    holidays: set[pd.Timestamp] = set()
+    special = {pd.Timestamp(day) for day in HISTORICAL_NSE_SPECIAL_SESSIONS}
+    if path.exists():
+        payload = json.loads(path.read_text(encoding="utf-8"))
         if payload.get("exchange") != "NSE" or payload.get("segment") != "CM":
             raise ValueError("Special-session calendar must explicitly target NSE Capital Market")
-        special = []
+        for entry in payload.get("holidays", []):
+            day = pd.to_datetime(entry.get("date"), errors="coerce")
+            if pd.isna(day):
+                raise ValueError(f"Invalid date in NSE holiday calendar: {entry!r}")
+            holidays.add(pd.Timestamp(day).normalize())
         for entry in payload.get("special_sessions", []):
             if str(entry.get("status", "CONFIRMED")).upper() != "CONFIRMED":
                 continue
             day = pd.to_datetime(entry.get("date"), errors="coerce")
             if pd.isna(day):
                 raise ValueError(f"Invalid date in NSE special-session calendar: {entry!r}")
-            day = pd.Timestamp(day).normalize()
-            if start.normalize() <= day <= end.normalize():
-                special.append(day)
-        if special:
-            sessions = sessions.union(pd.DatetimeIndex(special)).sort_values()
+            special.add(pd.Timestamp(day).normalize())
+    return special, holidays
+
+
+def _expected_sessions(start: pd.Timestamp, end: pd.Timestamp) -> pd.DatetimeIndex:
+    """Return NSE sessions including confirmed weekend overrides; never infer holidays."""
+    calendar = mcal.get_calendar("NSE")
+    schedule = calendar.schedule(start_date=start.date(), end_date=end.date())
+    sessions = pd.DatetimeIndex(schedule.index).tz_localize(None).normalize()
+    special, _ = calendar_exception_dates()
+    special = {day for day in special if start.normalize() <= day <= end.normalize()}
+    if special:
+        sessions = sessions.union(pd.DatetimeIndex(sorted(special))).sort_values()
     return sessions
 
 

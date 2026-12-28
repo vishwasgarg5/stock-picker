@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import numpy as np
 import pandas as pd
-from .historical_coverage_audit import RESEARCH_START_DATE, _expected_sessions
+from .historical_coverage_audit import RESEARCH_START_DATE, _expected_sessions, calendar_exception_dates
 from .listing_master import normalise_listing_master_frame
 from .pipeline import FEATURE_COLUMNS, features
 
@@ -66,6 +66,10 @@ def build_accepted_panel(
     pre_listing = x.apply(lambda r: r.date < listing_floor[r.symbol], axis=1)
     excluded_pre_listing = int(pre_listing.sum())
     x = x.loc[~pre_listing].copy()
+    _, official_holidays = calendar_exception_dates()
+    holiday_rows = x.date.isin(official_holidays)
+    excluded_official_holiday_rows = int(holiday_rows.sum())
+    x = x.loc[~holiday_rows].copy()
     for col in ("open", "high", "low", "close", "volume"):
         x[col] = pd.to_numeric(x[col], errors="coerce")
     values = x[["open", "high", "low", "close", "volume"]].to_numpy(dtype=float)
@@ -177,6 +181,7 @@ def build_accepted_panel(
         "date_end": panel.date.max().date().isoformat(),
         "target_date_end": panel.target_date.max().date().isoformat(),
         "excluded_pre_listing_rows": excluded_pre_listing,
+        "excluded_official_holiday_rows": excluded_official_holiday_rows,
         "excluded_short_contiguous_run_rows": excluded_short_runs,
         "contiguous_runs_used": contiguous_runs,
         "feature_input_rows": feature_input_rows,

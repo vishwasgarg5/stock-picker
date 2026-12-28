@@ -113,3 +113,16 @@ def test_manifest_records_hashes_and_exclusion_counts(monkeypatch):
     assert manifest["panel_sha256"] == hashlib.sha256(
         result.to_csv(index=False, date_format="%Y-%m-%d").encode()
     ).hexdigest()
+
+
+def test_official_full_day_holiday_bars_are_excluded_not_treated_as_sessions(monkeypatch):
+    import src.accepted_research_panel as panel
+    sessions, history, universe, listing, evidence = _inputs()
+    holiday = sessions[3]
+    trading_sessions = sessions.delete(3)
+    monkeypatch.setattr(panel, "_expected_sessions", lambda start, end: trading_sessions)
+    monkeypatch.setattr(panel, "calendar_exception_dates", lambda: (set(), {holiday}))
+    monkeypatch.setattr(panel, "features", _feature_stub)
+    result, manifest = build_accepted_panel(history, universe, listing, evidence)
+    assert not result.date.eq(holiday).any()
+    assert manifest["excluded_official_holiday_rows"] == 2

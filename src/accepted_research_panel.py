@@ -195,6 +195,18 @@ def build_accepted_panel(
     return panel, manifest
 
 
+def validate_gap_evidence_summary(summary: dict, ohlcv_sha256: str, listing_master_sha256: str) -> None:
+    """Fail closed unless the official-source evidence belongs to these exact frozen inputs."""
+    if summary.get("ohlcv_sha256") != ohlcv_sha256:
+        raise ValueError("Official gap evidence OHLCV hash does not match frozen input")
+    if summary.get("listing_master_sha256") != listing_master_sha256:
+        raise ValueError("Official gap evidence listing-master hash does not match frozen input")
+    if summary.get("status") == "BLOCKED_SOURCE_UNAVAILABLE" or int(summary.get("official_source_unavailable", 0)):
+        raise ValueError("Official gap evidence contains unavailable source dates")
+    if summary.get("status") not in {"PASS", "REVIEW_REQUIRED"}:
+        raise ValueError(f"Unexpected official gap evidence status: {summary.get('status')!r}")
+
+
 def build_from_repository(root: Path = ROOT, evidence_csv: Path | None = None, code_commit_sha: str = "UNSPECIFIED") -> dict:
     root = Path(root)
     data = root / "data"
@@ -211,6 +223,11 @@ def build_from_repository(root: Path = ROOT, evidence_csv: Path | None = None, c
         raise ValueError("Coverage/provenance OHLCV hashes differ")
     if coverage.get("listing_master_snapshot_sha256") != provenance.get("listing_master_snapshot_sha256"):
         raise ValueError("Coverage/provenance listing-master hashes differ")
+    evidence_summary_path = evidence_path.with_name("summary.json")
+    if not evidence_summary_path.exists():
+        raise ValueError("Official gap evidence summary.json is missing")
+    evidence_summary = json.loads(evidence_summary_path.read_text(encoding="utf-8"))
+    validate_gap_evidence_summary(evidence_summary, history_hash, listing_hash)
     evidence = pd.read_csv(evidence_path, dtype={"symbol": str})
     panel, manifest = build_accepted_panel(
         pd.read_csv(history_path, parse_dates=["date"]),

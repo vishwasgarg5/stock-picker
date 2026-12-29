@@ -8,36 +8,36 @@
   "automatic_promotion": false,
   "missing_facts_inferred": false,
   "status": "SCORED",
-  "v2_rows": 510,
+  "v2_rows": 520,
   "buy_rows": 2,
-  "skip_rows": 508,
+  "skip_rows": 518,
   "skip_rows_without_reason": 0,
   "skip_reason_counts": {
-    "phase4_ineligible": 301,
-    "confidence_percentile": 204,
-    "phase2_not_selected": 3
+    "phase4_ineligible": 306,
+    "confidence_percentile": 208,
+    "phase2_not_selected": 4
   },
   "phase4_reject_reason_counts": {
-    "minimum_expected_return": 242,
+    "minimum_expected_return": 247,
     "phase4_confidence_floor": 49,
     "symbol_cooldown": 10
   },
   "zero_buy_bottleneck": "BUY_ROWS_PRESENT",
   "confidence_column_diagnostics": {
     "confidence_pct": {
-      "non_null_rows": 510,
+      "non_null_rows": 520,
       "min": 0.1,
       "median": 0.55,
       "max": 1.0
     },
     "confidence_v3": {
-      "non_null_rows": 510,
-      "min": 16.73972602739726,
-      "median": 49.33026454439577,
-      "max": 87.11780821917807
+      "non_null_rows": 520,
+      "min": 16.799999999999997,
+      "median": 49.16803827751196,
+      "max": 87.12
     },
     "confidence_score": {
-      "non_null_rows": 510,
+      "non_null_rows": 520,
       "min": 0.0,
       "median": 35.0,
       "max": 95.0
@@ -46,16 +46,16 @@
   "gate_overlap_diagnostics": {
     "source": "persisted_selection_funnel",
     "shadow_confidence_percentile_threshold": 0.5,
-    "confidence_gate_input_rows": 510,
-    "confidence_gate_output_rows": 306,
-    "confidence_gate_rejected_rows": 204,
-    "phase2_gate_input_rows": 306,
-    "phase2_gate_output_rows": 303,
-    "phase2_gate_rejected_rows": 3,
-    "phase4_eligibility_input_rows": 303,
+    "confidence_gate_input_rows": 520,
+    "confidence_gate_output_rows": 312,
+    "confidence_gate_rejected_rows": 208,
+    "phase2_gate_input_rows": 312,
+    "phase2_gate_output_rows": 308,
+    "phase2_gate_rejected_rows": 4,
+    "phase4_eligibility_input_rows": 308,
     "phase4_eligibility_output_rows": 2,
-    "phase4_eligibility_rejected_rows": 301,
-    "confidence_pct_non_null_rows": 510,
+    "phase4_eligibility_rejected_rows": 306,
+    "confidence_pct_non_null_rows": 520,
     "confidence_pct_missing_rows": 0,
     "phase2_flag_persisted_in_decision_ledger": false,
     "phase2_flag_missing_or_invalid_rows": null,
@@ -72,58 +72,58 @@
   "funnel_stages": [
     {
       "stage": "predictions_loaded",
-      "input_rows": 560,
-      "output_rows": 560,
+      "input_rows": 570,
+      "output_rows": 570,
       "rejected_rows": 0,
       "detail": "Raw prediction rows loaded",
       "unclassified_rows": 0
     },
     {
       "stage": "phase2_join",
-      "input_rows": 560,
-      "output_rows": 560,
+      "input_rows": 570,
+      "output_rows": 570,
       "rejected_rows": 0,
       "detail": "Rows with a matching Phase-2 record; unmatched rows are missing metadata, not explicit rejections",
       "unclassified_rows": 0
     },
     {
       "stage": "actual_data_join_and_validation",
-      "input_rows": 560,
-      "output_rows": 510,
+      "input_rows": 570,
+      "output_rows": 520,
       "rejected_rows": 50,
       "detail": "Matched OHLC actuals; valid dates/prices/confidence; target date not beyond available history",
       "unclassified_rows": 0
     },
     {
       "stage": "confidence_percentile_gate",
-      "input_rows": 510,
-      "output_rows": 306,
-      "rejected_rows": 204,
+      "input_rows": 520,
+      "output_rows": 312,
+      "rejected_rows": 208,
       "detail": "Required percentile >= 0.50",
       "unclassified_rows": 0
     },
     {
       "stage": "phase2_metadata_coverage",
-      "input_rows": 306,
-      "output_rows": 306,
+      "input_rows": 312,
+      "output_rows": 312,
       "rejected_rows": 0,
       "detail": "Only matched Phase-2 records can be classified as selected or explicitly rejected",
       "unclassified_rows": 0
     },
     {
       "stage": "phase2_selected_gate",
-      "input_rows": 306,
-      "output_rows": 303,
-      "rejected_rows": 3,
+      "input_rows": 312,
+      "output_rows": 308,
+      "rejected_rows": 4,
       "detail": "Phase 2 selected flag equals 1 among matched records",
       "unclassified_rows": 0
     },
     {
       "stage": "phase4_reject:minimum_expected_return",
-      "input_rows": 242,
+      "input_rows": 247,
       "output_rows": 0,
-      "rejected_rows": 242,
-      "detail": "242 candidates rejected for minimum_expected_return; diagnostic only",
+      "rejected_rows": 247,
+      "detail": "247 candidates rejected for minimum_expected_return; diagnostic only",
       "unclassified_rows": 0
     },
     {
@@ -144,9 +144,9 @@
     },
     {
       "stage": "phase4_eligibility_gate",
-      "input_rows": 303,
+      "input_rows": 308,
       "output_rows": 2,
-      "rejected_rows": 301,
+      "rejected_rows": 306,
       "detail": "phase4_eligible flag true",
       "unclassified_rows": 0
     },

@@ -1,18 +1,18 @@
 {
   "phase": 27,
-  "as_of": "2026-12-24",
-  "evaluation_rows": 550,
-  "candidate_rows": 420,
+  "as_of": "2026-12-29",
+  "evaluation_rows": 560,
+  "candidate_rows": 440,
   "inputs": {
     "data/evaluations.csv": {
       "exists": true,
-      "sha256": "7a7e734a87dbc53931530eddca00249f8fbee6cf0c3cd26400b9122c44c48059",
-      "bytes": 268453
+      "sha256": "7c50a35544ca2f987fb9638e0c163d969c462756aa8d0cdb4f4425226bbd2dcc",
+      "bytes": 273413
     },
     "data/prediction_candidates_history.csv": {
       "exists": true,
-      "sha256": "95f61d1bc2b447d5a8cb1c3e005355c97a04aac1e32adf483366c0ea714a3094",
-      "bytes": 346622
+      "sha256": "9952f34c94dee9a441964793f4a8b728ec0cdaaea0f95cfc70d9f647d36e9159",
+      "bytes": 365793
     }
   },
   "integrity_checks": 9,

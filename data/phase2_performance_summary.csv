@@ -1,2 +1,2 @@
 as_of,regime,matched_sessions,v2_trades,evaluated_shadow_sessions,direction_lift_pct,direction_model_available_pct,return_lift_pct,trades,win_rate_pct,net_pnl,profit_factor,production_enabled,status,reason,min_matched_sessions,min_v2_trades,min_direction_lift_pct,min_return_lift_pct
-2026-12-24,NEUTRAL,51,2,55,-0.16917823240076846,33.76623376623377,-0.005461679953029472,302,43.377483443708606,-6015.368752576883,0.8824873904826187,False,shadow,insufficient_evidence,17,50,0.5,0.05
+2026-12-29,BEAR,52,2,56,-0.6264379060714198,32.91139240506329,0.01334654296540623,307,42.99674267100978,-6936.8094495564055,0.8679097242237933,False,shadow,insufficient_evidence,17,50,0.5,0.05

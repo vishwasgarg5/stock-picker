@@ -292,3 +292,8 @@ row_index,symbol,target_date,missing_quantity,missing_entry_price,missing_exit_p
 542,AEGISLOG,2026-12-24,False,False,False,False,False,False,,True,True,FIELDS_PRESENT
 543,LAURUSLABS,2026-12-24,False,False,False,False,False,False,,True,True,FIELDS_PRESENT
 544,POLYMED,2026-12-24,False,False,False,False,False,False,,True,True,FIELDS_PRESENT
+550,ENGINERSIN,2026-12-28,False,False,False,False,False,False,,True,True,FIELDS_PRESENT
+551,AEGISLOG,2026-12-28,False,False,False,False,False,False,,True,True,FIELDS_PRESENT
+552,ACUTAAS,2026-12-28,False,False,False,False,False,False,,True,False,FIELDS_PRESENT
+553,SJVN,2026-12-28,False,False,False,False,False,False,,True,False,FIELDS_PRESENT
+554,LAURUSLABS,2026-12-28,False,False,False,False,False,False,,True,False,FIELDS_PRESENT

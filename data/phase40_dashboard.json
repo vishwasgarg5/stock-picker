@@ -8,59 +8,59 @@
   },
   "phase33_chronological_prediction_replay": {
     "status": "SCORED",
-    "scored_rows": 400,
-    "unique_target_dates": 20,
+    "scored_rows": 420,
+    "unique_target_dates": 21,
     "holdout_target_dates": 8,
     "minimum_holdout_target_dates_required": 5,
     "invalid_prediction_order_rows": 0,
     "first_target_date": "2026-09-24",
-    "last_target_date": "2026-12-24",
-    "holdout_start_date": "2026-12-10",
+    "last_target_date": "2026-12-28",
+    "holdout_start_date": "2026-12-14",
     "context_metrics": {
-      "rows": 240,
-      "open_mape_pct": 0.5134320995393803,
-      "high_mape_pct": 1.3773632603456951,
-      "low_mape_pct": 1.347966737115086,
-      "close_mape_pct": 2.0154863284308555,
-      "close_direction_accuracy_pct": 53.75,
+      "rows": 260,
+      "open_mape_pct": 0.517281550744456,
+      "high_mape_pct": 1.3743384743992193,
+      "low_mape_pct": 1.3403841171188067,
+      "close_mape_pct": 1.9774306469223135,
+      "close_direction_accuracy_pct": 53.84615384615385,
       "status": "SCORED"
     },
     "holdout_metrics": {
       "rows": 160,
-      "open_mape_pct": 60.448901844596605,
-      "high_mape_pct": 61.17001549927063,
-      "low_mape_pct": 61.91205495946311,
-      "close_mape_pct": 62.03648118818753,
-      "close_direction_accuracy_pct": 49.375,
+      "open_mape_pct": 60.4366100057692,
+      "high_mape_pct": 61.14946451577222,
+      "low_mape_pct": 61.89117937913905,
+      "close_mape_pct": 62.01198571481339,
+      "close_direction_accuracy_pct": 50.0,
       "status": "SCORED"
     },
-    "holdout_baseline_close_mape_pct": 62.023682218054496,
-    "holdout_prediction_close_mape_pct": 62.03648118818753,
+    "holdout_baseline_close_mape_pct": 62.0007717874435,
+    "holdout_prediction_close_mape_pct": 62.01198571481339,
     "method": "chronological replay of already-recorded predictions; no model refit performed",
     "promotion_allowed": false,
     "prediction_source": "prediction_candidates_history.csv",
     "actuals_source": "ohlcv.csv (evaluation actuals did not add missing date/symbol keys)"
   },
-  "phase34_regime_accuracy_rows": 3,
+  "phase34_regime_accuracy_rows": 4,
   "phase35_trade_metrics": [
     {
       "model": "V1",
-      "executed_trades": 293,
-      "gross_pnl": -193.29274173977342,
-      "net_pnl": -3787.3059746005983,
-      "recorded_costs": 2256.3397480585777,
+      "executed_trades": 298,
+      "gross_pnl": -1020.8631877541777,
+      "net_pnl": -4708.74667158012,
+      "recorded_costs": 2350.2099990236966,
       "pnl_reconciliation_delta": -9.769962616701378e-14,
-      "pnl_reconciliation_rows": 153,
+      "pnl_reconciliation_rows": 158,
       "pnl_reconciliation_incomplete_rows": 140,
       "pnl_reconciliation_status": "MISSING_GROSS_OR_COST_LEDGER",
-      "net_pnl_with_50pct_extra_cost_stress": -4915.475848629887,
-      "net_pnl_with_100pct_extra_cost_stress": -6043.645722659176,
+      "net_pnl_with_50pct_extra_cost_stress": -5883.8516710919685,
+      "net_pnl_with_100pct_extra_cost_stress": -7058.956670603817,
       "max_trade_sequence_drawdown_pct": -9.915510859991416,
-      "win_rate_pct": 44.36860068259386,
-      "expectancy_per_trade": -12.925958957681223,
+      "win_rate_pct": 43.95973154362416,
+      "expectancy_per_trade": -15.801163327450068,
       "status": "SAMPLE_GATE_MET",
       "costs_note": "Uses recorded costs and net profit_loss; stress cases subtract only additional assumed costs",
-      "mean_trade_return_pct": -0.1160152692454696
+      "mean_trade_return_pct": -0.1312522805922877
     },
     {
       "model": "V2",
@@ -83,12 +83,12 @@
     }
   ],
   "phase36_promotion_gate": {
-    "matched_sessions": 51,
+    "matched_sessions": 52,
     "minimum_matched_sessions": 20,
     "v2_executed_trades": 2,
     "minimum_v2_executed_trades": 50,
     "holdout_comparison_available": true,
-    "holdout_v1_net_pnl": -34.28485437011716,
+    "holdout_v1_net_pnl": -1691.4845845527643,
     "holdout_v2_net_pnl": 0.0,
     "status": "NOT_ELIGIBLE_INSUFFICIENT_OR_UNFAVORABLE_EVIDENCE",
     "production_champion": "V1",
@@ -100,7 +100,7 @@
       "check": "ohlcv_available",
       "status": "PASS",
       "affected_rows": 0,
-      "detail": "971477 OHLCV rows read"
+      "detail": "971980 OHLCV rows read"
     },
     {
       "check": "ohlcv_valid_dates",
@@ -130,7 +130,7 @@
       "check": "ohlcv_freshness",
       "status": "PASS",
       "affected_rows": 0,
-      "detail": "latest date=2026-12-24 00:00:00; calendar age days=0; weekends/holidays not adjusted"
+      "detail": "latest date=2026-12-29 00:00:00; calendar age days=0; weekends/holidays not adjusted"
     }
   ],
   "phase38_news_checks": [
@@ -171,7 +171,7 @@
       "detail": "Need at least 20 as-of index/date pairs; source timestamp quality must be verified"
     }
   ],
-  "phase39_drift_rows": 20,
+  "phase39_drift_rows": 21,
   "production_champion": "V1",
   "v2_promoted": false,
   "production_model_changed": false,
@@ -181,6 +181,6 @@
     "PASS": 4,
     "WARN": 1,
     "INSUFFICIENT_DATA": 1,
-    "SCORED": 3
+    "SCORED": 4
   }
 }

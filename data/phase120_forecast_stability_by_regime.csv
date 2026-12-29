@@ -1,4 +1,4 @@
 regime,rows,raw_model_mape_pct,bias_corrected_mape_pct,baseline_mape_pct,raw_minus_baseline_mape_pct_points,corrected_minus_baseline_mape_pct_points,correction_improves_raw,corrected_beats_baseline
-QUIET_LT_1PCT,151,0.525567,0.708127,0.526187,-0.00062,0.18194,False,False
-NORMAL_1_TO_2_5PCT,141,1.650173,1.599875,1.647128,0.003044,-0.047254,True,True
-VOLATILE_GE_2_5PCT,108,93.495544,92.745048,93.479778,0.015766,-0.73473,True,True
+QUIET_LT_1PCT,159,0.528905,0.741753,0.529061,-0.000157,0.212691,False,False
+NORMAL_1_TO_2_5PCT,151,1.648885,1.612124,1.647701,0.001184,-0.035576,True,True
+VOLATILE_GE_2_5PCT,110,91.845202,91.077764,91.831101,0.014101,-0.753337,True,True

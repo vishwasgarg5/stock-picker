@@ -3,126 +3,120 @@
   "exchange": "NSE",
   "segment": "CM",
   "timezone": "Asia/Kolkata",
-  "updated_at_utc": "2026-12-31T18:01:39.267992+00:00",
+  "updated_at_utc": "2027-01-01T18:26:20.557295+00:00",
   "source": "https://www.nseindia.com/api/holiday-master?type=trading",
   "source_page": "https://www.nseindia.com/resources/exchange-communication-holidays",
   "holidays": [
     {
-      "date": "2026-01-15",
-      "name": "Municipal Corporation Election - Maharashtra",
-      "type": "FULL_DAY_HOLIDAY",
-      "source": "https://www.nseindia.com/api/holiday-master?type=trading"
-    },
-    {
-      "date": "2026-01-26",
+      "date": "2027-01-26",
       "name": "Republic Day",
       "type": "FULL_DAY_HOLIDAY",
       "source": "https://www.nseindia.com/api/holiday-master?type=trading"
     },
     {
-      "date": "2026-02-15",
+      "date": "2027-03-06",
       "name": "Mahashivratri",
       "type": "FULL_DAY_HOLIDAY",
       "source": "https://www.nseindia.com/api/holiday-master?type=trading"
     },
     {
-      "date": "2026-03-03",
-      "name": "Holi",
-      "type": "FULL_DAY_HOLIDAY",
-      "source": "https://www.nseindia.com/api/holiday-master?type=trading"
-    },
-    {
-      "date": "2026-03-21",
+      "date": "2027-03-10",
       "name": "Id-Ul-Fitr (Ramadan Eid)",
       "type": "FULL_DAY_HOLIDAY",
       "source": "https://www.nseindia.com/api/holiday-master?type=trading"
     },
     {
-      "date": "2026-03-26",
-      "name": "Shri Ram Navami",
+      "date": "2027-03-22",
+      "name": "Holi",
       "type": "FULL_DAY_HOLIDAY",
       "source": "https://www.nseindia.com/api/holiday-master?type=trading"
     },
     {
-      "date": "2026-03-31",
-      "name": "Shri Mahavir Jayanti",
-      "type": "FULL_DAY_HOLIDAY",
-      "source": "https://www.nseindia.com/api/holiday-master?type=trading"
-    },
-    {
-      "date": "2026-04-03",
+      "date": "2027-03-26",
       "name": "Good Friday",
       "type": "FULL_DAY_HOLIDAY",
       "source": "https://www.nseindia.com/api/holiday-master?type=trading"
     },
     {
-      "date": "2026-04-14",
+      "date": "2027-04-14",
       "name": "Dr. Baba Saheb Ambedkar Jayanti",
       "type": "FULL_DAY_HOLIDAY",
       "source": "https://www.nseindia.com/api/holiday-master?type=trading"
     },
     {
-      "date": "2026-05-01",
+      "date": "2027-04-15",
+      "name": "Shri Ram Navami",
+      "type": "FULL_DAY_HOLIDAY",
+      "source": "https://www.nseindia.com/api/holiday-master?type=trading"
+    },
+    {
+      "date": "2027-04-19",
+      "name": "Shri Mahavir Jayanti",
+      "type": "FULL_DAY_HOLIDAY",
+      "source": "https://www.nseindia.com/api/holiday-master?type=trading"
+    },
+    {
+      "date": "2027-05-01",
       "name": "Maharashtra Day",
       "type": "FULL_DAY_HOLIDAY",
       "source": "https://www.nseindia.com/api/holiday-master?type=trading"
     },
     {
-      "date": "2026-05-28",
+      "date": "2027-05-17",
       "name": "Bakri Id",
       "type": "FULL_DAY_HOLIDAY",
       "source": "https://www.nseindia.com/api/holiday-master?type=trading"
     },
     {
-      "date": "2026-06-26",
+      "date": "2027-06-16",
       "name": "Muharram",
       "type": "FULL_DAY_HOLIDAY",
       "source": "https://www.nseindia.com/api/holiday-master?type=trading"
     },
     {
-      "date": "2026-08-15",
+      "date": "2027-08-15",
       "name": "Independence Day",
       "type": "FULL_DAY_HOLIDAY",
       "source": "https://www.nseindia.com/api/holiday-master?type=trading"
     },
     {
-      "date": "2026-09-14",
+      "date": "2027-09-04",
       "name": "Ganesh Chaturthi",
       "type": "FULL_DAY_HOLIDAY",
       "source": "https://www.nseindia.com/api/holiday-master?type=trading"
     },
     {
-      "date": "2026-10-02",
+      "date": "2027-10-02",
       "name": "Mahatma Gandhi Jayanti",
       "type": "FULL_DAY_HOLIDAY",
       "source": "https://www.nseindia.com/api/holiday-master?type=trading"
     },
     {
-      "date": "2026-10-20",
+      "date": "2027-10-09",
       "name": "Dussehra",
       "type": "FULL_DAY_HOLIDAY",
       "source": "https://www.nseindia.com/api/holiday-master?type=trading"
     },
     {
-      "date": "2026-11-08",
+      "date": "2027-10-29",
       "name": "Diwali Laxmi Pujan*",
       "type": "FULL_DAY_HOLIDAY",
       "source": "https://www.nseindia.com/api/holiday-master?type=trading"
     },
     {
-      "date": "2026-11-10",
+      "date": "2027-10-30",
       "name": "Diwali-Balipratipada",
       "type": "FULL_DAY_HOLIDAY",
       "source": "https://www.nseindia.com/api/holiday-master?type=trading"
     },
     {
-      "date": "2026-11-24",
+      "date": "2027-11-14",
       "name": "Prakash Gurpurb Sri Guru Nanak Dev",
       "type": "FULL_DAY_HOLIDAY",
       "source": "https://www.nseindia.com/api/holiday-master?type=trading"
     },
     {
-      "date": "2026-12-25",
+      "date": "2027-12-25",
       "name": "Christmas",
       "type": "FULL_DAY_HOLIDAY",
       "source": "https://www.nseindia.com/api/holiday-master?type=trading"

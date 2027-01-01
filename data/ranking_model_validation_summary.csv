@@ -1,2 +1,2 @@
 sessions,rows,mean_top10_return_lift_pct,positive_rate_lift_pct,promotion_evidence,diagnostic_only,diagnostic_ready,production_ready,status,recent_5_sessions,recent_5_lift_pct,recent_5_positive_lift_pct,recent_10_sessions,recent_10_lift_pct,recent_10_positive_lift_pct,recent_20_sessions,recent_20_lift_pct,recent_20_positive_lift_pct
-654,324564,0.19029606427388449,1.7889908256880673,True,True,False,False,diagnostic_hold,5,0.4159374850511431,2.0,10,0.037064536310163196,2.0,20,-0.2851653159374657,-5.0
+654,324639,0.1840280786822784,1.7889908256880744,True,True,False,False,diagnostic_hold,5,0.20820405282999116,10.0,10,-0.19383456928036708,5.0,20,-0.09063673902664585,2.5

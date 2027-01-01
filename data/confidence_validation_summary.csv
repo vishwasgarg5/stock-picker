@@ -1,2 +1,2 @@
 as_of,rows,sessions,top_confidence_mape_pct,bottom_confidence_mape_pct,top_bottom_mape_improvement_pct,top_confidence_direction_pct,bottom_confidence_direction_pct,confidence_promotion_evidence,validation_status
-2026-12-31,530,53,61.47427592882981,2.215707940270596,-2674.475589112263,44.65408805031446,56.60377358490566,False,hold
+2027-01-01,530,53,61.47427592882981,2.215707940270596,-2674.475589112263,44.65408805031446,56.60377358490566,False,hold

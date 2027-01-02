@@ -5,17 +5,17 @@
   "symbols_without_history": 0,
   "symbols_training_ready_50_sessions": 499,
   "history_start": "2018-01-01",
-  "history_end": "2026-12-29",
-  "total_valid_rows": 925625,
+  "history_end": "2027-01-01",
+  "total_valid_rows": 925490,
   "minimum_training_sessions": 50,
   "depth_bands": {
-    "1y": 491,
-    "3y": 438,
-    "5y": 405,
-    "8y": 357
+    "1y": 490,
+    "3y": 437,
+    "5y": 404,
+    "8y": 356
   },
-  "median_observed_sessions": 2225,
-  "median_history_years": 8.83,
+  "median_observed_sessions": 2229,
+  "median_history_years": 8.85,
   "missing_universe_symbols": [],
   "symbols_with_verified_listing_date": 500,
   "symbols_without_verified_listing_date": [],
@@ -25,14 +25,14 @@
   },
   "invalid_or_excluded_rows": 0,
   "pre_listing_rows_excluded": 3352,
-  "listing_master_snapshot_sha256": "43ee93fe68f84b24bce18b6259348192293b8d8a68e3dcc9842ebe2a33cdc53e",
-  "ohlcv_input_sha256": "c14f661baddd0627766d6c063e291a9c7aa4f031fba51960a8ebbfb942bd365a",
+  "listing_master_snapshot_sha256": "41a87028d1fcc635f19abbc93cbe3924b614435a278a83e2176ae3abec0ed5f4",
+  "ohlcv_input_sha256": "2a73a1282ef856f5bce1b5cc79dce55fe7d9e08ec1127ff1aab3ec1d1146f3a6",
   "calendar": "NSE exchange sessions",
   "note": "History is measured from verified NSE listing dates where available. Pre-listing dates are excluded; calendar sessions without OHLCV are review indicators, not proof of missing trades because a security may not trade every session.",
   "listing_master_snapshot": {
-    "snapshot_sha256": "43ee93fe68f84b24bce18b6259348192293b8d8a68e3dcc9842ebe2a33cdc53e",
+    "snapshot_sha256": "41a87028d1fcc635f19abbc93cbe3924b614435a278a83e2176ae3abec0ed5f4",
     "source": "/home/runner/work/stock-picker/stock-picker/data/nse_listing_master.csv",
-    "row_count": 501
+    "row_count": 502
   },
   "listing_master_refresh": {
     "status": "PASS",
@@ -41,14 +41,52 @@
     "symbols_fetched": 0,
     "symbols_from_security_master": 0,
     "symbols_unresolved": [],
-    "lookup_failures": {},
+    "lookup_failures": {
+      "DHOOTTRANS": "403 Client Error: Forbidden for url: https://www.nseindia.com/api/quote-equity?symbol=DHOOTTRANS"
+    },
     "security_master_fallback": {
-      "status": "SKIPPED",
-      "reason": "No unresolved symbols"
+      "status": "SOURCE_UNAVAILABLE",
+      "attempted_dates": [
+        "2027-01-02",
+        "2027-01-01",
+        "2026-12-31",
+        "2026-12-30",
+        "2026-12-29",
+        "2026-12-28",
+        "2026-12-27",
+        "2026-12-26",
+        "2026-12-25",
+        "2026-12-24"
+      ],
+      "errors": [
+        {
+          "date": "2026-12-28",
+          "error": "NSE MII master has no parseable requested symbols/listing dates; expected named CSV columns or documented NEATCM pipe layout"
+        },
+        {
+          "date": "2026-12-27",
+          "error": "404 Client Error: Not Found for url: https://nsearchives.nseindia.com/content/cm/NSE_CM_security_27122026.csv.gz"
+        },
+        {
+          "date": "2026-12-26",
+          "error": "404 Client Error: Not Found for url: https://nsearchives.nseindia.com/content/cm/NSE_CM_security_26122026.csv.gz"
+        },
+        {
+          "date": "2026-12-25",
+          "error": "404 Client Error: Not Found for url: https://nsearchives.nseindia.com/content/cm/NSE_CM_security_25122026.csv.gz"
+        },
+        {
+          "date": "2026-12-24",
+          "error": "NSE MII master has no parseable requested symbols/listing dates; expected named CSV columns or documented NEATCM pipe layout"
+        }
+      ]
     },
     "equity_listing_fallback": {
-      "status": "SKIPPED",
-      "reason": "No unresolved symbols"
+      "status": "PASS",
+      "source": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+      "symbols_found": 1,
+      "symbols_requested": 1,
+      "prior_endpoint_errors": []
     },
     "source": "NSE official quote-equity API, daily MII CM security master, and Securities available for Equity segment CSV",
     "cache_file": "data/nse_listing_master.csv"

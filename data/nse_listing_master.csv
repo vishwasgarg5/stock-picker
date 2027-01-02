@@ -11,9 +11,9 @@ IPCALAB,IPCA Laboratories Limited,INE571A01038,1995-02-08,https://nsearchives.ns
 ABB,ABB India Limited,INE117A01022,1995-02-08,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.243220+00:00
 AARTIIND,Aarti Industries Limited,INE769A01020,1995-02-08,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.243112+00:00
 FINCABLES,Finolex Cables Limited,INE235A01022,1995-02-15,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.249655+00:00
+SBIN,State Bank of India,INE062A01020,1995-03-01,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.259443+00:00
 CGPOWER,CG Power and Industrial Solutions Limited,INE067A01029,1995-03-01,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.247317+00:00
 ESCORTS,Escorts Kubota Limited,INE042A01014,1995-03-01,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.249463+00:00
-SBIN,State Bank of India,INE062A01020,1995-03-01,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.259443+00:00
 BAJAJHLDNG,Bajaj Holdings & Investment Limited,INE118A01012,1995-03-15,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.245603+00:00
 PIDILITIND,Pidilite Industries Limited,INE318A01026,1995-03-29,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.257756+00:00
 PCBL,PCBL Chemical Limited,INE602A01031,1995-03-29,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.257494+00:00
@@ -90,8 +90,8 @@ ZEEL,Zee Entertainment Enterprises Limited,INE256A01028,1998-09-09,https://nsear
 CYIENT,Cyient Limited,INE136B01020,1998-09-30,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.248414+00:00
 BRITANNIA,Britannia Industries Limited,INE216A01030,1998-11-05,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.246614+00:00
 AXISBANK,Axis Bank Limited,INE238A01034,1998-11-16,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.245404+00:00
-TATACONSUM,TATA CONSUMER PRODUCTS LIMITED,INE192A01025,1998-11-18,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.261045+00:00
 TATASTEEL,Tata Steel Limited,INE081A01020,1998-11-18,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.261230+00:00
+TATACONSUM,TATA CONSUMER PRODUCTS LIMITED,INE192A01025,1998-11-18,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.261045+00:00
 CEMPRO,Cemindia Projects Limited,INE686A01026,1999-02-10,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.247184+00:00
 TATACHEM,Tata Chemicals Limited,INE092A01019,1999-04-01,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.260948+00:00
 NATIONALUM,National Aluminium Company Limited,INE139A01034,1999-04-28,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.256253+00:00
@@ -249,8 +249,8 @@ IRB,IRB Infrastructure Developers Limited,INE821I01022,2008-02-25,https://nsearc
 NMDC,NMDC Limited,INE584A01023,2008-03-03,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.256743+00:00
 RECLTD,REC Limited,INE020B01018,2008-03-12,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.258720+00:00
 TITAGARH,TITAGARH RAIL SYSTEMS LIMITED,INE615H01020,2008-04-21,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.261894+00:00
-BAJAJ-AUTO,Bajaj Auto Limited,INE917I01010,2008-05-26,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.245485+00:00
 BAJAJFINSV,Bajaj Finserv Limited,INE918I01026,2008-05-26,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.245519+00:00
+BAJAJ-AUTO,Bajaj Auto Limited,INE917I01010,2008-05-26,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.245485+00:00
 GVT&D,GE Vernova T&D India Limited,INE200A01026,2008-06-30,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.250861+00:00
 UBL,United Breweries Limited,INE686F01025,2008-07-28,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.262398+00:00
 ZFCVINDIA,ZF Commercial Vehicle Control Systems India Limited,INE342J01019,2008-10-01,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.263813+00:00
@@ -265,8 +265,8 @@ GODREJPROP,Godrej Properties Limited,INE484J01027,2010-01-05,https://nsearchives
 ABBOTINDIA,Abbott India Limited,INE358A01014,2010-01-08,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.243274+00:00
 JUBLFOOD,Jubilant Foodworks Limited,INE797F01020,2010-02-08,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.253808+00:00
 THANGAMAYL,Thangamayil Jewellery Limited,INE085J01014,2010-02-19,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.261688+00:00
-WHIRLPOOL,Whirlpool of India Limited,INE716A01013,2010-04-06,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.263478+00:00
 PERSISTENT,Persistent Systems Limited,INE262H01021,2010-04-06,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.257528+00:00
+WHIRLPOOL,Whirlpool of India Limited,INE716A01013,2010-04-06,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.263478+00:00
 KIRLOSBROS,Kirloskar Brothers Limited,INE732A01036,2010-04-20,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.254310+00:00
 SJVN,SJVN Limited,INE002L01015,2010-05-20,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.259864+00:00
 HINDCOPPER,Hindustan Copper Limited,INE531E01026,2010-09-15,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.251408+00:00
@@ -374,8 +374,8 @@ SBICARD,SBI Cards and Payment Services Limited,INE018E01016,2020-03-16,https://n
 POWERINDIA,Hitachi Energy India Limited,INE07Y701011,2020-03-30,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.258215+00:00
 MAXHEALTH,Max Healthcare Institute Limited,INE027H01010,2020-08-21,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.255503+00:00
 ANGELONE,Angel One Limited,INE732I01021,2020-10-05,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.244493+00:00
-UTIAMC,UTI Asset Management Company Limited,INE094J01016,2020-10-12,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.262813+00:00
 MAZDOCK,Mazagon Dock Shipbuilders Limited,INE249Z01020,2020-10-12,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.255541+00:00
+UTIAMC,UTI Asset Management Company Limited,INE094J01016,2020-10-12,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.262813+00:00
 GLAND,Gland Pharma Limited,INE068V01023,2020-11-20,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.250220+00:00
 IRFC,Indian Railway Finance Corporation Limited,INE053F01010,2021-01-29,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.253060+00:00
 HOMEFIRST,Home First Finance Company India Limited,INE481N01025,2021-02-03,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.251576+00:00
@@ -397,8 +397,8 @@ DEVYANI,Devyani International Limited,INE872J01023,2021-08-16,https://nsearchive
 CARTRADE,Cartrade Tech Limited,INE290S01011,2021-08-20,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.247015+00:00
 NUVOCO,Nuvoco Vistas Corporation Limited,INE118D01016,2021-08-23,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.256972+00:00
 APTUS,Aptus Value Housing Finance India Limited,INE852O01025,2021-08-24,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.244789+00:00
-ACUTAAS,Acutaas Chemicals Limited,INE00FF01025,2021-09-14,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.243650+00:00
 VIJAYA,Vijaya Diagnostic Centre Limited,INE043W01024,2021-09-14,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.263064+00:00
+ACUTAAS,Acutaas Chemicals Limited,INE00FF01025,2021-09-14,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.243650+00:00
 SANSERA,Sansera Engineering Limited,INE953O01021,2021-09-24,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.259284+00:00
 ABSLAMC,Aditya Birla Sun Life AMC Limited,INE404A01024,2021-10-11,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.243483+00:00
 NYKAA,FSN E-Commerce Ventures Limited,INE388Y01029,2021-11-10,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.257016+00:00
@@ -444,8 +444,8 @@ JYOTICNC,Jyoti CNC Automation Limited,INE980O01024,2024-01-16,https://nsearchive
 FORCEMOT,FORCE MOTORS LTD,INE451A01017,2024-02-14,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.249799+00:00
 BHARTIHEXA,Bharti Hexacom Limited,INE343G01021,2024-04-12,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.246313+00:00
 AIIL,Authum Investment & Infrastructure Limited,INE206F01022,2024-04-23,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.244222+00:00
-TBOTEK,TBO Tek Limited,INE673O01025,2024-05-15,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.261320+00:00
 AADHARHFC,Aadhar Housing Finance Limited,INE883F01010,2024-05-15,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.243035+00:00
+TBOTEK,TBO Tek Limited,INE673O01025,2024-05-15,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.261320+00:00
 ABDL,Allied Blenders and Distillers Limited,INE552Z01027,2024-07-02,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.243387+00:00
 EMCURE,Emcure Pharmaceuticals Limited,INE168P01015,2024-07-10,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.249273+00:00
 OLAELEC,Ola Electric Mobility Limited,INE0LXG01040,2024-08-09,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.257171+00:00
@@ -499,4 +499,5 @@ VOGL,Vedanta Oil and Gas Limited,INE704J01044,2026-06-15,https://nsearchives.nse
 VISL,Vedanta Iron and Steel Limited,INE1CLE01013,2026-06-15,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.263111+00:00
 VEDPOWER,Vedanta Power Limited,INE694L01019,2026-06-15,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.263017+00:00
 VAML,Vedanta Aluminium Metal Limited,INE1CDF01017,2026-06-15,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-17T14:20:20.262877+00:00
+DHOOTTRANS,Dhoot Transmission Limited,INE01NH01023,2026-08-17,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2027-01-02T10:42:53.953409+00:00
 HEGRAPHITE,HEG Limited,INE0Y9J01020,2026-11-27,https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv,2026-11-29T19:31:36.018241+00:00
